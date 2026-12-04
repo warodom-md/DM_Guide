@@ -8,7 +8,7 @@ const guidelinesData = {
     comorbidities: [
       { key: 'ascvd', labelTh: 'โรคหัวใจและหลอดเลือด (ASCVD)', labelEn: 'Atherosclerotic CVD (CAD, MI, Stroke/TIA, PAD)', descTh: 'เคยเป็นกล้ามเนื้อหัวใจขาดเลือด หลอดเลือดสมองตีบ หรือหลอดเลือดส่วนปลายตีบ' },
       { key: 'hf', labelTh: 'โรคหัวใจล้มเหลว (Heart Failure)', labelEn: 'Heart Failure (HFrEF / HFpEF)', descTh: 'ภาวะหัวใจล้มเหลวทั้งชนิดบีบตัวลดลงและปกติ (NYHA II-IV)' },
-      { key: 'ckd', labelTh: 'โรคไตเรื้อรัง (CKD)', labelEn: 'Chronic Kidney Disease (eGFR < 60 or UACR ≥ 200 mg/g)', descTh: 'eGFR < 60 มล./นาที/1.73 ตร.ม. และ/หรือ มีโปรตีนไข่ขาวรั่วในปัสสาวะ UACR ≥ 200 มก./กรัม' },
+      { key: 'ckd', labelTh: 'โรคไตเรื้อรัง (CKD)', labelEn: 'Chronic Kidney Disease (eGFR < 60 or UACR ≥ 200 mg/g; CPG text p. 82: ≥ 300)', descTh: 'eGFR < 60 มล./นาที/1.73 ตร.ม. และ/หรือ มีโปรตีนไข่ขาวรั่วในปัสสาวะ UACR ≥ 200 มก./กรัม (ตามแผนภูมิที่ 2; เนื้อหาหน้า 82 ระบุ ≥ 300 มก./กรัม)' },
       { key: 'obesity', labelTh: 'โรคอ้วนรุนแรง (BMI ≥ 30 kg/m²)', labelEn: 'Severe Obesity (BMI ≥ 30 kg/m²)', descTh: 'ดัชนีมวลกายตั้งแต่ 30 กก./ตร.ม. ขึ้นไป' }
     ],
     glycemicTiers: [
@@ -30,15 +30,15 @@ const guidelinesData = {
         tier: 3,
         conditionTh: 'FPG 200-299 มก./ดล. หรือ A1C 9.0-9.9%',
         conditionEn: 'FPG 200-299 mg/dL or A1C 9.0-9.9%',
-        actionTh: 'พิจารณาเริ่มยาเม็ดลดน้ำตาล 2 ชนิดพร้อมกันตั้งแต่แรก (Dual combination therapy): Metformin + Sulfonylurea หรือ Metformin + TZD (หรือทางเลือก DPP-4i, SGLT2i, GLP-1 RA, Basal insulin)',
-        actionEn: 'Consider initiating Dual Combination Therapy from diagnosis: Metformin + Sulfonylurea or Metformin + TZD (Alternative 2nd agent: DPP-4i, SGLT2i, GLP-1 RA, Basal insulin).'
+        actionTh: 'พิจารณาเริ่มยาเม็ดลดน้ำตาล 2 ชนิดพร้อมกันตั้งแต่แรก (Dual combination therapy): Metformin + Sulfonylurea หรือ Metformin + TZD (หรือทางเลือก DPP-4i, SGLT2i, AGI, Repaglinide, Basal insulin, GLP-1 RA)',
+        actionEn: 'Consider initiating Dual Combination Therapy from diagnosis: Metformin + Sulfonylurea or Metformin + TZD (Alternative 2nd agent: DPP-4i, SGLT2i, AGI, repaglinide, basal insulin, GLP-1 RA).'
       },
       {
         tier: 4,
         conditionTh: 'FPG ≥ 300 มก./ดล. หรือ A1C ≥ 10.0% ร่วมกับมีอาการจากน้ำตาลในเลือดสูงชัดเจน',
         conditionEn: 'FPG ≥ 300 mg/dL or A1C ≥ 10.0% WITH symptomatic hyperglycemia',
         actionTh: 'ให้ยาเม็ดลดน้ำตาล (± GLP-1 analog) ร่วมกับการฉีดอินซูลิน NPH ก่อนนอน (21.00-23.00 น.) หรือ LAA หรือ ULAA หรือร่วมกับการฉีด premixed human insulin หรือ premixed insulin analog วันละ 1-2 ครั้ง ก่อนอาหารเช้า และ/หรือ เย็น',
-        actionEn: 'Initiate Insulin immediately (+/- Metformin): Basal insulin at bedtime (NPH 21:00-23:00, or LAA/ULAA) OR Premixed insulin 1-2 times daily before meals.'
+        actionEn: 'Oral glucose-lowering drugs (± GLP-1 analog) plus insulin: bedtime NPH (21:00-23:00) or LAA or ULAA, or premixed human insulin or premixed insulin analog 1-2 times daily before breakfast and/or dinner.'
       }
     ]
   },
@@ -171,8 +171,9 @@ const guidelinesData = {
     { class: 'Sulfonylurea', drug: 'Gliclazide / MR', ckd3: 'ไม่ต้องปรับขนาดยา', ckd4: 'ไม่ต้องปรับขนาดยา (ระวังน้ำตาลต่ำ)', ckd5_hd: 'หลีกเลี่ยงใน 5D (Hemodialysis)', sideEffect: 'น้ำตาลต่ำ น้ำหนักเพิ่ม' },
     { class: 'Sulfonylurea', drug: 'Glimepiride', ckd3: 'เริ่มขนาดต่ำ 1 มก. วันละครั้ง', ckd4: 'ห้ามใช้ในโรคไตระยะที่ 4 (eGFR < 30)', ckd5_hd: 'ห้ามใช้เด็ดขาด', sideEffect: 'น้ำตาลต่ำ น้ำหนักเพิ่ม' },
     { class: 'Glinide', drug: 'Repaglinide', ckd3: 'ขนาดยาปกติ', ckd4: 'เริ่มขนาดต่ำ 0.5 มก. ก่อนอาหาร ถ้า eGFR < 30', ckd5_hd: 'ไม่ต้องปรับขนาดยา ปลอดภัยใน HD', sideEffect: 'น้ำตาลต่ำ (น้อยกว่า SU)' },
+    { class: 'Glinide', drug: 'Mitiglinide', ckd3: 'ขนาดยาปกติ', ckd4: 'เริ่มขนาดต่ำ 5 มก. ก่อนอาหาร ถ้า eGFR < 30', ckd5_hd: 'ไม่ต้องปรับขนาดยา', sideEffect: 'น้ำตาลต่ำ น้ำหนักเพิ่ม' },
     { class: 'Alpha-GI', drug: 'Acarbose', ckd3: 'ขนาดยาปกติ', ckd4: 'ห้ามใช้ใน eGFR ≤ 30', ckd5_hd: 'ห้ามใช้เด็ดขาด', sideEffect: 'แน่นท้อง ท้องอืด ตับอักเสบ' },
-    { class: 'TZD', drug: 'Pioglitazone', ckd3: 'ไม่ต้องปรับขนาดยา', ckd4: 'ไม่ต้องปรับขนาดยา', ckd5_hd: 'ไม่ต้องปรับขนาดยา ปลอดภัยใน HD/PD', sideEffect: 'บวมน้ำ หัวใจวาย กระดูกหัก' },
+    { class: 'TZD', drug: 'Pioglitazone', ckd3: 'ไม่ต้องปรับขนาดยา', ckd4: 'ไม่ต้องปรับขนาดยา', ckd5_hd: 'ไม่ต้องปรับขนาดยา (ฟอกเลือด: ระวังบวมน้ำและหัวใจล้มเหลว)', sideEffect: 'บวมน้ำ หัวใจวาย กระดูกหัก' },
     { class: 'DPP-4i', drug: 'Linagliptin', ckd3: 'ไม่ต้องปรับขนาดยา (5 มก. วันละครั้ง)', ckd4: 'ไม่ต้องปรับขนาดยา (5 มก. วันละครั้ง)', ckd5_hd: 'ไม่ต้องปรับขนาดยา (5 มก. OD ปลอดภัยใน HD/PD)', sideEffect: 'คัดจมูก ปวดข้อ' },
     { class: 'DPP-4i', drug: 'Gemigliptin', ckd3: 'ไม่ต้องปรับขนาดยา (50 มก. วันละครั้ง)', ckd4: 'ไม่ต้องปรับขนาดยา (50 มก. วันละครั้ง)', ckd5_hd: 'ไม่ต้องปรับขนาดยา', sideEffect: 'คัดจมูก' },
     { class: 'DPP-4i', drug: 'Vildagliptin', ckd3: '50 มก. วันละ 1 ครั้ง ถ้า eGFR < 50', ckd4: '50 มก. วันละ 1 ครั้ง', ckd5_hd: '50 มก. วันละ 1 ครั้ง (ปลอดภัยใน HD/PD)', sideEffect: 'เอนไซม์ตับขึ้น' },
@@ -181,7 +182,7 @@ const guidelinesData = {
     { class: 'DPP-4i', drug: 'Alogliptin', ckd3: '12.5 มก. ต่อวัน ถ้า eGFR 30-50', ckd4: '6.25 มก. ต่อวัน ถ้า eGFR < 30', ckd5_hd: '6.25 มก. ต่อวัน', sideEffect: 'คัดจมูก' },
     { class: 'SGLT-2i', drug: 'Empagliflozin', ckd3: '10 มก. ต่อวัน (ชะลอไตเสื่อมและลดตาย CV)', ckd4: 'ไม่ใช้ถ้า eGFR < 20', ckd5_hd: 'ห้ามใช้ในผู้ป่วยฟอกไต', sideEffect: 'เชื้อราทางเดินปัสสาวะ, ขาดน้ำ' },
     { class: 'SGLT-2i', drug: 'Dapagliflozin', ckd3: '10 มก. ต่อวัน (ชะลอไตเสื่อมและลดตาย CV)', ckd4: 'ไม่ใช้ถ้า eGFR < 25', ckd5_hd: 'ห้ามใช้ในผู้ป่วยฟอกไต', sideEffect: 'เชื้อราทางเดินปัสสาวะ, ขาดน้ำ' },
-    { class: 'SGLT-2i', drug: 'Canagliflozin', ckd3: '100 มก. ต่อวัน ถ้า eGFR 30-60', ckd4: 'ไม่ใช้ถ้า eGFR < 30 (เว้นแต่ UACR > 300 มก./ก.)', ckd5_hd: 'ห้ามใช้', sideEffect: 'เชื้อราทางเดินปัสสาวะ, ขาดน้ำ' },
+    { class: 'SGLT-2i', drug: 'Canagliflozin', ckd3: '100 มก. ต่อวัน ถ้า eGFR 30-60', ckd4: 'ไม่ใช้ถ้า eGFR < 30', ckd5_hd: 'ห้ามใช้', sideEffect: 'เชื้อราทางเดินปัสสาวะ, ขาดน้ำ' },
     { class: 'GLP-1 RA', drug: 'Liraglutide / Dulaglutide / Semaglutide', ckd3: 'ไม่ต้องปรับขนาดยา (ลดความเสี่ยงไต/หัวใจ)', ckd4: 'ใช้ได้ถ้า eGFR ≥ 15 ระวังขาดน้ำจากคลื่นไส้', ckd5_hd: 'ไม่ใช้เมื่อ eGFR < 15 หรือผู้ป่วยฟอกไต', sideEffect: 'คลื่นไส้ อาเจียน ขาดน้ำ' },
     { class: 'Insulin', drug: 'ทุกชนิด (RI, NPH, Analogs)', ckd3: 'eGFR 10-50: ลดขนาดยาลง 25%', ckd4: 'eGFR 10-50: ลดขนาดยาลง 25%', ckd5_hd: 'eGFR < 10 หรือฟอกไต: ลดขนาดยาลง 50%', sideEffect: 'น้ำตาลต่ำรุนแรง' }
   ],
@@ -199,7 +200,7 @@ const guidelinesData = {
       {
         level: 2,
         titleTh: 'ระดับที่ 2 (Level 2: Clinically Significant Hypoglycemia)',
-        criteriaTh: 'ระดับน้ำตาลในเลือด < 54 มก./ดล.',
+        criteriaTh: 'ระดับน้ำตาลในเลือด ≤ 54 มก./ดล.',
         symptomsTh: 'อาการสมองขาดกลูโคส (Neuroglycopenia): มึนงง สับสน ปวดศีรษะ พฤติกรรมเปลี่ยน ตามัว พูดช้า แขนขาอ่อนแรง',
         actionTh: 'แก้ไขเร่งด่วนด้วยคาร์โบไฮเดรตดูดซึมเร็ว 15-30 กรัม ตรวจน้ำตาลซ้ำทุก 15 นาทีจนกว่าจะ > 70-80 มก./ดล.'
       },
@@ -212,14 +213,14 @@ const guidelinesData = {
       }
     ],
     ruleOf15Foods: [
-      { itemTh: 'น้ำส้มคั้น / น้ำผลไม้พร้อมดื่ม', portion: '180 มล. (ประมาณ 1 กล่องเล็ก)', carb: '15 กรัม' },
+      { itemTh: 'น้ำส้มคั้น', portion: '180 มล. (ประมาณ 1 กล่องเล็ก)', carb: '15 กรัม' },
       { itemTh: 'น้ำอัดลม (ชนิดปกติ มีน้ำตาล)', portion: '180 มล. (ประมาณครึ่งกระป๋อง)', carb: '15 กรัม' },
       { itemTh: 'น้ำผึ้ง หรือ น้ำเชื่อม', portion: '3 ช้อนชา (1 ช้อนโต๊ะ / 15 มล.)', carb: '15 กรัม' },
-      { itemTh: 'น้ำตาลทรายละลายน้ำเปล่า', portion: '3 ช้อนชา (12-15 กรัม)', carb: '15 กรัม' },
-      { itemTh: 'ลูกอมเม็ดที่มีน้ำตาล', portion: '3 - 4 เม็ด', carb: '15 กรัม' },
       { itemTh: 'กลูโคสเม็ด (Glucose tablets)', portion: '3 เม็ด (เม็ดละ 5 กรัม)', carb: '15 กรัม' },
       { itemTh: 'ขนมปังขาวสไลด์', portion: '1 แผ่น', carb: '15 กรัม' },
-      { itemTh: 'นมจืด', portion: '240 มล. (1 กล่อง)', carb: '12-15 กรัม' },
+      { itemTh: 'นมสด', portion: '240 มล. (1 กล่อง)', carb: '15 กรัม' },
+      { itemTh: 'ไอศกรีม', portion: '2 สกูป', carb: '15 กรัม' },
+      { itemTh: 'ข้าวต้มหรือโจ๊ก', portion: '½ ถ้วยชาม', carb: '15 กรัม' },
       { itemTh: 'กล้วยน้ำว้า', portion: '1 ผล', carb: '15 กรัม' }
     ]
   },
@@ -230,7 +231,7 @@ const guidelinesData = {
     { param: 'Arterial / Venous pH', mildDka: '7.25 - 7.29', modDka: '7.00 - 7.24', severeDka: '< 7.00', hhs: '> 7.30' },
     { param: 'Serum Bicarbonate (HCO3)', mildDka: '15 - 18 mEq/L', modDka: '10 - < 15 mEq/L', severeDka: '< 10 mEq/L', hhs: '> 18 mEq/L' },
     { param: 'Urine / Blood Ketones', mildDka: 'บวก (β-OHB ≥ 3 mmol/L)', modDka: 'บวก (β-OHB ≥ 3 mmol/L)', severeDka: 'บวก (β-OHB ≥ 3 mmol/L)', hhs: 'ลบ หรือ พบน้อย (< 3 mmol/L)' },
-    { param: 'Anion Gap (mEq/L)', mildDka: '> 10', modDka: '> 12', severeDka: '> 12', hhs: 'ปกติ หรือ < 12' },
+    { param: 'Anion Gap (mEq/L)', mildDka: '≥ 10', modDka: '≥ 12', severeDka: '≥ 12', hhs: '≥ 12' },
     { param: 'Effective Serum Osmolality', mildDka: 'แปรผัน', modDka: 'แปรผัน', severeDka: 'แปรผัน', hhs: '≥ 320 mOsm/kg' },
     { param: 'ภาวะการรับรู้สติ', mildDka: 'รู้สึกตัวดี (Alert)', modDka: 'รู้สึกตัว/ซึม (Drowsy)', severeDka: 'ซึมมาก/โคม่า (Stupor/Coma)', hhs: 'ซึมมาก/โคม่า (Stupor/Coma)' }
   ],
@@ -246,12 +247,16 @@ const guidelinesData = {
       actionTh: 'วันละ 1 ครั้ง: ทานมื้อ Iftar / วันละ 2 ครั้ง: ทานขนาดเดิมที่มื้อ Iftar และลดขนาดยาลง 50% ที่มื้อ Suhoor; หลีกเลี่ยง Glibenclamide เด็ดขาด!'
     },
     {
-      drugClass: 'DPP-4 Inhibitors & Pioglitazone',
-      actionTh: 'ไม่ต้องปรับขนาดยา รับประทานเมื่อพระอาทิตย์ตก (Iftar) หรือพระอาทิตย์ขึ้น (Suhoor) ก็ได้ ไม่เพิ่มความเสี่ยงน้ำตาลต่ำ'
+      drugClass: 'DPP-4 Inhibitors & Alpha-glucosidase Inhibitors',
+      actionTh: 'ไม่ต้องปรับขนาดยา เริ่มรับประทานหลังพระอาทิตย์ตก (Iftar) ไม่เพิ่มความเสี่ยงน้ำตาลต่ำ'
+    },
+    {
+      drugClass: 'Pioglitazone',
+      actionTh: 'ไม่ต้องปรับขนาดยา รับประทานเมื่อพระอาทิตย์ตก (Iftar) หรือพระอาทิตย์ขึ้น (Suhoor) ก็ได้'
     },
     {
       drugClass: 'SGLT-2 Inhibitors',
-      actionTh: 'รับประทานที่มื้อ Iftar ต้องดื่มน้ำมากๆ ในช่วงกลางคืน (≥ 2-2.5 ลิตร) ต้องเริ่มยามาแล้ว ≥ 12 สัปดาห์ก่อนรอมฎอน ระวังภาวะขาดน้ำและ DKA'
+      actionTh: 'รับประทานที่มื้อ Iftar ต้องเริ่มยามาแล้ว ≥ 12 สัปดาห์ก่อนรอมฎอน ระวังภาวะขาดน้ำและ DKA (ตรวจคีโตนในปัสสาวะ)'
     },
     {
       drugClass: 'GLP-1 Receptor Agonists',
@@ -322,7 +327,7 @@ const guidelinesData = {
       cutoffs: [
         { time: 'ก่อนดื่ม (Fasting)', value: '≥ 92 มก./ดล.' },
         { time: '1 ชั่วโมงหลังดื่ม', value: '≥ 180 มก./ดล.' },
-        { time: '2 ชั่วโมงหลังดื่ม', value: '≥ 153 มก./ดล.' }
+        { time: '2 ชั่วโมงหลังดื่ม', value: '≥ 155 มก./ดล. (CPG 2566; IADPSG เดิม 153)' }
       ],
       diagnosisTh: 'วินิจฉัยเป็นเบาหวานขณะตั้งครรภ์ (GDM) เมื่อพบค่าผิดปกติตั้งแต่ 1 ค่าขึ้นไป'
     },
@@ -345,7 +350,7 @@ const guidelinesData = {
     {
       level: 1,
       titleTh: 'ระดับ 1: ความเสี่ยงต่ำ (Low Risk)',
-      criteriaTh: 'ไม่มีประวัติแผล แต่ตรวจพบ LOPS ผิดปกติ หรือชีพจรเท้าเบาลง หรือ ABI < 0.9 หรือ > 1.3',
+      criteriaTh: 'ไม่มีประวัติแผล แต่ตรวจพบ LOPS ผิดปกติ หรือชีพจรเท้าเบาลง หรือ ABI ≤ 0.9 หรือ ≥ 1.3',
       followUpTh: 'ตรวจประเมินเท้าทุก 6-12 เดือน แนะนำการเลือกรองเท้าที่เหมาะสม ห้ามเดินเท้าเปล่า'
     },
     {
@@ -357,7 +362,7 @@ const guidelinesData = {
     {
       level: 3,
       titleTh: 'ระดับ 3: ความเสี่ยงสูง (High Risk)',
-      criteriaTh: 'มีประวัติเคยเป็นแผลที่เท้า หรือเคยถูกตัดนิ้ว/เท้า/ขา หรือเป็นโรคไตวายระยะสุดท้าย (ESRD)',
+      criteriaTh: 'LOPS ผิดปกติ และ/หรือชีพจรเท้าเบาลง หรือ ABI ≤ 0.9 หรือ ≥ 1.3 ร่วมกับข้อใดข้อหนึ่ง: เคยเป็นแผลที่เท้า เคยถูกตัดนิ้ว/เท้า/ขา หรือเป็นโรคไตวายระยะสุดท้าย (ESRD)',
       followUpTh: 'ตรวจประเมินเท้าทุก 1-3 เดือน ต้องใช้อุปกรณ์พยุงอุ้งเท้าและรองเท้าเฉพาะทางอย่างเคร่งครัด'
     }
   ]

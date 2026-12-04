@@ -1,8 +1,41 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.8.2";
+const APP_VERSION = "v1.8.3";
 
 const changelogData = [
+  {
+    version: "v1.8.3",
+    date: "December 4, 2026",
+    dateTh: "4 ธันวาคม 2569",
+    features: [
+      "Content audit of the tool windows against CPG 2566 (December 4, 2026). Corrected to the CPG:",
+      "DKA/HHS: anion gap ≥ 10 (mild) and ≥ 12 (moderate, severe and HHS; p. 140); switch to 5% dextrose at 250 mg/dL in both DKA and HHS; if glucose falls too slowly, raise insulin by at least 1 U/h each hour (not \"double it\"); bicarbonate when pH ≤ 6.9, KCl only if K ≤ 5.5, over 1-2 h (p. 141-144).",
+      "Hypoglycaemia: level 2 is ≤ 54 mg/dL (p. 124); the 15 g food list now matches the CPG (adds ice cream 2 scoops and rice porridge ½ bowl; removes sugar water and sweets, which the CPG does not list; fresh milk 240 mL = 15 g) (p. 126); IV cannula size 20 (p. 129).",
+      "Kidney dosing table: mitiglinide added (5 mg before meals if eGFR < 30); canagliflozin \"not if eGFR < 30\" without the extra UACR exception; pioglitazone on haemodialysis: watch for fluid retention and heart failure (p. 98, 100).",
+      "Insulin calculator: basal about 30-40% of the total daily dose (p. 85; was 45%); haemodialysis tips replaced with the CPG ones: check glucose before and after dialysis, avoid glipizide and gliclazide, care with pioglitazone (p. 100).",
+      "Thai DRS: advice follows the CPG (p. 17-18): score < 8 → self-assess every 5 years; ≥ 8 → FPG; with FPG, the FPG value decides (< 100 every 3 years; 100-109 lifestyle and yearly FPG; 110-125 OGTT or A1C).",
+      "Ramadan: DPP-4 and α-glucosidase inhibitors after sunset; pioglitazone at sunset or sunrise; removed the fluid volume for SGLT2 inhibitors, which the CPG does not give (p. 91).",
+      "GDM: 75 g OGTT 2-hour value ≥ 155 mg/dL as in the CPG (p. 221; original IADPSG 153); drug advice follows the CPG (other tablets generally not used in pregnancy) with the ACEI/ARB label warning.",
+      "Foot: ABI ≤ 0.9 or ≥ 1.3; level 3 = abnormal sensation or pulses plus a past ulcer, amputation or ESRD (p. 172).",
+      "Remission: weight loss 10-15% of body weight (no kg figure); diet line follows chapter 6 (2-3 meals, limit rice, starch and sugar, lose 1-4 kg a month).",
+      "Start wizard: the insulin step now reads oral drugs (± GLP-1 analog) plus bedtime NPH, LAA, ULAA or premixed insulin, as in chart 1 (p. 84).",
+      "Start wizard: CKD threshold note (chart 2 says UACR ≥ 200; the text on p. 82 says ≥ 300); second-drug options now include α-glucosidase inhibitors and repaglinide (chart 1, p. 84)."
+    ],
+    featuresTh: [
+      "ตรวจสอบเนื้อหาเครื่องมือทั้งหมดเทียบกับ CPG 2566 (4 ธันวาคม 2569) และแก้ให้ตรงกับ CPG:",
+      "DKA/HHS: anion gap ≥ 10 (mild) และ ≥ 12 (moderate, severe และ HHS; หน้า 140) เปลี่ยนเป็น 5% dextrose ที่ 250 มก./ดล. ทั้ง DKA และ HHS ถ้าน้ำตาลลดช้าให้เพิ่มอินซูลินอย่างน้อย 1 ยูนิต/ชม. ทุกชั่วโมง (ไม่ใช่เพิ่ม 2 เท่า) ให้ไบคาร์บอเนตเมื่อ pH ≤ 6.9 ใส่ KCl เมื่อ K ≤ 5.5 หยดใน 1-2 ชม. (หน้า 141-144)",
+      "น้ำตาลต่ำ: ระดับ 2 คือ ≤ 54 มก./ดล. (หน้า 124) รายการอาหาร 15 กรัมตรง CPG (เพิ่มไอศกรีม 2 สกูป และข้าวต้มหรือโจ๊ก ½ ถ้วยชาม ตัดน้ำตาลละลายน้ำและลูกอมที่ CPG ไม่ได้ระบุ นมสด 240 มล. = 15 กรัม) (หน้า 126) เข็มเบอร์ 20 (หน้า 129)",
+      "ตารางยาในโรคไต: เพิ่ม mitiglinide (5 มก. ก่อนอาหารถ้า eGFR < 30) canagliflozin ไม่ใช้ถ้า eGFR < 30 (ตัดข้อยกเว้น UACR) pioglitazone ในผู้ฟอกเลือด: ระวังบวมน้ำและหัวใจล้มเหลว (หน้า 98, 100)",
+      "เครื่องคำนวณอินซูลิน: basal ประมาณร้อยละ 30-40 ของขนาดรวมต่อวัน (หน้า 85; เดิม 45%) ข้อควรระวังในผู้ฟอกเลือดเปลี่ยนเป็นของ CPG: ตรวจน้ำตาลก่อนและหลังฟอก หลีกเลี่ยง glipizide และ gliclazide ระวัง pioglitazone (หน้า 100)",
+      "Thai DRS: คำแนะนำตาม CPG (หน้า 17-18): คะแนน < 8 ประเมินตนเองทุก 5 ปี ≥ 8 ตรวจ FPG ถ้ามีผล FPG ใช้ค่า FPG ตัดสิน (< 100 ทุก 3 ปี; 100-109 ปรับพฤติกรรมและตรวจทุกปี; 110-125 OGTT หรือ A1C)",
+      "รอมฎอน: DPP-4 และ α-glucosidase inhibitors รับประทานหลังพระอาทิตย์ตก pioglitazone รับประทานเมื่อพระอาทิตย์ตกหรือขึ้น ตัดปริมาณน้ำดื่มของ SGLT2 inhibitors ที่ CPG ไม่ได้ระบุ (หน้า 91)",
+      "GDM: 75 กรัม OGTT ค่าที่ 2 ชม. ≥ 155 มก./ดล. ตาม CPG (หน้า 221; IADPSG เดิม 153) คำแนะนำยาตาม CPG (โดยทั่วไปไม่ใช้ยาเม็ดอื่นระหว่างตั้งครรภ์) และคำเตือน ACEI/ARB ตามเอกสารกำกับยา",
+      "เท้า: ABI ≤ 0.9 หรือ ≥ 1.3 ระดับ 3 = ความรู้สึกหรือชีพจรผิดปกติร่วมกับเคยมีแผล เคยตัดขา หรือ ESRD (หน้า 172)",
+      "ระยะสงบ: ลดน้ำหนักร้อยละ 10-15 ของน้ำหนักตัว (ตัดตัวเลขกิโลกรัม) คำแนะนำอาหารตามบทที่ 6 (2-3 มื้อ จำกัดข้าว แป้ง น้ำตาล ลด 1-4 กก./เดือน)",
+      "เริ่มยา: ขั้นอินซูลินเป็นยาเม็ดลดน้ำตาล (± GLP-1 analog) ร่วมกับอินซูลิน NPH ก่อนนอน LAA ULAA หรือ premixed ตามแผนภูมิที่ 1 (หน้า 84)",
+      "เริ่มยา: หมายเหตุเกณฑ์ CKD (แผนภูมิที่ 2 ระบุ UACR ≥ 200 เนื้อหาหน้า 82 ระบุ ≥ 300) ยาตัวที่ 2 เพิ่ม α-glucosidase inhibitors และ repaglinide (แผนภูมิที่ 1 หน้า 84)"
+    ]
+  },
   {
     version: "v1.8.2",
     date: "November 3, 2026",

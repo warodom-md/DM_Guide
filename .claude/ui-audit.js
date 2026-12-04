@@ -12,7 +12,7 @@ window.__uiAudit = (root = document.body) => {
     if (d && !d.open && !el.closest('summary')) return false;
     return true;
   };
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent.trim() && !(n.parentElement && n.parentElement.closest('.ov-out')) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
   const texts = [];
   const scrollBoxes = new Map(); // element -> its box if it is a scrolling container with hidden content, else null
   while (walker.nextNode()) {

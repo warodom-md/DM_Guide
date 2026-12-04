@@ -182,10 +182,10 @@ const HypoModal = ({ isOpen, onClose, lang }) => {
                   {tx("2. การรักษาในโรงพยาบาล / ห้องฉุกเฉิน (CPG 2566 หน้า 129-130):")}
                 </span>
                 <ul className="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-300">
-                  <li>{tx("เปิดเส้นเลือดดำด้วยเข็มเบอร์ 18-20 เก็บตัวอย่างเลือดตรวจ plasma glucose, renal, LFT")}</li>
+                  <li>{tx("เปิดเส้นเลือดดำด้วยเข็มเบอร์ 20 เก็บตัวอย่างเลือดตรวจ plasma glucose และการทำงานของไตและตับตามความเหมาะสม")}</li>
                   <li>{tx("ฉีด ")}<strong>{tx("50% Glucose (D50W) 50 มล.")}</strong>{tx(" (มีกลูโคส 25 กรัม) เข้าหลอดเลือดดำทันที โดยแบ่งฉีดส่วนแรก 10-20 มล. ก่อน จากนั้นตามด้วยส่วนที่เหลือ 30-40 มล. โดยไม่ต้องรอผลแล็บ")}</li>
                   <li>{tx("ตามด้วยการให้ ")}<strong>10% Dextrose (10%D)</strong>{tx(" หยดเข้าหลอดเลือดดำต่อเนื่อง อัตรา 2 มก./กก./นาที (คือ ")}<strong>{tx("60 มล./ชม.")}</strong>{tx(" ในคนหนัก 50 กก.) เพื่อรักษาระดับน้ำตาล 80-180 มก./ดล.")}</li>
-                  <li><strong>{tx("กรณีเกิดจากยา Sulfonylurea:")}</strong>{tx(" น้ำตาลต่ำมักเป็นซ้ำยาวนาน (24-72 ชม.) พิจารณาให้ ")}<strong>{tx("Octreotide 50-100 mcg SC ทุก 8-12 ชม.")}</strong>{tx(" เพื่อยับยั้งการหลั่งอินซูลินจากตับอ่อน")}</li>
+                  <li><strong>{tx("กรณีเกิดจากยา Sulfonylurea:")}</strong>{tx(" หากน้ำตาลยังต่ำกว่าเป้าหมาย พิจารณาให้ ")}<strong>{tx("Octreotide 50-100 mcg SC ทุก 8-12 ชม.")}</strong>{tx(" เพื่อยับยั้งการหลั่งอินซูลินจากตับอ่อน")}</li>
                 </ul>
               </div>
             </div>
@@ -307,10 +307,10 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
               </div>
               <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                 <span className="text-[11px] text-slate-400 block">Anion Gap</span>
-                <span className={`text-lg font-bold ${parseFloat(anionGap) > 12 ? 'text-rose-600' : 'text-slate-800 dark:text-slate-100'}`}>
+                <span className={`text-lg font-bold ${parseFloat(anionGap) >= 12 ? 'text-rose-600' : 'text-slate-800 dark:text-slate-100'}`}>
                   {anionGap} mEq/L
                 </span>
-                <p className="text-[10px] text-slate-400">{parseFloat(anionGap) > 12 ? 'High Anion Gap Acidosis' : 'Na - (Cl + HCO3)'}</p>
+                <p className="text-[10px] text-slate-400">{parseFloat(anionGap) >= 12 ? 'High Anion Gap Acidosis' : 'Na - (Cl + HCO3)'}</p>
               </div>
             </div>
           </div>
@@ -339,7 +339,7 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
                     <li>{tx("หาก Corrected Na ต่ำ (< 135 mEq/L): ให้ ")}<strong>0.9% NaCl</strong>{tx(" อัตรา 250 - 500 มล./ชม.")}</li>
                   </ul>
                 </li>
-                <li><strong>{tx("เมื่อระดับน้ำตาลลดลงถึง 250 มก./ดล. (ใน DKA) หรือ 300 มก./ดล. (ใน HHS):")}</strong>{tx(" ต้องเปลี่ยนเป็นสารน้ำที่มีน้ำตาล ")}<strong>5% Dextrose in 0.45% NaCl</strong>{tx(" อัตรา 150-250 มล./ชม. เพื่อป้องกันน้ำตาลต่ำและสมองบวม")}</li>
+                <li><strong>{tx("เมื่อระดับน้ำตาลลดลงถึง 250 มก./ดล.:")}</strong>{tx(" ต้องเปลี่ยนเป็นสารน้ำที่มีน้ำตาล ")}<strong>5% Dextrose in 0.45% NaCl</strong>{tx(" อัตรา 150-250 มล./ชม. เพื่อป้องกันน้ำตาลต่ำและสมองบวม")}</li>
               </ul>
             </div>
 
@@ -369,7 +369,7 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
                 <li>{tx("ผสม Regular Insulin (RI) 100 ยูนิต ใน 0.9% NaCl 100 มล. (ความเข้มข้น 1:1 = 1 U/mL) ต่อกับ infusion pump ก่อนให้ต้อง flush สายทิ้งประมาณ 30 มล.")}</li>
                 <li><strong>{tx("วิธีให้:")}</strong>{tx(" ฉีด RI 0.1 ยูนิต/กก. IV bolus แล้วตามด้วยหยด 0.1 ยูนิต/กก./ชม. (หรือหยด 0.14 ยูนิต/กก./ชม. โดยไม่ต้อง bolus)")}</li>
                 <li><strong>{tx("เป้าหมาย:")}</strong>{tx(" ระดับน้ำตาลในเลือดลดลงชั่วโมงละ ")}<strong>{tx("50 - 75 มก./ดล./ชม.")}</strong></li>
-                <li>{tx("หากน้ำตาลลดลงไม่ถึง 50 มก./ดล. ใน ชม. แรก: ตรวจเช็คสายน้ำเกลือและพิจารณาปรับเพิ่มอินซูลินเป็น 2 เท่า")}</li>
+                <li>{tx("หากน้ำตาลไม่ลดลงตามเป้าหมาย หรือคีโตนลดลง < 0.5 mmol/L/ชม. หรือไบคาร์บอเนตเพิ่ม < 3 mmol/L/ชม.: ตรวจภาวะขาดน้ำและการอุดตันของสาย แล้วเพิ่มอินซูลินอย่างน้อย 1 ยูนิต/ชม. ทุกชั่วโมง (ถ้าน้ำตาลลดลง < 10% ใน ชม. แรก ให้ RI 0.07-0.14 ยูนิต/กก. IV ซ้ำได้)")}</li>
                 <li>{tx("เมื่อน้ำตาลลดลงถึง 250 มก./ดล. ใน DKA: ลดอัตราอินซูลินลงเหลือ ")}<strong>{tx("0.02 - 0.05 ยูนิต/กก./ชม.")}</strong>{tx(" ร่วมกับให้ 5% Dextrose")}</li>
               </ul>
             </div>
@@ -379,8 +379,8 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
               <span className="font-bold text-slate-800 dark:text-slate-200 text-sm block">
                 {tx("4. การให้ไบคาร์บอเนต (Sodium Bicarbonate - ข้อบ่งชี้เฉพาะ)")}
               </span>
-              <p>{tx("• ให้เฉพาะกรณีที่เลือดเป็นกรดรุนแรงวิกฤต ")}<strong>Arterial/Venous pH &lt; 6.9</strong>{tx(" เท่านั้น!")}</p>
-              <p>{tx("• ขนาด: NaHCO3 50-100 มล. + KCl 15-20 mEq ในน้ำปลอดเชื้อ 250-400 มล. หยดใน 2 ชั่วโมง จนกว่า pH ≥ 6.9")}</p>
+              <p>{tx("• ให้เฉพาะกรณีที่เลือดเป็นกรดรุนแรงวิกฤต ")}<strong>Arterial/Venous pH ≤ 6.9</strong>{tx(" เท่านั้น!")}</p>
+              <p>{tx("• ขนาด: NaHCO3 50-100 มล. (+ KCl 15-20 mEq ถ้า K ≤ 5.5) ในน้ำปลอดเชื้อหรือ D5W 250-400 มล. หยดใน 1-2 ชั่วโมง ให้ซ้ำได้จนกว่า pH ≥ 6.9")}</p>
             </div>
           </div>
         </div>
@@ -568,47 +568,39 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
     if (totalScore <= 6) {
       riskPercent = '0 - 5%';
       riskLevel = tx("ความเสี่ยงต่ำ (Low Risk)");
-      adviceTh = tx("ประเมินความเสี่ยงด้วยตนเองซ้ำทุก 5 ปี จนถึงอายุ 35 ปี");
     } else if (totalScore <= 9) {
       riskPercent = '6 - 10%';
       riskLevel = tx("ความเสี่ยงน้อย-ปานกลาง (Low-Moderate)");
-      adviceTh = tx("ตรวจประเมินด้วยการตรวจเลือด FPG หรือ FCBG ทุก 3 ปี");
     } else if (totalScore <= 12) {
       riskPercent = '11 - 20%';
       riskLevel = tx("ความเสี่ยงปานกลาง-สูง (Moderate-High)");
-      adviceTh = tx("ต้องตรวจเลือดคัดกรองเบาหวาน (FPG หรือ FCBG) แนะนำปรับพฤติกรรมชีวิต");
     } else if (totalScore <= 14) {
       riskPercent = '21 - 30%';
       riskLevel = tx("ความเสี่ยงสูง (High Risk)");
-      adviceTh = tx("ต้องตรวจเลือดคัดกรองเบาหวาน หาก FPG 100-125 แนะนำตรวจ OGTT หรือ A1C");
     } else {
       riskPercent = '≥ 30%';
       riskLevel = tx("ความเสี่ยงสูงมาก (Very High Risk)");
-      adviceTh = tx("มีความเสี่ยงเป็นเบาหวานสูงมากใน 10 ปีข้างหน้า ต้องตรวจเลือด FPG/OGTT ทันที และเข้าโปรแกรมปรับเปลี่ยนพฤติกรรมเข้มข้น");
     }
   } else {
     if (totalScore <= 7) {
       riskPercent = '0 - 5%';
       riskLevel = tx("ความเสี่ยงต่ำ");
-      adviceTh = tx("ตรวจเลือดซ้ำทุก 3 ปี");
     } else if (totalScore <= 10) {
       riskPercent = '6 - 10%';
       riskLevel = tx("ความเสี่ยงน้อย-ปานกลาง");
-      adviceTh = tx("ตรวจเลือดซ้ำทุก 1-3 ปี ปรับเปลี่ยนพฤติกรรมชีวิต");
     } else if (totalScore <= 14) {
       riskPercent = '11 - 20%';
       riskLevel = tx("ความเสี่ยงปานกลาง-สูง");
-      adviceTh = tx("ตรวจติดตาม FPG ทุก 1 ปี หรือตรวจ OGTT/A1C");
     } else if (totalScore <= 16) {
       riskPercent = '21 - 30%';
       riskLevel = tx("ความเสี่ยงสูง");
-      adviceTh = tx("เข้าโปรแกรมปรับพฤติกรรมเข้มข้น ลดน้ำหนัก ≥ 5-7%");
     } else {
       riskPercent = '≥ 30%';
       riskLevel = tx("ความเสี่ยงสูงมาก");
-      adviceTh = tx("พบแพทย์เพื่อประเมินและป้องกันโรคเบาหวานอย่างจริงจัง");
     }
   }
+  // Advice follows CPG 2566 p. 17-18: the score decides self-assessment vs a blood test; with FPG, the FPG value decides
+  adviceTh = hasFpg ? tx(fpgPts > 0 ? "FPG 100-125 มก./ดล. (IFG): 100-109 ปรับพฤติกรรมและตรวจ FPG ทุกปี; 110-125 ตรวจ OGTT หรือ A1C" : "FPG < 100 มก./ดล.: ความเสี่ยงปานกลาง ตรวจ FPG ซ้ำทุก 3 ปี") : tx(totalScore < 8 ? "คะแนน < 8 และไม่มีปัจจัยเสี่ยงอื่น: ความเสี่ยงต่ำ ประเมินความเสี่ยงด้วยตนเองซ้ำทุก 5 ปี" : "คะแนน ≥ 8 (หรือมีปัจจัยเสี่ยงอื่น): ตรวจเลือด FPG หรือ FCBG; ≥ 126 ตรวจยืนยัน, 110-125 ตรวจ OGTT หรือ A1C, 100-109 ปรับพฤติกรรมและตรวจ FPG ทุกปี, < 100 ตรวจ FPG ทุก 3 ปี");
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in">

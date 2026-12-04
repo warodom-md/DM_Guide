@@ -78,7 +78,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
         : 'Severe hyperglycemia (A1C ≥ 10% or FPG ≥ 300 mg/dL) or symptomatic: marked insulin deficiency requiring immediate insulin initiation.';
       recommendations.push({
         priority: tx("การรักษาเริ่มต้น (Immediate Initiation)"),
-        drugGroup: tx("ฉีดอินซูลิน NPH ก่อนนอน (21.00-23.00 น.) หรือ LAA หรือ ULAA หรือ Premixed insulin วันละ 1-2 ครั้ง (± Metformin)"),
+        drugGroup: tx("ยาเม็ดลดน้ำตาล (± GLP-1 analog) ร่วมกับฉีดอินซูลิน NPH ก่อนนอน (21.00-23.00 น.) หรือ LAA หรือ ULAA หรือ Premixed insulin วันละ 1-2 ครั้ง ก่อนอาหารเช้าและ/หรือเย็น"),
         reasonTh: 'ขนาดอินซูลินเริ่มต้น 0.1 - 0.2 ยูนิต/กก. หรือ 10 ยูนิตก่อนนอน ตรวจน้ำตาลตอนเช้าเพื่อปรับยาทุก 3-7 วันจนได้ FPG 80-130 มก./ดล.',
         reasonEn: 'Start Basal insulin 0.1-0.2 U/kg or 10 units at bedtime. Titrate by 2-4 units every 3-7 days until FPG 80-130 mg/dL.'
       });
@@ -356,8 +356,9 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
   // Basal-Bolus
   const tddEstLow = (weight * 0.4).toFixed(0);
   const tddEstHigh = (weight * 0.6).toFixed(0);
-  const basalPart = (tdd * 0.45).toFixed(0);
-  const prandialTotal = (tdd * 0.55).toFixed(0);
+  // CPG 2566 p. 85: about 30-40% of the total daily dose as basal (midpoint used)
+  const basalPart = (tdd * 0.35).toFixed(0);
+  const prandialTotal = (tdd * 0.65).toFixed(0);
   const prandialPerMeal = (prandialTotal / 3).toFixed(0);
 
   // ICR & ISF
@@ -520,11 +521,11 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                     <span className="text-lg font-bold text-slate-900 dark:text-white">{tddEstLow} - {tddEstHigh}{tx(" ยูนิต/วัน")}</span>
                   </div>
                   <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 rounded-xl border border-indigo-200 dark:border-indigo-800">
-                    <span className="text-[11px] text-indigo-700 dark:text-indigo-300 block font-semibold">Basal Insulin (40-50% TDD)</span>
+                    <span className="text-[11px] text-indigo-700 dark:text-indigo-300 block font-semibold">Basal Insulin (30-40% TDD, CPG)</span>
                     <span className="text-lg font-bold text-indigo-700 dark:text-indigo-400">~{basalPart}{tx(" ยูนิต ก่อนนอน")}</span>
                   </div>
                   <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-200 dark:border-amber-800">
-                    <span className="text-[11px] text-amber-700 dark:text-amber-300 block font-semibold">Prandial Insulin (50-60% TDD)</span>
+                    <span className="text-[11px] text-amber-700 dark:text-amber-300 block font-semibold">Prandial Insulin (60-70% TDD)</span>
                     <span className="text-lg font-bold text-amber-700 dark:text-amber-400">~{prandialPerMeal}{tx(" ยูนิต/มื้อ (3 มื้อ)")}</span>
                   </div>
                 </div>
@@ -651,9 +652,9 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
 
                 <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
                   <span className="font-bold text-slate-800 dark:text-slate-200 block">{tx("ข้อควรระวังในผู้ป่วยฟอกเลือด (Hemodialysis):")}</span>
-                  <p>{tx("• ระดับน้ำตาลมักผันแปรและลดต่ำลงในช่วงชั่วโมงสุดท้ายของการฟอกไต")}</p>
-                  <p>{tx("• ควรลดขนาดอินซูลินลงร้อยละ 10-15 ในระหว่างและทันทีหลังทำ dialysis")}</p>
-                  <p>{tx("• หาก A1C < 7.5% ควรลดขนาดยาอินซูลินเพื่อความปลอดภัยจากภาวะน้ำตาลต่ำรุนแรง")}</p>
+                  <p>{tx("• ตรวจระดับน้ำตาลก่อนและหลังฟอกเลือดทุกครั้ง เพื่อป้องกันและแก้ไขภาวะน้ำตาลต่ำ")}</p>
+                  <p>{tx("• หลีกเลี่ยง glipizide และ gliclazide เพราะน้ำตาลผันแปรระหว่างฟอกเลือด ใช้ glinide หรือ DPP-4 inhibitor ร่วมกับอินซูลินได้")}</p>
+                  <p>{tx("• ระวังการใช้ pioglitazone เพราะบวมน้ำและหัวใจล้มเหลว")}</p>
                 </div>
               </div>
             </div>
