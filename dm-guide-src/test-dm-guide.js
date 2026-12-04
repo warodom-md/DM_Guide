@@ -131,6 +131,12 @@ async function main() {
         const refsHeading = document.getElementById('refs-heading');
         report.hasReferencesSection = !!refsHeading;
 
+        // 7. Donate button opens the PromptPay QR pop-up
+        const donBtn = document.querySelector('[data-donate-btn]');
+        if (donBtn) donBtn.click();
+        const qr = document.querySelector('[data-donate-modal] [data-donate-qr]');
+        report.donateQr = !!(qr && (qr.getAttribute('src') || '').startsWith('data:image/'));
+
         return report;
       })()
     `);
@@ -194,7 +200,7 @@ async function main() {
     await sleep(500);
     try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) {}
 
-    if (results.rootMounted && results.cardFound && results.hasCardActionsTopRight && results.hasMaxDoseBadge && results.totalCards === 33 /* 36 drugs; default filter = currently registered in Thailand */ && errors.length === 0) {
+    if (results.rootMounted && results.cardFound && results.hasCardActionsTopRight && results.hasMaxDoseBadge && results.donateQr && results.totalCards === 33 /* 36 drugs; default filter = currently registered in Thailand */ && errors.length === 0) {
       console.log('\n>>> ALL DRUG CARDS AND FEATURES VERIFIED WITH ZERO ERRORS! <<<');
       process.exit(0);
     } else {

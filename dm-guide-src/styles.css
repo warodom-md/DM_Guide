@@ -173,3 +173,6 @@ html.dark textarea:focus {
   outline: none !important;
   box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.25) !important;
 }
+
+/* Donate pop-up: the QR card stays white in dark mode so it scans */
+html.dark div.light-lock.bg-white { background-color: #fff !important; }
