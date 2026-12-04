@@ -1,13 +1,14 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.8.4";
+const APP_VERSION = "v1.8.5";
 
 const changelogData = [
   {
-    version: "v1.8.4",
+    version: "v1.8.5",
     date: "December 4, 2026",
     dateTh: "4 ธันวาคม 2569",
     features: [
+      "Pictures from photos sent by the author: insulin glargine U300 (Toujeo SoloStar: light grey pen, white label with a navy 300 units/mL band, green injection button) and semaglutide SC (Ozempic 0.25/0.5 mg pen: light blue, white label with a red band, grey dose button).",
       "New on screen: the DKA/HHS diagnosis and severity table (CPG Table 1, p. 140) in the DKA window; chart 1 glucose tiers (p. 84) in the start wizard, with the tier for the values entered highlighted; and a 5th tab in the insulin calculator with the insulin table (CPG Table 2, p. 80) and the GLP-1 table (Table 3, p. 81). The Thai DRS options now come from the same data as CPG Table 1 (p. 17).",
       "The GLP-1 table shows the CPG values (half-life, therapeutic dose, frequency); start and titration doses stay on the drug cards, from the labels. Insulin table notes now come only from the CPG (p. 83-85, 142).",
       "Sources added to the insulin calculator: start 10 U/day and lower 10-20% for hypoglycaemia with no clear cause (ADA/EASD consensus 2018, figure 7); basal typically > 0.5 U/kg before mealtime insulin (ADA/EASD consensus 2022); the 500, 1800 and 1500 rules are labelled as starting estimates (Toyoshima 2015; Stoller 2002; Hegab 2019). Removed: \"reduce 2-4 U\" and the \"< 70-80\" trigger, which no source gave.",
@@ -26,6 +27,7 @@ const changelogData = [
       "Start wizard: CKD threshold note (chart 2 says UACR ≥ 200; the text on p. 82 says ≥ 300); second-drug options now include α-glucosidase inhibitors and repaglinide (chart 1, p. 84)."
     ],
     featuresTh: [
+      "เพิ่มภาพจากรูปที่ผู้จัดทำส่งมา: insulin glargine U300 (Toujeo SoloStar: ปากกาสีเทาอ่อน ฉลากขาวแถบน้ำเงินเข้ม 300 units/mL ปุ่มฉีดสีเขียว) และ semaglutide SC (ปากกา Ozempic 0.25/0.5 มก.: สีฟ้าอ่อน ฉลากขาวแถบแดง ปุ่มหมุนสีเทา)",
       "แสดงข้อมูลใหม่: ตารางเกณฑ์วินิจฉัยและความรุนแรง DKA/HHS (CPG ตารางที่ 1 หน้า 140) ในหน้าต่าง DKA; ระดับน้ำตาลตามแผนภูมิที่ 1 (หน้า 84) ในหน้าต่างเริ่มยา เน้นขั้นตามค่าที่กรอก; แท็บที่ 5 ในเครื่องคำนวณอินซูลินแสดงตารางอินซูลิน (ตารางที่ 2 หน้า 80) และตาราง GLP-1 (ตารางที่ 3 หน้า 81); ตัวเลือก Thai DRS ใช้ข้อมูลชุดเดียวกับ CPG ตารางที่ 1 (หน้า 17)",
       "ตาราง GLP-1 แสดงค่าตาม CPG (half-life ขนาดที่ใช้รักษา ความถี่) ส่วนขนาดเริ่มต้นและการปรับขนาดอยู่ที่การ์ดยาตามเอกสารกำกับยา; หมายเหตุในตารางอินซูลินมาจาก CPG เท่านั้น (หน้า 83-85, 142)",
       "เพิ่มแหล่งอ้างอิงในเครื่องคำนวณอินซูลิน: เริ่ม 10 ยูนิต/วัน และลดร้อยละ 10-20 เมื่อน้ำตาลต่ำโดยไม่พบสาเหตุ (ADA/EASD consensus 2018 รูปที่ 7); basal มักเกิน 0.5 ยูนิต/กก. ก่อนเพิ่มยาก่อนอาหาร (ADA/EASD consensus 2022); กฎ 500, 1800 และ 1500 ระบุว่าเป็นค่าประมาณเริ่มต้น (Toyoshima 2015; Stoller 2002; Hegab 2019) ตัด \"ลด 2-4 ยูนิต\" และเกณฑ์ \"< 70-80\" ที่ไม่มีแหล่งอ้างอิง",
