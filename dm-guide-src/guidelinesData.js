@@ -28,8 +28,8 @@ const guidelinesData = {
       },
       {
         tier: 3,
-        conditionTh: 'FPG 200-299 มก./ดล. หรือ A1C 9.0-9.9%',
-        conditionEn: 'FPG 200-299 mg/dL or A1C 9.0-9.9%',
+        conditionTh: 'FPG ≥ 200 มก./ดล. หรือ A1C ≥ 9.0% (พิจารณาเริ่ม 2 ชนิดได้)',
+        conditionEn: 'FPG ≥ 200 mg/dL or A1C ≥ 9.0% (may start two drugs)',
         actionTh: 'พิจารณาเริ่มยาเม็ดลดน้ำตาล 2 ชนิดพร้อมกันตั้งแต่แรก (Dual combination therapy): Metformin + Sulfonylurea หรือ Metformin + TZD (หรือทางเลือก DPP-4i, SGLT2i, AGI, Repaglinide, Basal insulin, GLP-1 RA)',
         actionEn: 'Consider initiating Dual Combination Therapy from diagnosis: Metformin + Sulfonylurea or Metformin + TZD (Alternative 2nd agent: DPP-4i, SGLT2i, AGI, repaglinide, basal insulin, GLP-1 RA).'
       },
@@ -52,8 +52,8 @@ const guidelinesData = {
       onset: '30 - 45 นาที',
       peak: '2 - 3 ชั่วโมง',
       duration: '4 - 8 ชั่วโมง',
-      notesTh: 'ฉีดก่อนอาหาร 30 นาที เป็นอินซูลินชนิดเดียวที่ใช้ฉีดเข้าเส้นเลือดดำ (IV) ได้',
-      notesEn: 'Inject 30 min before meals. Only insulin suitable for IV infusion in DKA/HHS.'
+      notesTh: 'ใช้หยดเข้าหลอดเลือดดำในการรักษา DKA/HHS (หน้า 142)',
+      notesEn: 'Given by IV infusion in DKA/HHS (p. 142)'
     },
     {
       categoryTh: 'ฮิวแมนอินซูลินออกฤทธิ์ปานกลาง (Insulin Isophane Suspension, NPH)',
@@ -62,8 +62,8 @@ const guidelinesData = {
       onset: '2 - 4 ชั่วโมง',
       peak: '4 - 8 ชั่วโมง',
       duration: '10 - 16 ชั่วโมง',
-      notesTh: 'ฉีดก่อนนอน (21.00-23.00 น.) หรือวันละ 2 ครั้ง ต้องคลึงขวดเบาๆ 10-20 ครั้งก่อนฉีด',
-      notesEn: 'Inject at bedtime (21:00-23:00) or BID. Roll gently 10-20 times before injection.'
+      notesTh: 'ฉีดก่อนนอน 21.00-23.00 น. หรือเช้าและก่อนนอน (หน้า 83, 85)',
+      notesEn: 'Bedtime, 21:00-23:00, or morning and bedtime (p. 83, 85)'
     },
     {
       categoryTh: 'ฮิวแมนอินซูลินผสมสำเร็จรูป (Premixed human insulin 30/70)',
@@ -72,8 +72,8 @@ const guidelinesData = {
       onset: '30 - 60 นาที',
       peak: '2 และ 8 ชั่วโมง',
       duration: '12 - 20 ชั่วโมง',
-      notesTh: 'ฉีดก่อนอาหารเช้าและเย็น 30 นาที ไม่สามารถปรับแยกขนาดยาออกฤทธิ์สั้น/ยาวได้',
-      notesEn: 'Inject 30 min before breakfast and dinner. Fixed ratio, cannot adjust components separately.'
+      notesTh: 'ฉีดวันละ 1-2 ครั้งก่อนอาหารเช้าและ/หรือเย็น ปรับขนาดอินซูลินแต่ละชนิดแยกกันไม่ได้ (หน้า 80, 84)',
+      notesEn: 'Once or twice daily before breakfast and/or dinner; the two insulins cannot be adjusted separately (p. 80, 84)'
     },
     {
       categoryTh: 'อินซูลินอะนาล็อกออกฤทธิ์เร็ว (Rapid-acting insulin analog, RAA)',
@@ -82,8 +82,8 @@ const guidelinesData = {
       onset: 'Lispro 5-15 นาที / Aspart, Glulisine 10-20 นาที',
       peak: '1 - 2 ชั่วโมง',
       duration: '3 - 4 ชั่วโมง',
-      notesTh: 'ฉีดทันทีก่อนอาหาร (0-15 นาที) หรือหลังอาหารทันที ลดน้ำตาลหลังอาหารได้ดี เสี่ยงน้ำตาลต่ำน้อยกว่า RI',
-      notesEn: 'Inject immediately before meals (0-15 min). Lower risk of delayed postprandial hypoglycemia.'
+      notesTh: 'ฉีดก่อนอาหารร่วมกับ basal insulin (basal-bolus หรือ basal-plus) (หน้า 83)',
+      notesEn: 'Before meals with basal insulin (basal-bolus or basal-plus) (p. 83)'
     },
     {
       categoryTh: 'อินซูลินอะนาล็อกออกฤทธิ์ยาว (Long-acting insulin analog, LAA)',
@@ -92,8 +92,8 @@ const guidelinesData = {
       onset: '2 ชั่วโมง',
       peak: 'ไม่มีพีค (Peakless / Flat)',
       duration: 'Glargine U100: 24 ชั่วโมง / Detemir: 18 - 24 ชั่วโมง',
-      notesTh: 'ฉีดวันละ 1 ครั้งเวลาเดียวกัน ไม่มีพีค ลดน้ำตาลต่ำตอนกลางคืนได้ดีกว่า NPH มาก',
-      notesEn: 'Once daily at same time. Flat profile, significantly less nocturnal hypoglycemia than NPH.'
+      notesTh: 'ฉีดตอนเย็นหรือก่อนนอน (glargine U100 ฉีดก่อนอาหารเช้าได้) ใช้แทน NPH ได้เมื่อน้ำตาลต่ำบ่อย (หน้า 83)',
+      notesEn: 'Evening or bedtime (glargine U100 can be given before breakfast); can replace NPH when hypoglycaemia is frequent (p. 83)'
     },
     {
       categoryTh: 'อินซูลินอะนาล็อกออกฤทธิ์ยาวพิเศษ (Ultra-long-acting insulin analog, ULAA)',
@@ -102,8 +102,8 @@ const guidelinesData = {
       onset: '6 ชั่วโมง',
       peak: 'ไม่มีพีค (Peakless)',
       duration: 'Degludec: 24 - 36+ ชั่วโมง / Toujeo: 24 - 30 ชั่วโมง',
-      notesTh: 'ฉีดวันละ 1 ครั้ง ยืดหยุ่นเวลาฉีดได้ (± 8-16 ชม. สำหรับ Degludec และ ± 3 ชม. สำหรับ Toujeo)',
-      notesEn: 'Once daily anytime. Flexible injection window (± 8-16 hrs for Degludec, ± 3 hrs for Toujeo).'
+      notesTh: 'ฉีดวันละครั้งเวลาเดิม เลื่อนได้ไม่เกิน 8-16 ชม. (degludec) และ 3 ชม. (glargine U300) (หน้า 83)',
+      notesEn: 'Once daily at the same time; may shift by up to 8-16 h (degludec) or 3 h (glargine U300) (p. 83)'
     },
     {
       categoryTh: 'อินซูลินอะนาล็อกผสมสำเร็จรูป (Biphasic insulin analogue)',
@@ -112,55 +112,21 @@ const guidelinesData = {
       onset: '10 - 20 นาที',
       peak: '1 และ 8 ชั่วโมง (Ryzodeg: 1 ชม.)',
       duration: 'NovoMix/Humalog Mix: 12-20 ชม. / Ryzodeg: 24-36 ชม.',
-      notesTh: 'ฉีดทันทีก่อนอาหารเช้าและ/หรือเย็น คุมน้ำตาลหลังมื้อได้เร็วและต่อเนื่อง',
-      notesEn: 'Inject immediately before breakfast and/or dinner.'
+      notesTh: 'ฉีดวันละ 1-2 ครั้งก่อนอาหารเช้าและ/หรือเย็น (หน้า 84)',
+      notesEn: 'Once or twice daily before breakfast and/or dinner (p. 84)'
     }
   ],
 
   // 3. GLP-1 Analogs & Fixed Ratio Combinations (CPG 2566 ตารางที่ 3 หน้า 81)
+  // CPG 2566 Table 3 (p. 81): half-life, therapeutic dose and frequency only (start and titration steps are on the drug cards, from the labels)
   glp1Table: [
-    {
-      name: 'Liraglutide (Victoza)',
-      type: 'SC Daily',
-      halfLife: '13 ชั่วโมง',
-      dose: '0.6 มก. วันละครั้ง x 1 สัปดาห์ -> ปรับเป็น 1.2 มก. (สูงสุด 1.8 มก.)',
-      frequency: 'วันละ 1 ครั้ง (ฉีด SC)'
-    },
-    {
-      name: 'Dulaglutide (Trulicity)',
-      type: 'SC Weekly',
-      halfLife: '4.5 - 4.7 วัน',
-      dose: '0.75 มก. สัปดาห์ละครั้ง -> ปรับเป็น 1.5 มก.',
-      frequency: 'สัปดาห์ละ 1 ครั้ง (ฉีด SC)'
-    },
-    {
-      name: 'Semaglutide (Ozempic)',
-      type: 'SC Weekly',
-      halfLife: '7 วัน',
-      dose: '0.25 มก. สัปดาห์ละครั้ง x 4 สัปดาห์ -> ปรับเป็น 0.5 มก. (สูงสุด 1.0 - 2.0 มก.)',
-      frequency: 'สัปดาห์ละ 1 ครั้ง (ฉีด SC)'
-    },
-    {
-      name: 'Oral Semaglutide (Rybelsus)',
-      type: 'Oral Tablet',
-      halfLife: '152 ชั่วโมง (~1 สัปดาห์)',
-      dose: '3 มก. วันละครั้ง x 30 วัน -> 7 มก. (สูงสุด 14 มก.) ตอนท้องว่างกับน้ำ ≤ 120 มล.',
-      frequency: 'วันละ 1 ครั้ง ตอนเช้าตื่นนอน'
-    },
-    {
-      name: 'Soliqua 100/50 & 100/33 (Glargine + Lixisenatide)',
-      type: 'Fixed Ratio Pen',
-      halfLife: 'Glargine 24 ชม. + Lixi 3 ชม.',
-      dose: 'ปรับตามขนาดยูนิตอินซูลินและให้ได้ขนาด Lixisenatide ที่ต้องการ (สูงสุด 60 dose steps)',
-      frequency: 'วันละ 1 ครั้ง ภายใน 1 ชม. ก่อนอาหาร'
-    },
-    {
-      name: 'Xultophy 100/3.6 (Degludec + Liraglutide)',
-      type: 'Fixed Ratio Pen',
-      halfLife: 'Degludec > 42 ชม. + Lira 13 ชม.',
-      dose: 'เริ่ม 10-16 dose steps วันละ 1 ครั้ง ปรับสัปดาห์ละ 2 dose steps (สูงสุด 50 dose steps)',
-      frequency: 'วันละ 1 ครั้ง พร้อมมื้ออาหาร'
-    }
+    { name: 'Liraglutide (Victoza)', halfLife: '13 ชั่วโมง', dose: '1.2 และ 1.8 มก.', frequency: 'วันละครั้ง' },
+    { name: 'Dulaglutide (Trulicity)', halfLife: '4.5 - 4.7 วัน', dose: '1.5 มก.', frequency: 'สัปดาห์ละครั้ง' },
+    { name: 'Semaglutide (Ozempic)', halfLife: '7 วัน', dose: '0.5 และ 1.0 มก.', frequency: 'สัปดาห์ละครั้ง' },
+    { name: 'Lixisenatide (มีเฉพาะในยาผสมกับ insulin glargine U100)', halfLife: '3 ชั่วโมง', dose: '10-20 mcg', frequency: 'วันละครั้ง' },
+    { name: 'Oral semaglutide (Rybelsus)', halfLife: '152 ชั่วโมง', dose: '7 และ 14 มก.', frequency: 'วันละครั้ง' },
+    { name: 'Soliqua 100/50 และ 100/33 (insulin glargine 100 U/mL + lixisenatide 50 หรือ 33 mcg/mL)', halfLife: 'N/A', dose: 'ปรับตามขนาดอินซูลินที่ต้องการและให้ได้ GLP-1 analog ในขนาดที่ใช้รักษา', frequency: 'วันละครั้ง' },
+    { name: 'Xultophy (insulin degludec 100 U/mL + liraglutide 3.6 mg/mL)', halfLife: 'N/A', dose: 'ปรับตามขนาดอินซูลินที่ต้องการและให้ได้ GLP-1 analog ในขนาดที่ใช้รักษา', frequency: 'วันละครั้ง' }
   ],
 
   // 4. CKD Renal Dosing Protocol (CPG 2566 ตารางที่ 2 หน้า 98)
@@ -227,7 +193,7 @@ const guidelinesData = {
 
   // 6. DKA & HHS Emergency Resuscitation (CPG 2566 บทที่ 12)
   dkaHhsTable: [
-    { param: 'ระดับน้ำตาลในเลือด (FPG)', mildDka: '≥ 250 มก./ดล.', modDka: '≥ 250 มก./ดล.', severeDka: '≥ 250 มก./ดล.', hhs: '≥ 600 มก./ดล. (สูงมาก)' },
+    { param: 'ระดับน้ำตาลในเลือด', mildDka: '≥ 250 มก./ดล.', modDka: '≥ 250 มก./ดล.', severeDka: '≥ 250 มก./ดล.', hhs: '≥ 600 มก./ดล. (สูงมาก)' },
     { param: 'Arterial / Venous pH', mildDka: '7.25 - 7.29', modDka: '7.00 - 7.24', severeDka: '< 7.00', hhs: '> 7.30' },
     { param: 'Serum Bicarbonate (HCO3)', mildDka: '15 - 18 mEq/L', modDka: '10 - < 15 mEq/L', severeDka: '< 10 mEq/L', hhs: '> 18 mEq/L' },
     { param: 'Urine / Blood Ketones', mildDka: 'บวก (β-OHB ≥ 3 mmol/L)', modDka: 'บวก (β-OHB ≥ 3 mmol/L)', severeDka: 'บวก (β-OHB ≥ 3 mmol/L)', hhs: 'ลบ หรือ พบน้อย (< 3 mmol/L)' },

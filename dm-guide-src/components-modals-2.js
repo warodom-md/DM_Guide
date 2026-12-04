@@ -172,7 +172,7 @@ const HypoModal = ({ isOpen, onClose, lang }) => {
                 <ul className="list-disc pl-5 space-y-1">
                   <li><strong>{tx("ห้ามกรอกน้ำหรืออาหารทางปากเด็ดขาด")}</strong>{tx(" เพราะจะสำลักลงปอด")}</li>
                   <li>{tx("จัดท่านอนตะแคงและเปิดทางเดินหายใจ")}</li>
-                  <li>{tx("หากมี ")}<strong>Glucagon kit:</strong>{tx(" ฉีด 1 มก. SC หรือ IM (เด็กหนัก < 25 กก. ฉีด 0.5 มก.) น้ำตาลจะเริ่มขึ้นใน 10-15 นาที")}</li>
+                  <li>{tx("หากมี ")}<strong>Glucagon kit:</strong>{tx(" ฉีด 1 มก. SC หรือ IM น้ำตาลจะเริ่มขึ้นใน 10-15 นาที")}</li>
                   <li>{tx("หากไม่มีกลูคากอน ให้ใช้น้ำหวานเข้มข้นหรือน้ำผึ้งป้ายกระพุ้งแก้มข้างที่นอนตะแคง และรีบโทรเรียกรถพยาบาล 1669")}</li>
                 </ul>
               </div>
@@ -313,6 +313,36 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
                 <p className="text-[10px] text-slate-400">{parseFloat(anionGap) >= 12 ? 'High Anion Gap Acidosis' : 'Na - (Cl + HCO3)'}</p>
               </div>
             </div>
+          </div>
+
+          {/* Diagnosis and severity (CPG 2566 Table 1, p. 140) */}
+          <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60" data-dka-table>
+            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">{lang === 'th' ? 'เกณฑ์วินิจฉัยและความรุนแรง DKA / HHS:' : 'DKA / HHS diagnosis and severity:'}</h4>
+            <div className="overflow-x-auto relative rounded-xl border border-slate-200 dark:border-slate-700">
+              <table className="w-full min-w-[560px] text-xs border-separate border-spacing-0">
+                <thead>
+                  <tr className="bg-white dark:bg-slate-900 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <th className="px-2 py-1.5 text-left sticky left-0 bg-white dark:bg-slate-900"></th>
+                    <th className="px-2 py-1.5 text-left">Mild DKA</th>
+                    <th className="px-2 py-1.5 text-left">Moderate DKA</th>
+                    <th className="px-2 py-1.5 text-left">Severe DKA</th>
+                    <th className="px-2 py-1.5 text-left">HHS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {GD().dkaHhsTable.map((r, i) => (
+                    <tr key={i} className="align-top">
+                      <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 sticky left-0 bg-slate-50 dark:bg-slate-800 min-w-[120px]">{r.param}</td>
+                      <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">{r.mildDka}</td>
+                      <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">{r.modDka}</td>
+                      <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">{r.severeDka}</td>
+                      <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">{r.hhs}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 บทที่ 12 ตารางที่ 1 หน้า 140' : 'Source: CPG 2566 chapter 12, Table 1, p. 140'}</p>
           </div>
 
           {/* 4 Pillars of Resuscitation */}
@@ -557,6 +587,8 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
 
   if (!isOpen) return null;
 
+  // Option text from the guideline data (CPG 2566 Table 1, p. 17)
+  const drsLabel = (it) => it.range + ' (' + it.points + (lang === 'th' ? ' คะแนน)' : it.points === 1 ? ' point)' : ' points)');
   const totalScore = agePts + bmiPts + whtrPts + bpPts + famPts + (hasFpg ? fpgPts : 0);
 
   // Risk interpretation
@@ -631,12 +663,7 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
           <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
             <label className="font-bold text-slate-800 dark:text-slate-200 block mb-2">{tx("1. อายุ (ปี):")}</label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { label: tx("35 - 44 ปี (1 คะแนน)"), pts: 1 },
-                { label: tx("45 - 49 ปี (2 คะแนน)"), pts: 2 },
-                { label: tx("50 - 59 ปี (3 คะแนน)"), pts: 3 },
-                { label: tx("≥ 60 ปีขึ้นไป (4 คะแนน)"), pts: 4 }
-              ].map((opt, i) => (
+              {GD().thaiDrs.ageItems.map((it) => ({ label: drsLabel(it), pts: it.points })).map((opt, i) => (
                 <button
                   key={i}
                   type="button"
@@ -655,11 +682,7 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
           <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
             <label className="font-bold text-slate-800 dark:text-slate-200 block mb-2">{tx("2. ดัชนีมวลกาย BMI (กก./ตร.ม.):")}</label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {[
-                { label: tx("< 23 kg/m² (0 คะแนน)"), pts: 0 },
-                { label: tx("23 - 27.49 kg/m² (1 คะแนน)"), pts: 1 },
-                { label: tx("≥ 27.5 kg/m² ขึ้นไป (3 คะแนน)"), pts: 3 }
-              ].map((opt, i) => (
+              {GD().thaiDrs.bmiItems.map((it) => ({ label: drsLabel(it), pts: it.points })).map((opt, i) => (
                 <button
                   key={i}
                   type="button"
@@ -678,11 +701,7 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
           <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
             <label className="font-bold text-slate-800 dark:text-slate-200 block mb-2">{tx("3. สัดส่วนรอบเอวต่อความสูง (Waist-to-Height Ratio):")}</label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {[
-                { label: tx("รอบเอว ≤ ส่วนสูง ÷ 2 (≤ 0.5) (0 คะแนน)"), pts: 0 },
-                { label: tx("รอบเอวต่อความสูง > 0.5 - 0.6 (3 คะแนน)"), pts: 3 },
-                { label: tx("รอบเอวต่อความสูง > 0.6 (5 คะแนน)"), pts: 5 }
-              ].map((opt, i) => (
+              {GD().thaiDrs.whtrItems.map((it) => ({ label: drsLabel(it), pts: it.points })).map((opt, i) => (
                 <button
                   key={i}
                   type="button"
@@ -701,11 +720,7 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
           <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
             <label className="font-bold text-slate-800 dark:text-slate-200 block mb-2">{tx("4. ความดันโลหิตสูง:")}</label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              {[
-                { label: tx("ไม่มี (< 120/80 mmHg) (0 คะแนน)"), pts: 0 },
-                { label: tx("120-139 / 80-89 mmHg (2 คะแนน)"), pts: 2 },
-                { label: tx("เป็นความดันสูง (≥ 140/90 หรือทานยา) (4 คะแนน)"), pts: 4 }
-              ].map((opt, i) => (
+              {GD().thaiDrs.bpItems.map((it) => ({ label: drsLabel(it), pts: it.points })).map((opt, i) => (
                 <button
                   key={i}
                   type="button"
@@ -724,10 +739,7 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
           <div className="bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
             <label className="font-bold text-slate-800 dark:text-slate-200 block mb-2">{tx("5. ประวัติโรคเบาหวานในญาติสายตรง (พ่อ แม่ พี่ หรือน้อง):")}</label>
             <div className="grid grid-cols-2 gap-2">
-              {[
-                { label: tx("ไม่มีประวัติ (0 คะแนน)"), pts: 0 },
-                { label: tx("มีประวัติในญาติสายตรง (2 คะแนน)"), pts: 2 }
-              ].map((opt, i) => (
+              {GD().thaiDrs.familyItems.map((it) => ({ label: drsLabel(it), pts: it.points })).map((opt, i) => (
                 <button
                   key={i}
                   type="button"
@@ -753,10 +765,7 @@ const ThaiDrsModal = ({ isOpen, onClose, lang }) => {
             </div>
             {hasFpg && (
               <div className="grid grid-cols-2 gap-2">
-                {[
-                  { label: tx("< 100 mg/dL (0 คะแนน)"), pts: 0 },
-                  { label: tx("100 - 125 mg/dL (5 คะแนน)"), pts: 5 }
-                ].map((opt, i) => (
+                {GD().thaiDrs.fpgItems.map((it) => ({ label: drsLabel(it), pts: it.points })).map((opt, i) => (
                   <button
                     key={i}
                     type="button"

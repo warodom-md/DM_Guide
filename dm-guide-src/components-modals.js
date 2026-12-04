@@ -15,6 +15,8 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
   const a1c = parseFloat(a1cInput) || 0;
   const fpg = parseFloat(fpgInput) || 0;
   const hasHighRiskComorbidity = hasAscvd || hasHf || hasCkd || hasObesity;
+  // Chart 1 (CPG 2566 p. 84) tier for the values entered; the top tier needs symptoms of high glucose
+  const tierIdx = hasSymptoms && (a1c >= 10 || fpg >= 300) ? 3 : a1c >= 9 || fpg >= 200 ? 2 : a1c >= 8 || fpg >= 160 ? 1 : 0;
 
   // Decision Logic based on Thai CPG 2566 Diagram 1 & 2
   let pathwayType = '';
@@ -104,7 +106,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
         : 'FPG ≥ 160 mg/dL or A1C ≥ 8.0%: Initiate Metformin monotherapy immediately alongside lifestyle modification.';
       recommendations.push({
         priority: tx("ยาขนานแรก (First-line Monotherapy)"),
-        drugGroup: tx("Metformin (เริ่ม 500 มก. วันละ 1-2 ครั้ง พร้อมอาหาร ค่อยๆ ปรับเพิ่มจนถึง 1,500-2,000 มก./วัน)"),
+        drugGroup: tx("Metformin (เริ่ม 500 มก. วันละ 2 ครั้ง หรือ 850 มก. วันละครั้ง พร้อมอาหาร เพิ่มทีละ 500 มก./สัปดาห์ หรือ 850 มก. ทุก 2 สัปดาห์ สูงสุด 2,550 มก./วัน ตามฉลากยาสหรัฐฯ)"),
         reasonTh: 'ราคาประหยัด ปลอดภัยสูง ไม่ทำให้น้ำหนักเพิ่ม และไม่ทำให้น้ำตาลต่ำเมื่อใช้เดี่ยวๆ',
         reasonEn: 'Inexpensive, safe, weight-neutral, minimal hypoglycemia risk.'
       });
@@ -317,6 +319,21 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
               {escalation}
             </div>
           </div>
+
+          {/* Chart 1 tiers (CPG 2566 p. 84) */}
+          <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60" data-wizard-tiers>
+            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">{lang === 'th' ? 'แผนภูมิที่ 1: ระดับน้ำตาลเมื่อวินิจฉัยและการเริ่มยา' : 'Chart 1: glucose at diagnosis and first treatment'}</h4>
+            <div className="space-y-2">
+              {guidelinesData.startingAlgorithm.glycemicTiers.map((t, i) => (
+                <div key={t.tier} data-tier={t.tier} data-current={i === tierIdx ? '1' : '0'}
+                  className={`p-2.5 rounded-xl border text-xs ${i === tierIdx ? 'border-teal-500 ring-1 ring-teal-500 bg-teal-50 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'}`}>
+                  <span className="block font-bold text-slate-800 dark:text-slate-100">{lang === 'th' ? t.conditionTh : t.conditionEn}</span>
+                  <span className="block mt-0.5 leading-snug text-slate-600 dark:text-slate-300">{lang === 'th' ? t.actionTh : t.actionEn}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 แผนภูมิที่ 1 หน้า 84 (กรอบที่เน้น = ตามค่าที่กรอก)' : 'Source: CPG 2566 chart 1, p. 84 (highlighted = from the values entered)'}</p>
+          </div>
         </div>
 
         {/* Footer */}
@@ -419,7 +436,8 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
             { key: 'basal', labelTh: '1. เริ่ม Basal Insulin (T2D)', labelEn: '1. Basal Initiation' },
             { key: 'basal_bolus', labelTh: '2. แผน Basal-Bolus', labelEn: '2. Basal-Bolus Regimen' },
             { key: 'correction', labelTh: '3. คำนวณ ICR & ISF (Bolus)', labelEn: '3. ICR & ISF Calculator' },
-            { key: 'ckd', labelTh: '4. ปรับขนาดในโรคไต (CKD)', labelEn: '4. Renal Adjustment' }
+            { key: 'ckd', labelTh: '4. ปรับขนาดในโรคไต (CKD)', labelEn: '4. Renal Adjustment' },
+            { key: 'tables', labelTh: '5. ตารางอินซูลินและ GLP-1', labelEn: '5. Insulin & GLP-1 tables' }
           ].map(tab => (
             <button
               key={tab.key}
@@ -479,9 +497,9 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                 <div className="text-xs text-slate-700 dark:text-slate-300 space-y-1.5 leading-relaxed">
                   <p><strong>{tx("ตัวเลือกยาฉีด:")}</strong></p>
                   <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
-                    <li><strong>NPH:</strong>{tx(" ฉีดเวลา 21.00 - 23.00 น. ก่อนนอน (ต้องคลึงขวดเบาๆ 10-20 ครั้ง)")}</li>
-                    <li><strong>LAA (Glargine U100 / Detemir):</strong>{tx(" ฉีดตอนเย็นหรือก่อนนอน เวลาเดียวกันทุกวัน (ลดน้ำตาลต่ำกลางดึกได้ดีกว่า NPH)")}</li>
-                    <li><strong>ULAA (Degludec / Glargine U300):</strong>{tx(" ฉีดเวลาใดก็ได้ของวัน มีความยืดหยุ่นสูง เหมาะมากในผู้สูงอายุหรือผู้ที่เกิดน้ำตาลต่ำบ่อย")}</li>
+                    <li><strong>NPH:</strong>{tx(" ฉีดก่อนนอน 21.00-23.00 น.")}</li>
+                    <li><strong>LAA (Glargine U100 / Detemir):</strong>{tx(" ฉีดตอนเย็นหรือก่อนนอน (glargine U100 ฉีดก่อนอาหารเช้าได้) พิจารณาใช้เมื่อเกิดน้ำตาลต่ำบ่อยจาก NPH")}</li>
+                    <li><strong>ULAA (Degludec / Glargine U300):</strong>{tx(" ฉีดวันละครั้งเวลาเดิม เลื่อนได้ไม่เกิน 8-16 ชม. (degludec) และ 3 ชม. (glargine U300) พิจารณาในผู้ที่เกิดน้ำตาลต่ำบ่อยหรือต้องการความสะดวกในการฉีด")}</li>
                   </ul>
                 </div>
               </div>
@@ -499,9 +517,10 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                   <ul className="list-disc pl-5 space-y-1">
                     <li>{tx("ตรวจระดับน้ำตาลปลายนิ้วตอนเช้าขณะอดอาหารอย่างน้อยสัปดาห์ละ 3 ครั้ง")}</li>
                     <li>{tx("หากค่าน้ำตาลเช้าเฉลี่ย ")}<strong>{tx("> 130 มก./ดล.")}</strong>{tx(": ปรับเพิ่ม Basal Insulin ครั้งละ ")}<strong>{tx("2 - 4 ยูนิต ทุก 3 - 7 วัน")}</strong>{tx(" จนบรรลุเป้าหมาย")}</li>
-                    <li>{tx("หากค่าน้ำตาลเช้าเฉลี่ย ")}<strong>{tx("< 70-80 มก./ดล. หรือเกิดน้ำตาลต่ำ")}</strong>{tx(": ปรับลดขนาดยาลง ")}<strong>{tx("2 - 4 ยูนิต หรือลดลงร้อยละ 10-20")}</strong>{tx(" ทันที")}</li>
+                    <li>{tx("หากเกิดภาวะน้ำตาลต่ำ: ")}<strong>{tx("หาสาเหตุก่อน ถ้าไม่พบสาเหตุให้ลดขนาดยาลงร้อยละ 10-20")}</strong></li>
                     <li>{tx("หากขนาดยา Basal Insulin เกิน ")}<strong>{tx("0.5 ยูนิต/กก./วัน")}</strong>{tx(" แล้ว A1C ยังไม่ถึงเป้าหมาย: พิจารณาเริ่ม Basal-Plus (เพิ่มยาฉีดออกฤทธิ์เร็ว 1 มื้อ) หรือ Basal-Bolus")}</li>
                   </ul>
+                  <p className="text-[10px] leading-snug text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 หน้า 30 และ 83-84 (เป้าหมาย, 0.1-0.2 ยูนิต/กก., เพิ่ม 2-4 ยูนิตทุก 3-7 วัน); ADA/EASD consensus 2018 รูปที่ 7 (เริ่ม 10 ยูนิต/วัน, ลดร้อยละ 10-20 เมื่อน้ำตาลต่ำ); ADA/EASD consensus 2022 (basal มักเกิน 0.5 ยูนิต/กก. ก่อนต้องเพิ่มยาก่อนอาหาร)' : 'Sources: CPG 2566 p. 30 and 83-84 (target, 0.1-0.2 U/kg, +2-4 U every 3-7 days); ADA/EASD consensus 2018, figure 7 (start 10 U/day; lower 10-20% for hypoglycaemia); ADA/EASD consensus 2022 (basal typically > 0.5 U/kg before mealtime insulin is added)'}</p>
                 </div>
               </div>
             </div>
@@ -576,6 +595,8 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                     <p className="text-[10px] text-slate-400 mt-0.5">{tx("สูตร: 1800 ÷ TDD (หรือ 1500 ÷ TDD สำหรับ RI = ")}{isfRegular}{tx(" มก./ดล.)")}</p>
                   </div>
                 </div>
+
+                <p className="mb-3 text-[10px] leading-snug text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: กฎ 500, 1800 และ 1500 เป็นค่าประมาณเริ่มต้นที่ไม่มีใน CPG 2566 (Toyoshima 2015 Diabetol Metab Syndr; Stoller 2002 Postgrad Med) ค่าจริงของแต่ละคนอาจต่างไป (Hegab 2019 Pediatr Diabetes) ให้ปรับตามผลน้ำตาล' : 'Sources: the 500, 1800 and 1500 rules are starting estimates not given in CPG 2566 (Toyoshima 2015, Diabetol Metab Syndr; Stoller 2002, Postgrad Med); individual values can differ (Hegab 2019, Pediatr Diabetes), so adjust to glucose results'}</p>
 
                 {/* Live Bolus Calculator */}
                 <div className="p-4 bg-teal-50/50 dark:bg-teal-950/30 rounded-xl border border-teal-200 dark:border-teal-800 space-y-3">
@@ -656,6 +677,54 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                   <p>{tx("• หลีกเลี่ยง glipizide และ gliclazide เพราะน้ำตาลผันแปรระหว่างฟอกเลือด ใช้ glinide หรือ DPP-4 inhibitor ร่วมกับอินซูลินได้")}</p>
                   <p>{tx("• ระวังการใช้ pioglitazone เพราะบวมน้ำและหัวใจล้มเหลว")}</p>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 5: INSULIN AND GLP-1 TABLES (CPG 2566 Tables 2-3, p. 80-81) */}
+          {calcMode === 'tables' && (
+            <div className="space-y-4" data-insulin-tables>
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+                <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">{lang === 'th' ? 'อินซูลินในประเทศไทยและเวลาการออกฤทธิ์' : 'Insulins in Thailand and their time course'}</h4>
+                <div className="overflow-x-auto relative rounded-xl border border-slate-200 dark:border-slate-700">
+                  <table className="w-full min-w-[640px] text-xs border-separate border-spacing-0">
+                    <thead><tr className="bg-white dark:bg-slate-900 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <th className="px-2 py-1.5 text-left">{lang === 'th' ? 'ชนิด' : 'Type'}</th><th className="px-2 py-1.5 text-left">{lang === 'th' ? 'เริ่มออกฤทธิ์' : 'Onset'}</th><th className="px-2 py-1.5 text-left">{lang === 'th' ? 'สูงสุด' : 'Peak'}</th><th className="px-2 py-1.5 text-left">{lang === 'th' ? 'ระยะเวลา' : 'Duration'}</th><th className="px-2 py-1.5 text-left">{lang === 'th' ? 'วิธีใช้' : 'How it is used'}</th>
+                    </tr></thead>
+                    <tbody>
+                      {guidelinesData.insulinsTable.map((r, i) => { const g = GD().insulinsTable[i]; return (
+                        <tr key={i}>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top min-w-[170px]"><span className="block font-semibold text-slate-800 dark:text-slate-100">{lang === 'th' ? r.categoryTh : r.categoryEn}</span><span className="block text-[10px] text-slate-500 dark:text-slate-400">{r.brands}</span></td>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top text-slate-700 dark:text-slate-300">{g.onset}</td>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top text-slate-700 dark:text-slate-300">{g.peak}</td>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top text-slate-700 dark:text-slate-300">{g.duration}</td>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top min-w-[180px] text-slate-600 dark:text-slate-300 leading-snug">{lang === 'th' ? r.notesTh : r.notesEn}</td>
+                        </tr>); })}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 ตารางที่ 2 หน้า 80; วิธีใช้จากหน้า 83-85 และ 142' : 'Source: CPG 2566 Table 2, p. 80; use from p. 83-85 and 142'}</p>
+              </div>
+              <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+                <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">{lang === 'th' ? 'ยา GLP-1 analog ในประเทศไทยและการบริหารยา' : 'GLP-1 analogs in Thailand and how they are given'}</h4>
+                <div className="overflow-x-auto relative rounded-xl border border-slate-200 dark:border-slate-700">
+                  <table className="w-full min-w-[560px] text-xs border-separate border-spacing-0">
+                    <thead><tr className="bg-white dark:bg-slate-900 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <th className="px-2 py-1.5 text-left">{lang === 'th' ? 'ยา' : 'Drug'}</th><th className="px-2 py-1.5 text-left">Half-life</th><th className="px-2 py-1.5 text-left">{lang === 'th' ? 'ขนาดที่ใช้รักษา' : 'Therapeutic dose'}</th><th className="px-2 py-1.5 text-left">{lang === 'th' ? 'ความถี่' : 'Frequency'}</th>
+                    </tr></thead>
+                    <tbody>
+                      {GD().glp1Table.map((r, i) => (
+                        <tr key={i}>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top min-w-[170px] font-semibold text-slate-800 dark:text-slate-100">{r.name}</td>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top text-slate-700 dark:text-slate-300 whitespace-nowrap">{r.halfLife}</td>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top min-w-[160px] text-slate-700 dark:text-slate-300 leading-snug">{r.dose}</td>
+                          <td className="px-2 py-1.5 border-t border-slate-200 dark:border-slate-700 align-top text-slate-700 dark:text-slate-300 whitespace-nowrap">{r.frequency}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 ตารางที่ 3 หน้า 81 (ขนาดเริ่มต้นและการปรับขนาดดูที่การ์ดยา ตามเอกสารกำกับยา)' : 'Source: CPG 2566 Table 3, p. 81 (start and titration doses are on the drug cards, from the product labels)'}</p>
               </div>
             </div>
           )}

@@ -1,13 +1,17 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.8.3";
+const APP_VERSION = "v1.8.4";
 
 const changelogData = [
   {
-    version: "v1.8.3",
+    version: "v1.8.4",
     date: "December 4, 2026",
     dateTh: "4 ธันวาคม 2569",
     features: [
+      "New on screen: the DKA/HHS diagnosis and severity table (CPG Table 1, p. 140) in the DKA window; chart 1 glucose tiers (p. 84) in the start wizard, with the tier for the values entered highlighted; and a 5th tab in the insulin calculator with the insulin table (CPG Table 2, p. 80) and the GLP-1 table (Table 3, p. 81). The Thai DRS options now come from the same data as CPG Table 1 (p. 17).",
+      "The GLP-1 table shows the CPG values (half-life, therapeutic dose, frequency); start and titration doses stay on the drug cards, from the labels. Insulin table notes now come only from the CPG (p. 83-85, 142).",
+      "Sources added to the insulin calculator: start 10 U/day and lower 10-20% for hypoglycaemia with no clear cause (ADA/EASD consensus 2018, figure 7); basal typically > 0.5 U/kg before mealtime insulin (ADA/EASD consensus 2022); the 500, 1800 and 1500 rules are labelled as starting estimates (Toyoshima 2015; Stoller 2002; Hegab 2019). Removed: \"reduce 2-4 U\" and the \"< 70-80\" trigger, which no source gave.",
+      "Start wizard metformin dose now follows the US label (500 mg twice daily or 850 mg once daily with meals; +500 mg weekly or +850 mg every 2 weeks; maximum 2,550 mg/day). Basal insulin options follow CPG p. 83 (no vial-rolling count). Glucagon: removed the child dose (adult guide, no source here).",
       "Content audit of the tool windows against CPG 2566 (December 4, 2026). Corrected to the CPG:",
       "DKA/HHS: anion gap ≥ 10 (mild) and ≥ 12 (moderate, severe and HHS; p. 140); switch to 5% dextrose at 250 mg/dL in both DKA and HHS; if glucose falls too slowly, raise insulin by at least 1 U/h each hour (not \"double it\"); bicarbonate when pH ≤ 6.9, KCl only if K ≤ 5.5, over 1-2 h (p. 141-144).",
       "Hypoglycaemia: level 2 is ≤ 54 mg/dL (p. 124); the 15 g food list now matches the CPG (adds ice cream 2 scoops and rice porridge ½ bowl; removes sugar water and sweets, which the CPG does not list; fresh milk 240 mL = 15 g) (p. 126); IV cannula size 20 (p. 129).",
@@ -22,6 +26,10 @@ const changelogData = [
       "Start wizard: CKD threshold note (chart 2 says UACR ≥ 200; the text on p. 82 says ≥ 300); second-drug options now include α-glucosidase inhibitors and repaglinide (chart 1, p. 84)."
     ],
     featuresTh: [
+      "แสดงข้อมูลใหม่: ตารางเกณฑ์วินิจฉัยและความรุนแรง DKA/HHS (CPG ตารางที่ 1 หน้า 140) ในหน้าต่าง DKA; ระดับน้ำตาลตามแผนภูมิที่ 1 (หน้า 84) ในหน้าต่างเริ่มยา เน้นขั้นตามค่าที่กรอก; แท็บที่ 5 ในเครื่องคำนวณอินซูลินแสดงตารางอินซูลิน (ตารางที่ 2 หน้า 80) และตาราง GLP-1 (ตารางที่ 3 หน้า 81); ตัวเลือก Thai DRS ใช้ข้อมูลชุดเดียวกับ CPG ตารางที่ 1 (หน้า 17)",
+      "ตาราง GLP-1 แสดงค่าตาม CPG (half-life ขนาดที่ใช้รักษา ความถี่) ส่วนขนาดเริ่มต้นและการปรับขนาดอยู่ที่การ์ดยาตามเอกสารกำกับยา; หมายเหตุในตารางอินซูลินมาจาก CPG เท่านั้น (หน้า 83-85, 142)",
+      "เพิ่มแหล่งอ้างอิงในเครื่องคำนวณอินซูลิน: เริ่ม 10 ยูนิต/วัน และลดร้อยละ 10-20 เมื่อน้ำตาลต่ำโดยไม่พบสาเหตุ (ADA/EASD consensus 2018 รูปที่ 7); basal มักเกิน 0.5 ยูนิต/กก. ก่อนเพิ่มยาก่อนอาหาร (ADA/EASD consensus 2022); กฎ 500, 1800 และ 1500 ระบุว่าเป็นค่าประมาณเริ่มต้น (Toyoshima 2015; Stoller 2002; Hegab 2019) ตัด \"ลด 2-4 ยูนิต\" และเกณฑ์ \"< 70-80\" ที่ไม่มีแหล่งอ้างอิง",
+      "ขนาด metformin ในหน้าต่างเริ่มยาตามฉลากยาสหรัฐฯ (500 มก. วันละ 2 ครั้ง หรือ 850 มก. วันละครั้ง พร้อมอาหาร เพิ่ม 500 มก./สัปดาห์ หรือ 850 มก. ทุก 2 สัปดาห์ สูงสุด 2,550 มก./วัน); ตัวเลือก basal insulin ตาม CPG หน้า 83 (ตัดจำนวนครั้งการคลึงขวด); glucagon ตัดขนาดในเด็ก (คู่มือผู้ใหญ่ ไม่มีแหล่งอ้างอิง)",
       "ตรวจสอบเนื้อหาเครื่องมือทั้งหมดเทียบกับ CPG 2566 (4 ธันวาคม 2569) และแก้ให้ตรงกับ CPG:",
       "DKA/HHS: anion gap ≥ 10 (mild) และ ≥ 12 (moderate, severe และ HHS; หน้า 140) เปลี่ยนเป็น 5% dextrose ที่ 250 มก./ดล. ทั้ง DKA และ HHS ถ้าน้ำตาลลดช้าให้เพิ่มอินซูลินอย่างน้อย 1 ยูนิต/ชม. ทุกชั่วโมง (ไม่ใช่เพิ่ม 2 เท่า) ให้ไบคาร์บอเนตเมื่อ pH ≤ 6.9 ใส่ KCl เมื่อ K ≤ 5.5 หยดใน 1-2 ชม. (หน้า 141-144)",
       "น้ำตาลต่ำ: ระดับ 2 คือ ≤ 54 มก./ดล. (หน้า 124) รายการอาหาร 15 กรัมตรง CPG (เพิ่มไอศกรีม 2 สกูป และข้าวต้มหรือโจ๊ก ½ ถ้วยชาม ตัดน้ำตาลละลายน้ำและลูกอมที่ CPG ไม่ได้ระบุ นมสด 240 มล. = 15 กรัม) (หน้า 126) เข็มเบอร์ 20 (หน้า 129)",
