@@ -1,8 +1,19 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.8.6";
+const APP_VERSION = "v1.8.7";
 
 const changelogData = [
+  {
+    version: "v1.8.7",
+    date: "December 24, 2026",
+    dateTh: "24 ธันวาคม 2569",
+    features: [
+      "The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log."
+    ],
+    featuresTh: [
+      "เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้"
+    ]
+  },
   {
     version: "v1.8.6",
     date: "December 4, 2026",
