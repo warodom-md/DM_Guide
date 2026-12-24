@@ -8,10 +8,12 @@ const changelogData = [
     date: "December 24, 2026",
     dateTh: "24 ธันวาคม 2569",
     features: [
-      "The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log."
+      "The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.",
+      "Start wizard: new block that sets the Thai CPG 2566 beside the ADA/EASD consensus 2026 and the ADA Standards 2027 (goals, first drug, heart and kidney disease, insulin)."
     ],
     featuresTh: [
-      "เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้"
+      "เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้",
+      "หน้าต่างเริ่มยา: เพิ่มส่วนเทียบ CPG 2566 กับ ADA/EASD consensus 2026 และ ADA Standards 2027 (เป้าหมาย ยาตัวแรก โรคหัวใจและไต อินซูลิน)"
     ]
   },
   {
@@ -230,6 +232,20 @@ const REFERENCES = [
     url: 'https://doi.org/10.2337/dc24-S009',
     usedForEn: 'Organoprotective prioritization with SGLT2i and GLP-1 RA in ASCVD, Heart Failure, and Diabetic Kidney Disease.',
     usedForTh: 'การจัดลำดับยาปกป้องอวัยวะ (SGLT2i และ GLP-1 RA) ในผู้ป่วย ASCVD, หัวใจล้มเหลว HF, และโรคไตเรื้อรัง CKD'
+  },
+  {
+    key: 'easd2026',
+    cite: 'Management of type 2 diabetes, 2026. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD). Diabetologia 2026.',
+    url: 'https://doi.org/10.1007/s00125-026-06855-7',
+    usedForEn: 'ADA/EASD column of the guideline comparison in the start wizard.',
+    usedForTh: 'คอลัมน์ ADA/EASD ในส่วนเทียบแนวทางของหน้าต่างเริ่มยา'
+  },
+  {
+    key: 'ada2027',
+    cite: 'American Diabetes Association Professional Practice Committee for Diabetes. Standards of Care in Diabetes—2027, sections 6, 9, 10 and 13. Diabetes Care 2027;50(Suppl. 1).',
+    url: 'https://doi.org/10.2337/dc27-S009',
+    usedForEn: 'ADA 2027 column of the guideline comparison in the start wizard.',
+    usedForTh: 'คอลัมน์ ADA 2027 ในส่วนเทียบแนวทางของหน้าต่างเริ่มยา'
   },
   {
     key: 'kdigo2023',

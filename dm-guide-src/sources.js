@@ -3,6 +3,12 @@
 const SRC_CPG_URL = 'https://drive.google.com/file/d/1OAIDiCyGsJYA1-wTAxoOu6yL_YL9c7IG/view';
 const SRC = {
   cpgA1c: { en: 'CPG 2566, Table 1 (pp. 78-79): A1C lowering by drug class', th: 'CPG 2566 ตารางที่ 1 (หน้า 78-79): ประสิทธิภาพลด A1C ตามกลุ่มยา', url: SRC_CPG_URL },
+  cpgGoals: { en: 'CPG 2566, Tables 1, 2 and 4 (pp. 30-33): goals; charts 1 (p. 84) and 2: drug choice', th: 'CPG 2566 ตารางที่ 1, 2 และ 4 (หน้า 30-33): เป้าหมาย; แผนภูมิที่ 1 (หน้า 84) และ 2: การเลือกยา', url: SRC_CPG_URL },
+  easd2026: { en: 'ADA/EASD consensus report 2026', th: 'ADA/EASD consensus report 2026', url: 'https://doi.org/10.1007/s00125-026-06855-7' },
+  ada2027Goals: { en: 'ADA Standards of Care 2027, section 6 (goals)', th: 'ADA Standards of Care 2027 หมวด 6 (เป้าหมาย)', url: 'https://doi.org/10.2337/dc27-S006' },
+  ada2027Drugs: { en: 'section 9 (drugs)', th: 'หมวด 9 (ยา)', url: 'https://doi.org/10.2337/dc27-S009' },
+  ada2027Cv: { en: 'section 10 (blood pressure, LDL-C)', th: 'หมวด 10 (ความดัน, LDL-C)', url: 'https://doi.org/10.2337/dc27-S010' },
+  ada2027Older: { en: 'section 13 (older adults)', th: 'หมวด 13 (ผู้สูงอายุ)', url: 'https://doi.org/10.2337/dc27-S013' },
   cpgKidney: { en: 'CPG 2566, Table 2 (p. 98) and text pp. 99-100: drugs in CKD', th: 'CPG 2566 ตารางที่ 2 (หน้า 98) และเนื้อหาหน้า 99-100: ยาในผู้ป่วย CKD', url: SRC_CPG_URL },
   cpgInsulinCkd: { en: 'CPG 2566, p. 100: insulin in CKD (reduce the starting dose by 25% if eGFR 10-50, by 50% if < 10)', th: 'CPG 2566 หน้า 100: อินซูลินในผู้ป่วย CKD (ลดขนาดเริ่มต้นร้อยละ 25 ถ้า eGFR 10-50 และร้อยละ 50 ถ้า < 10)', url: SRC_CPG_URL },
   cpgInsulinTable: { en: 'CPG 2566, Table 2 (p. 80): insulins in Thailand', th: 'CPG 2566 ตารางที่ 2 (หน้า 80): อินซูลินในประเทศไทย', url: SRC_CPG_URL },
