@@ -9,6 +9,8 @@ const SRC = {
   ada2027Drugs: { en: 'section 9 (drugs)', th: 'หมวด 9 (ยา)', url: 'https://doi.org/10.2337/dc27-S009' },
   ada2027Cv: { en: 'section 10 (blood pressure, LDL-C)', th: 'หมวด 10 (ความดัน, LDL-C)', url: 'https://doi.org/10.2337/dc27-S010' },
   ada2027Older: { en: 'section 13 (older adults)', th: 'หมวด 13 (ผู้สูงอายุ)', url: 'https://doi.org/10.2337/dc27-S013' },
+  adaKdigo2022: { en: 'ADA/KDIGO consensus report 2022, Table 4', th: 'ADA/KDIGO consensus report 2022 ตารางที่ 4', url: 'https://doi.org/10.2337/dci22-0027' },
+  easl2024: { en: 'EASL-EASD-EASO guideline on MASLD 2024', th: 'แนวทาง EASL-EASD-EASO เรื่อง MASLD 2024', url: 'https://doi.org/10.1159/000539371' },
   cpgKidney: { en: 'CPG 2566, Table 2 (p. 98) and text pp. 99-100: drugs in CKD', th: 'CPG 2566 ตารางที่ 2 (หน้า 98) และเนื้อหาหน้า 99-100: ยาในผู้ป่วย CKD', url: SRC_CPG_URL },
   cpgInsulinCkd: { en: 'CPG 2566, p. 100: insulin in CKD (reduce the starting dose by 25% if eGFR 10-50, by 50% if < 10)', th: 'CPG 2566 หน้า 100: อินซูลินในผู้ป่วย CKD (ลดขนาดเริ่มต้นร้อยละ 25 ถ้า eGFR 10-50 และร้อยละ 50 ถ้า < 10)', url: SRC_CPG_URL },
   cpgInsulinTable: { en: 'CPG 2566, Table 2 (p. 80): insulins in Thailand', th: 'CPG 2566 ตารางที่ 2 (หน้า 80): อินซูลินในประเทศไทย', url: SRC_CPG_URL },

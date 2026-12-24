@@ -11,13 +11,17 @@ const changelogData = [
       "The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.",
       "Start wizard: new block that sets the Thai CPG 2566 beside the ADA/EASD consensus 2026 and the ADA Standards 2027 (goals, first drug, heart and kidney disease, insulin).",
       "Start wizard: insulin is now advised only when A1C ≥ 10% or FPG ≥ 300 comes with symptoms of high glucose, as in CPG chart 1 (p. 84). Without symptoms the wizard shows the two-drug step.",
-      "Start wizard: new switch to see the advice of ADA 2027 or ADA/EASD 2026 for the same patient. The Thai CPG stays the default."
+      "Start wizard: new switch to see the advice of ADA 2027 or ADA/EASD 2026 for the same patient. The Thai CPG stays the default.",
+      "Kidney window: new switch to the ADA/KDIGO 2022 table (US labels), with a mark on drugs where it differs from the Thai CPG. The eGFR box now works: type a number to see only that column.",
+      "New cirrhosis table in the same window: diabetes drugs by Child-Pugh A and B / C, from EASL 2024, ADA/EASD 2026 and drug labels."
     ],
     featuresTh: [
       "เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้",
       "หน้าต่างเริ่มยา: เพิ่มส่วนเทียบ CPG 2566 กับ ADA/EASD consensus 2026 และ ADA Standards 2027 (เป้าหมาย ยาตัวแรก โรคหัวใจและไต อินซูลิน)",
       "หน้าต่างเริ่มยา: แนะนำอินซูลินเฉพาะเมื่อ A1C ≥ 10% หรือ FPG ≥ 300 ร่วมกับมีอาการจากน้ำตาลสูง ตาม CPG แผนภูมิที่ 1 (หน้า 84) หากไม่มีอาการจะแสดงขั้นยา 2 ชนิด",
-      "หน้าต่างเริ่มยา: เพิ่มปุ่มสลับดูคำแนะนำของ ADA 2027 หรือ ADA/EASD 2026 สำหรับผู้ป่วยรายเดียวกัน โดย CPG ไทยยังเป็นค่าเริ่มต้น"
+      "หน้าต่างเริ่มยา: เพิ่มปุ่มสลับดูคำแนะนำของ ADA 2027 หรือ ADA/EASD 2026 สำหรับผู้ป่วยรายเดียวกัน โดย CPG ไทยยังเป็นค่าเริ่มต้น",
+      "หน้าต่างโรคไต: เพิ่มปุ่มสลับดูตาราง ADA/KDIGO 2022 (ฉลากยาสหรัฐฯ) พร้อมป้ายที่ยาซึ่งต่างจาก CPG ไทย และช่อง eGFR ใช้งานได้แล้ว: ใส่ตัวเลขเพื่อดูเฉพาะคอลัมน์นั้น",
+      "เพิ่มตารางโรคตับแข็งในหน้าต่างเดียวกัน: ยาเบาหวานตาม Child-Pugh A และ B / C จาก EASL 2024, ADA/EASD 2026 และฉลากยา"
     ]
   },
   {
@@ -250,6 +254,20 @@ const REFERENCES = [
     url: 'https://doi.org/10.2337/dc27-S009',
     usedForEn: 'ADA 2027 column of the guideline comparison in the start wizard.',
     usedForTh: 'คอลัมน์ ADA 2027 ในส่วนเทียบแนวทางของหน้าต่างเริ่มยา'
+  },
+  {
+    key: 'adaKdigo2022',
+    cite: 'de Boer IH, Khunti K, Sadusky T, et al. Diabetes Management in Chronic Kidney Disease: A Consensus Report by the American Diabetes Association (ADA) and Kidney Disease: Improving Global Outcomes (KDIGO). Diabetes Care 2022;45(12):3075-3090.',
+    url: 'https://doi.org/10.2337/dci22-0027',
+    usedForEn: 'ADA/KDIGO table in the kidney window (Table 4, from US package inserts).',
+    usedForTh: 'ตาราง ADA/KDIGO ในหน้าต่างโรคไต (ตารางที่ 4 จากฉลากยาสหรัฐฯ)'
+  },
+  {
+    key: 'easl2024',
+    cite: 'EASL-EASD-EASO Clinical Practice Guidelines on the Management of Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD). Obes Facts 2024;17(4):374-444.',
+    url: 'https://doi.org/10.1159/000539371',
+    usedForEn: 'Cirrhosis table: metformin, sulfonylureas, GLP-1 RA and SGLT2 inhibitors.',
+    usedForTh: 'ตารางโรคตับแข็ง: metformin, sulfonylurea, GLP-1 RA และ SGLT2 inhibitor'
   },
   {
     key: 'kdigo2023',
