@@ -63,7 +63,7 @@ const translations = {
     // Tools
     toolStartingWizard: 'แนวทางเริ่มยาเบาหวาน T2D',
     toolInsulinCalc: 'คำนวณและปรับอินซูลิน',
-    toolCkdMatrix: 'เกณฑ์ปรับยาในโรคไต (eGFR)',
+    toolCkdMatrix: 'เกณฑ์ปรับยาในโรคไตและตับแข็ง',
     toolHypo: 'จัดการภาวะน้ำตาลต่ำ (Rule of 15)',
     toolDkaHhs: 'ภาวะฉุกเฉินน้ำตาลสูง DKA / HHS',
     toolRamadan: 'ประเมินและปรับยาในเดือนรอมฎอน',
@@ -150,7 +150,7 @@ const translations = {
     // Tools
     toolStartingWizard: 'T2D Drug Initiation Wizard',
     toolInsulinCalc: 'Insulin Titration & Calculator',
-    toolCkdMatrix: 'CKD Renal Dose Matrix',
+    toolCkdMatrix: 'Kidney & Liver Dosing',
     toolHypo: 'Hypoglycemia & Rule of 15',
     toolDkaHhs: 'DKA & HHS Emergency Resuscitation',
     toolRamadan: 'Ramadan Risk & Dose Adjustment',

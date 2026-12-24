@@ -11,7 +11,7 @@ const UI_TEXT = {
       ramadan: 'รอมฎอน', drs: 'Thai DRS', foot: 'เท้าเบาหวาน', gdm: 'GDM', remission: 'ระยะสงบ', inpatient: 'อินซูลินผู้ป่วยใน', screen: 'โรคแทรกซ้อน'
     },
     guideShort: {
-      start: 'เริ่มยา', insulin: 'อินซูลิน', ckd: 'โรคไต', hypo: 'น้ำตาลต่ำ', dka: 'DKA',
+      start: 'เริ่มยา', insulin: 'อินซูลิน', ckd: 'ไต / ตับ', hypo: 'น้ำตาลต่ำ', dka: 'DKA',
       ramadan: 'รอมฎอน', drs: 'DRS', foot: 'เท้า', gdm: 'GDM', remission: 'ระยะสงบ', inpatient: 'ผู้ป่วยใน', screen: 'แทรกซ้อน'
     },
     searchOpen: 'ค้นหา',
@@ -94,7 +94,7 @@ const UI_TEXT = {
       ramadan: 'Ramadan', drs: 'Thai DRS', foot: 'Diabetic foot', gdm: 'GDM', remission: 'Remission', inpatient: 'Inpatient insulin', screen: 'Complications'
     },
     guideShort: {
-      start: 'Start', insulin: 'Insulin', ckd: 'Kidney', hypo: 'Hypo', dka: 'DKA',
+      start: 'Start', insulin: 'Insulin', ckd: 'Kidney / liver', hypo: 'Hypo', dka: 'DKA',
       ramadan: 'Ramadan', drs: 'DRS', foot: 'Foot', gdm: 'GDM', remission: 'Remission', inpatient: 'Inpatient', screen: 'Compli­cations'
     },
     searchOpen: 'Search',

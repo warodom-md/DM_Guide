@@ -832,11 +832,101 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
   );
 };
 
+// ADA/KDIGO consensus report 2022, Table 4 (from US package inserts), and cirrhosis advice: [English, Thai].
+// Cell tone: g no change or usual dose, y change or caution, r do not use, n no source.
+const NO_CHANGE = ['g', 'No dose change', 'ไม่ต้องปรับขนาดยา'];
+const NOT_REC = ['r', 'Not recommended', 'ไม่แนะนำให้ใช้'];
+const KDIGO_ROWS = [
+  { drug: 'Metformin', cells: [['y', 'Reduce to 1,000 mg/day', 'ลดเหลือ 1,000 มก./วัน'], ['r', 'Contraindicated', 'ห้ามใช้'], ['r', 'Contraindicated', 'ห้ามใช้']] },
+  { drug: 'Insulin', cells: Array(3).fill(['y', 'Start low and increase slowly to avoid hypoglycaemia', 'เริ่มขนาดต่ำและเพิ่มช้าๆ เพื่อเลี่ยงน้ำตาลต่ำ']) },
+  { drug: 'Dapagliflozin', differs: true, cells: [['g', '10 mg daily', '10 มก. วันละครั้ง'], ['y', 'eGFR 25-29: 10 mg daily. eGFR < 25: do not start; may continue if tolerated until dialysis', 'eGFR 25-29: 10 มก. วันละครั้ง; eGFR < 25: ไม่เริ่มยา แต่ใช้ต่อได้หากทนยาได้จนถึงฟอกไต'], ['y', 'Do not start; may continue if tolerated until dialysis', 'ไม่เริ่มยา แต่ใช้ต่อได้หากทนยาได้จนถึงฟอกไต']] },
+  { drug: 'Empagliflozin', differs: true, cells: [['g', '10 mg daily', '10 มก. วันละครั้ง'], ['y', 'eGFR 20-29: 10 mg daily (not for glucose control). eGFR < 20: do not start; may continue if tolerated until dialysis', 'eGFR 20-29: 10 มก. วันละครั้ง (ไม่ใช่เพื่อคุมน้ำตาล); eGFR < 20: ไม่เริ่มยา แต่ใช้ต่อได้หากทนยาได้จนถึงฟอกไต'], ['y', 'Do not start; may continue if tolerated until dialysis', 'ไม่เริ่มยา แต่ใช้ต่อได้หากทนยาได้จนถึงฟอกไต']] },
+  { drug: 'Canagliflozin', differs: true, cells: [['g', 'Maximum 100 mg daily', 'ไม่เกิน 100 มก./วัน'], ...Array(2).fill(['y', 'Do not start; may continue 100 mg daily if tolerated until dialysis', 'ไม่เริ่มยา แต่ใช้ 100 มก./วัน ต่อได้หากทนยาได้จนถึงฟอกไต'])] },
+  { drug: 'Ertugliflozin', cells: Array(3).fill(NOT_REC) },
+  { drug: 'Semaglutide, dulaglutide, liraglutide', differs: true, cells: Array(3).fill(NO_CHANGE) },
+  { drug: 'Exenatide', cells: [['y', 'Caution when starting or increasing the dose; avoid the once-weekly form', 'ระวังเมื่อเริ่มหรือเพิ่มขนาดยา; เลี่ยงชนิดสัปดาห์ละครั้ง'], NOT_REC, NOT_REC] },
+  { drug: 'Lixisenatide', cells: [NO_CHANGE, NO_CHANGE, NOT_REC] },
+  { drug: 'Linagliptin', cells: Array(3).fill(NO_CHANGE) },
+  { drug: 'Sitagliptin', cells: [['g', 'Maximum 50 mg daily', 'ไม่เกิน 50 มก./วัน'], ...Array(2).fill(['g', 'Maximum 25 mg daily', 'ไม่เกิน 25 มก./วัน'])] },
+  { drug: 'Alogliptin', cells: [['g', 'Maximum 12.5 mg daily', 'ไม่เกิน 12.5 มก./วัน'], ...Array(2).fill(['g', 'Maximum 6.25 mg daily', 'ไม่เกิน 6.25 มก./วัน'])] },
+  { drug: 'Saxagliptin', cells: Array(3).fill(['g', 'Maximum 2.5 mg daily', 'ไม่เกิน 2.5 มก./วัน']) },
+  { drug: 'Glimepiride', differs: true, cells: Array(3).fill(['y', 'Start at 1 mg daily and increase slowly', 'เริ่ม 1 มก./วัน และเพิ่มช้าๆ']) },
+  { drug: 'Glipizide', cells: Array(3).fill(['y', 'Start low (such as 2.5 mg once daily) and increase slowly', 'เริ่มขนาดต่ำ (เช่น 2.5 มก. วันละครั้ง) และเพิ่มช้าๆ']) },
+  { drug: 'Glibenclamide (glyburide)', cells: Array(3).fill(NOT_REC) },
+  { drug: 'Pioglitazone', cells: Array(3).fill(NO_CHANGE) },
+  { drug: 'Acarbose, miglitol', cells: [NO_CHANGE, NOT_REC, NOT_REC] }
+];
+// Columns: Child-Pugh A, B / C. src says where each row comes from.
+const CIRRHOSIS_ROWS = [
+  { drug: 'Insulin', src: ['ADA/EASD 2026; US label (Lantus)', 'ADA/EASD 2026; ฉลากสหรัฐฯ (Lantus)'], cells: [['g', 'Can be used; check glucose often and adjust the dose', 'ใช้ได้; ตรวจน้ำตาลบ่อยและปรับขนาดยา'], ['g', 'Preferred if decompensated. Check glucose often: hypoglycaemia risk is higher', 'ยาที่ควรเลือกเมื่อเป็นระยะ decompensated ตรวจน้ำตาลบ่อย เพราะเสี่ยงน้ำตาลต่ำมากขึ้น']] },
+  { drug: 'Linagliptin', src: ['US label (drug-level study in A, B and C)', 'ฉลากสหรัฐฯ (ศึกษาระดับยาใน A, B และ C)'], cells: [NO_CHANGE, NO_CHANGE] },
+  { drug: 'Sitagliptin', src: ['EU and US labels', 'ฉลากยุโรปและสหรัฐฯ'], cells: [NO_CHANGE, ['y', 'B: no dose change. C: not studied, use with care', 'B: ไม่ต้องปรับขนาดยา; C: ไม่มีการศึกษา ใช้ด้วยความระมัดระวัง']] },
+  { drug: 'Alogliptin', src: ['US label', 'ฉลากสหรัฐฯ'], cells: [['y', 'No dose change; caution (reports of liver failure)', 'ไม่ต้องปรับขนาดยา; ใช้ด้วยความระมัดระวัง (มีรายงานตับวาย)'], ['y', 'B: no dose change, with caution. C: not studied', 'B: ไม่ต้องปรับขนาดยา ใช้ด้วยความระมัดระวัง; C: ไม่มีการศึกษา']] },
+  { drug: 'Vildagliptin', src: ['EU label', 'ฉลากยุโรป'], cells: [['r', 'Do not use in liver impairment', 'ห้ามใช้ในภาวะตับบกพร่อง'], ['r', 'Do not use in liver impairment', 'ห้ามใช้ในภาวะตับบกพร่อง']] },
+  { drug: 'Empagliflozin', src: ['EASL 2024; US label', 'EASL 2024; ฉลากสหรัฐฯ'], cells: [['g', 'Can be used', 'ใช้ได้'], ['y', 'B: can be used. C: no guideline advice; drug level about 75% higher', 'B: ใช้ได้; C: ไม่มีคำแนะนำในแนวทาง; ระดับยาสูงขึ้นประมาณ 75%']] },
+  { drug: 'Dapagliflozin', src: ['EASL 2024; EU label', 'EASL 2024; ฉลากยุโรป'], cells: [['g', 'Can be used', 'ใช้ได้'], ['y', 'B: can be used. C: no guideline advice; label starts at 5 mg, then 10 mg if tolerated', 'B: ใช้ได้; C: ไม่มีคำแนะนำในแนวทาง; ฉลากให้เริ่ม 5 มก. แล้วเพิ่มเป็น 10 มก. หากทนยาได้']] },
+  { drug: 'Canagliflozin', src: ['EASL 2024; US label', 'EASL 2024; ฉลากสหรัฐฯ'], cells: [['g', 'Can be used', 'ใช้ได้'], ['y', 'B: can be used. C: not recommended (not studied)', 'B: ใช้ได้; C: ไม่แนะนำให้ใช้ (ไม่มีการศึกษา)']] },
+  { drug: 'Semaglutide, dulaglutide, liraglutide', src: ['EASL 2024; US and EU labels', 'EASL 2024; ฉลากสหรัฐฯ และยุโรป'], cells: [['g', 'Can be used', 'ใช้ได้'], ['y', 'Little experience. Labels: no dose change, use with caution', 'ข้อมูลจำกัด ฉลาก: ไม่ต้องปรับขนาดยา ใช้ด้วยความระมัดระวัง']] },
+  { drug: 'Tirzepatide', src: ['US label (drug-level study only)', 'ฉลากสหรัฐฯ (ศึกษาเฉพาะระดับยา)'], cells: [['y', 'No dose change. Guideline: N/A', 'ไม่ต้องปรับขนาดยา แนวทาง: N/A'], ['y', 'No dose change. Guideline: N/A', 'ไม่ต้องปรับขนาดยา แนวทาง: N/A']] },
+  { drug: 'Metformin', src: ['EASL 2024; US label', 'EASL 2024; ฉลากสหรัฐฯ'], cells: [['y', 'Can be used if compensated with good kidney function. The US label advises against use in any liver impairment', 'ใช้ได้หากเป็นระยะ compensated และไตทำงานดี ฉลากสหรัฐฯ ไม่แนะนำในภาวะตับบกพร่องทุกระดับ'], ['r', 'Do not use if decompensated: risk of lactic acidosis', 'ห้ามใช้เมื่อเป็นระยะ decompensated: เสี่ยง lactic acidosis']] },
+  { drug: 'Sulfonylureas', src: ['EASL 2024; US label (glipizide)', 'EASL 2024; ฉลากสหรัฐฯ (glipizide)'], cells: [['y', 'Caution: hypoglycaemia. Glipizide may start at 2.5 mg', 'ระวังน้ำตาลต่ำ Glipizide อาจเริ่มที่ 2.5 มก.'], ['r', 'Avoid if decompensated: hypoglycaemia', 'หลีกเลี่ยงเมื่อเป็นระยะ decompensated: น้ำตาลต่ำ']] },
+  { drug: 'Repaglinide', src: ['EU label', 'ฉลากยุโรป'], cells: [['y', 'Not studied; drug level is higher', 'ไม่มีการศึกษา; ระดับยาสูงขึ้น'], ['r', 'Moderate: not recommended. Severe: contraindicated', 'ปานกลาง: ไม่แนะนำ รุนแรง: ห้ามใช้']] },
+  { drug: 'Pioglitazone', src: ['US label', 'ฉลากสหรัฐฯ'], cells: [['y', 'No dose change; check liver tests first, use with caution', 'ไม่ต้องปรับขนาดยา; ตรวจการทำงานของตับก่อน ใช้ด้วยความระมัดระวัง'], ['n', 'Label: no dose change, with caution. Guideline: N/A. Can cause fluid retention', 'ฉลาก: ไม่ต้องปรับขนาดยา ใช้ด้วยความระมัดระวัง แนวทาง: N/A อาจทำให้บวมน้ำ']] },
+  { drug: 'Acarbose', src: ['US label', 'ฉลากสหรัฐฯ'], cells: [['r', 'Contraindicated in cirrhosis', 'ห้ามใช้ในโรคตับแข็ง'], ['r', 'Contraindicated in cirrhosis', 'ห้ามใช้ในโรคตับแข็ง']] }
+];
+const CELL_TONE = {
+  g: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200',
+  y: 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200',
+  r: 'bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200',
+  n: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'
+};
+// Drug rows with one coloured cell per column; neighbours that say the same are joined. only = index of the single column to show
+const StageTable = ({ rows, heads, joined, only, lang, name }) => {
+  const th = lang === 'th';
+  return (
+    <div className="space-y-2" data-stage-table={name}>
+      {rows.map((row) => {
+        const cells = [];
+        row.cells.forEach((c, i) => {
+          if (only !== null && i !== only) return;
+          const last = cells[cells.length - 1];
+          if (last && last.c[0] === c[0] && last.c[1] === c[1]) last.to = i; else cells.push({ c, from: i, to: i });
+        });
+        const cols = only === null ? heads.length : 1;
+        return (
+          <div key={row.drug} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5" data-stage-row={row.drug}>
+            <div className="flex flex-wrap items-baseline gap-x-2 mb-1.5">
+              <span className="text-sm font-bold text-slate-900 dark:text-white">{row.drug}</span>
+              {row.differs && <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">{th ? 'ต่างจาก CPG ไทย' : 'Differs from Thai CPG'}</span>}
+              {row.src && <span className="text-xs text-slate-500 dark:text-slate-400">{row.src[th ? 1 : 0]}</span>}
+            </div>
+            <div className={`grid grid-cols-1 gap-1 ${cols === 3 ? 'sm:grid-cols-3' : cols === 2 ? 'sm:grid-cols-2' : ''}`}>
+              {cells.map(({ c, from, to }) => (
+                <div key={from} data-tone={c[0]} className={`rounded-lg px-2.5 py-1.5 text-xs leading-snug ${CELL_TONE[c[0]]} ${to - from === 2 ? 'sm:col-span-3' : to - from === 1 ? 'sm:col-span-2' : ''}`}>
+                  <span className="block font-bold opacity-80">{(joined[`${from}-${to}`] || heads[from])[th ? 1 : 0]}</span>
+                  <span className="block font-semibold">{th ? c[2] : c[1]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 // --- Modal 3: CKD Renal Adjustment Matrix (CPG 2566 ตารางที่ 2 หน้า 98) ---
 const CkdMatrixModal = ({ isOpen, onClose, lang }) => {
   const [userEgfr, setUserEgfr] = useState('');
   const numEgfr = parseFloat(userEgfr);
   const isFiltering = !isNaN(numEgfr) && numEgfr >= 0;
+  const [view, setView] = useState('cpg'); // 'cpg' | 'kdigo' | 'liver'
+  const th = lang === 'th';
+  // Column for the eGFR typed in; null = show every column (nothing typed, or eGFR above the table's range)
+  const stage = !isFiltering ? null : view === 'kdigo'
+    ? (numEgfr >= 45 ? null : numEgfr >= 30 ? 0 : numEgfr >= 15 ? 1 : 2)
+    : (numEgfr >= 60 ? null : numEgfr >= 30 ? 0 : numEgfr >= 15 ? 1 : 2);
+  const showCol = (i) => stage === null || stage === i;
 
   if (!isOpen) return null;
 
@@ -851,10 +941,16 @@ const CkdMatrixModal = ({ isOpen, onClose, lang }) => {
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                {lang === 'th' ? 'ตารางการปรับยาลดระดับน้ำตาลในผู้ป่วยโรคไตเรื้อรัง (CKD)' : 'Renal Dose Adjustment Matrix (CKD Stages 1-5 & Dialysis)'}
+                {view === 'liver'
+                  ? (th ? 'ยาลดระดับน้ำตาลในผู้ป่วยโรคตับแข็ง (cirrhosis)' : 'Diabetes Drugs in Cirrhosis')
+                  : th ? 'ตารางการปรับยาลดระดับน้ำตาลในผู้ป่วยโรคไตเรื้อรัง (CKD)' : 'Renal Dose Adjustment Matrix (CKD Stages 3-5 & Dialysis)'}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'th' ? 'ตามแนวทางเวชปฏิบัติสำหรับโรคเบาหวาน 2566 ตารางที่ 2 หน้า 98' : 'Based on Thai CPG 2023 Table 2 (Chapter 9)'}
+                {view === 'liver'
+                  ? (th ? 'จากแนวทาง EASL 2024, ADA/EASD 2026 และฉลากยา' : 'From EASL 2024, ADA/EASD 2026 and drug labels')
+                  : view === 'kdigo'
+                    ? (th ? 'รายงาน ADA/KDIGO 2022 ตารางที่ 4 (ข้อมูลจากฉลากยาสหรัฐฯ)' : 'ADA/KDIGO report 2022, Table 4 (from US drug labels)')
+                    : th ? 'ตามแนวทางเวชปฏิบัติสำหรับโรคเบาหวาน 2566 ตารางที่ 2 หน้า 98' : 'Based on Thai CPG 2023 Table 2 (Chapter 9)'}
               </p>
             </div>
           </div>
@@ -863,9 +959,21 @@ const CkdMatrixModal = ({ isOpen, onClose, lang }) => {
           </button>
         </div>
 
+        {/* Kidney by the Thai CPG or ADA/KDIGO, or cirrhosis */}
+        <div className="px-4 pt-3 bg-slate-50 dark:bg-slate-800/50">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800" role="group" aria-label={th ? 'เลือกตาราง' : 'Choose table'} data-kidney-toggle>
+            {[['cpg', 'Kidney: Thai CPG', 'ไต: CPG ไทย'], ['kdigo', 'Kidney: ADA/KDIGO', 'ไต: ADA/KDIGO'], ['liver', 'Cirrhosis', 'ตับแข็ง']].map(([k, en, thai]) => (
+              <button key={k} type="button" onClick={() => setView(k)} aria-pressed={view === k} data-view={k}
+                className={`min-h-[44px] px-1 rounded-lg text-xs font-bold leading-tight transition-colors ${view === k ? 'bg-emerald-700 text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800'}`}>
+                {th ? thai : en}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Live Filter Bar */}
         <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          {view !== 'liver' && <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
               {lang === 'th' ? 'ทดสอบกรองตามค่า eGFR ของผู้ป่วย:' : 'Filter by Patient eGFR:'}
             </label>
@@ -879,7 +987,16 @@ const CkdMatrixModal = ({ isOpen, onClose, lang }) => {
               />
               <span className="text-xs text-slate-500">{tx("มล./นาที")}</span>
             </div>
-          </div>
+            {isFiltering && (
+              <p className="w-full text-xs font-semibold text-slate-600 dark:text-slate-300" data-egfr-note>
+                {stage !== null
+                  ? (th ? 'แสดงเฉพาะคอลัมน์ของ eGFR นี้ ลบตัวเลขเพื่อดูทุกระยะ' : 'Showing only the column for this eGFR. Clear the box to see every stage.')
+                  : view === 'kdigo'
+                    ? (th ? 'ตารางนี้เริ่มที่ eGFR < 45' : 'This table starts at eGFR < 45.')
+                    : (th ? 'ตารางนี้เริ่มที่ eGFR < 60' : 'This table starts at eGFR < 60.')}
+              </p>
+            )}
+          </div>}
 
           <div className="flex items-center gap-2 text-xs">
             <span className="flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>{tx(" ปกติ")}</span>
@@ -889,16 +1006,27 @@ const CkdMatrixModal = ({ isOpen, onClose, lang }) => {
         </div>
 
         {/* Table Body */}
-        <div className="p-5 overflow-y-auto flex-1">
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="p-4 sm:p-5 overflow-y-auto flex-1">
+          {view === 'kdigo' && <>
+            <StageTable name="kdigo" lang={lang} only={stage} rows={KDIGO_ROWS} heads={[['eGFR 30-44', 'eGFR 30-44'], ['eGFR 15-29', 'eGFR 15-29'], ['eGFR < 15', 'eGFR < 15']]}
+              joined={{ '0-1': ['eGFR 15-44', 'eGFR 15-44'], '1-2': ['eGFR < 30', 'eGFR < 30'], '0-2': ['eGFR < 45', 'eGFR < 45'] }} />
+            <p className="mt-3 text-xs text-slate-600 dark:text-slate-300">{th ? 'ตารางนี้มาจากฉลากยาสหรัฐฯ ปี 2022 ไม่ใช่คำแนะนำของรายงานเอง ยาบางตัวไม่มีในคู่มือนี้ ค่าเริ่มต้นของแอปคือ CPG ไทย' : 'These doses come from US drug labels as of 2022, not from the report\'s own advice. Some drugs are not in this guide. The Thai CPG stays the default.'}</p>
+            <SourceLine lang={lang} items={[SRC.adaKdigo2022]} />
+          </>}
+          {view === 'liver' && <>
+            <StageTable name="liver" lang={lang} only={null} rows={CIRRHOSIS_ROWS} heads={[['Child-Pugh A', 'Child-Pugh A'], ['Child-Pugh B / C', 'Child-Pugh B / C']]} joined={{ '0-1': ['Child-Pugh A, B and C', 'Child-Pugh A, B และ C'] }} />
+            <p className="mt-3 text-xs text-slate-600 dark:text-slate-300">{th ? 'แนวทางใช้คำว่า decompensated แทนระดับ Child-Pugh สำหรับอินซูลิน metformin และ sulfonylurea ตารางนี้จัดไว้ในช่อง B / C ไม่พบคำแนะนำเรื่องนี้ในส่วนของ CPG 2566 ที่เปิดอ่านได้' : 'For insulin, metformin and sulfonylureas the guidelines say "decompensated" and not a Child-Pugh class; that advice is shown under B / C. No advice on this was found in the part of CPG 2566 that could be read.'}</p>
+            <SourceLine lang={lang} items={[SRC.easl2024, SRC.easd2026, ...['insulin_glargine_u100', 'linagliptin', 'sitagliptin', 'alogliptin', 'vildagliptin', 'empagliflozin', 'canagliflozin', 'semaglutide_sc', 'dulaglutide', 'liraglutide', 'tirzepatide', 'metformin_ir', 'glipizide', 'repaglinide', 'pioglitazone', 'acarbose'].map((k) => DRUG_LABEL[k]), ['EU product information: Januvia', emaPi('januvia')], ['EU product information: Forxiga', emaPi('forxiga')]]} />
+          </>}
+          {view === 'cpg' && <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-700">
                   <th className="p-3">{tx("กลุ่มยา")}</th>
                   <th className="p-3">{tx("ชื่อยา (Drug)")}</th>
-                  <th className="p-3">{tx("ระยะที่ 3 (eGFR 30-59)")}</th>
-                  <th className="p-3">{tx("ระยะที่ 4 (eGFR 15-29)")}</th>
-                  <th className="p-3">{tx("ระยะที่ 5 และ 5D (ฟอกไต)")}</th>
+                  {showCol(0) && <th className="p-3">{tx("ระยะที่ 3 (eGFR 30-59)")}</th>}
+                  {showCol(1) && <th className="p-3">{tx("ระยะที่ 4 (eGFR 15-29)")}</th>}
+                  {showCol(2) && <th className="p-3">{tx("ระยะที่ 5 และ 5D (ฟอกไต)")}</th>}
                   <th className="p-3">{tx("ผลข้างเคียงเด่น")}</th>
                 </tr>
               </thead>
@@ -907,23 +1035,23 @@ const CkdMatrixModal = ({ isOpen, onClose, lang }) => {
                   <tr key={idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                     <td className="p-3 font-semibold text-slate-500 dark:text-slate-400">{row.class}</td>
                     <td className="p-3 font-bold text-slate-900 dark:text-white">{row.drug}</td>
-                    <td className="p-3 text-slate-700 dark:text-slate-300">{row.ckd3}</td>
-                    <td className="p-3 text-slate-700 dark:text-slate-300">
+                    {showCol(0) && <td className="p-3 text-slate-700 dark:text-slate-300">{row.ckd3}</td>}
+                    {showCol(1) && <td className="p-3 text-slate-700 dark:text-slate-300">
                       <span className={guidelinesData.ckdDosingTable[idx].ckd4.includes('ห้ามใช้') ? 'text-rose-600 dark:text-rose-400 font-bold' : ''}>
                         {row.ckd4}
                       </span>
-                    </td>
-                    <td className="p-3 text-slate-700 dark:text-slate-300">
+                    </td>}
+                    {showCol(2) && <td className="p-3 text-slate-700 dark:text-slate-300">
                       <span className={guidelinesData.ckdDosingTable[idx].ckd5_hd.includes('ห้ามใช้') ? 'text-rose-600 dark:text-rose-400 font-bold' : guidelinesData.ckdDosingTable[idx].ckd5_hd.includes('ไม่ต้องปรับ') ? 'text-emerald-600 dark:text-emerald-400 font-bold' : ''}>
                         {row.ckd5_hd}
                       </span>
-                    </td>
+                    </td>}
                     <td className="p-3 text-slate-500 dark:text-slate-400 italic">{row.sideEffect}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
+          </div>}
         </div>
 
         {/* Footer */}
