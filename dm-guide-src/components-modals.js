@@ -9,6 +9,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
   const [hasCkd, setHasCkd] = useState(false);
   const [hasObesity, setHasObesity] = useState(false);
   const [hasCostLimit, setHasCostLimit] = useState(false);
+  const [showGuidelines, setShowGuidelines] = useState(false);
 
   if (!isOpen) return null;
 
@@ -334,6 +335,28 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
             </div>
             <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 แผนภูมิที่ 1 หน้า 84 (กรอบที่เน้น = ตามค่าที่กรอก)' : 'Source: CPG 2566 chart 1, p. 84 (highlighted = from the values entered)'}</p>
           </div>
+
+          {/* Thai CPG beside ADA/EASD 2026 and ADA 2027 */}
+          <FoldSection id="start-compare" tone="indigo" icon={CompareIcon} open={showGuidelines} onToggle={() => setShowGuidelines((v) => !v)}
+            title={lang === 'th' ? 'เทียบแนวทางไทยกับต่างประเทศ' : 'Thai guideline compared with ADA and EASD'}>
+            <p className="mb-3 text-slate-600 dark:text-slate-300">{lang === 'th' ? 'แอปนี้ใช้ CPG 2566 ส่วนอีกสองแนวทางแสดงไว้เพื่อเปรียบเทียบ (เบาหวานชนิดที่ 2 ผู้ใหญ่ที่ไม่ตั้งครรภ์)' : 'This app follows the Thai CPG 2566 (2023). The other two are shown for comparison (type 2 diabetes, non-pregnant adults).'}</p>
+            <div className="space-y-3" data-guideline-compare>
+              {guidelinesData.compare.map((row, i) => (
+                <div key={i} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
+                  <h4 className="px-3 py-2 text-sm font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800">{lang === 'th' ? row.topicTh : row.topicEn}</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-700">
+                    {[['thai', lang === 'th' ? 'ไทย 2566 (แอปนี้)' : 'Thai 2023 (this app)'], ['easd', 'ADA/EASD 2026'], ['ada', 'ADA 2027']].map(([k, name]) => (
+                      <div key={k} className={`p-3 ${k === 'thai' ? 'bg-teal-50 dark:bg-teal-950/40' : ''}`}>
+                        <span className={`block text-xs font-bold ${k === 'thai' ? 'text-teal-800 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'}`}>{name}</span>
+                        <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">{lang === 'th' ? row[k][1] : row[k][0]}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <SourceLine lang={lang} items={[SRC.cpgGoals, SRC.easd2026, SRC.ada2027Goals, SRC.ada2027Drugs, SRC.ada2027Cv, SRC.ada2027Older]} />
+          </FoldSection>
         </div>
 
         {/* Footer */}
