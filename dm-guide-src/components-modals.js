@@ -1,4 +1,40 @@
 
+// First treatment by ADA 2027 or ADA/EASD 2026 for the same patient: [English, Thai]. The Thai CPG steps are in the wizard itself.
+const WIZARD_GUIDES = [
+  { key: 'thai', en: 'Thai 2023', th: 'ไทย 2566' },
+  { key: 'ada', en: 'ADA 2027', th: 'ADA 2027' },
+  { key: 'easd', en: 'ADA/EASD 2026', th: 'ADA/EASD 2026' }
+];
+const intlAdvice = (guide, { a1c, fpg, symptoms, ascvd, hf, ckd, obesity, cost }) => {
+  const recs = [];
+  const add = (title, drug, why) => recs.push({ title, drug, why });
+  if (guide === 'ada') {
+    if (symptoms || a1c > 10 || fpg >= 300) {
+      add(['Very high glucose or symptoms (9.20)', 'น้ำตาลสูงมากหรือมีอาการ (9.20)'], ['Consider starting insulin, even for a short time', 'พิจารณาเริ่มอินซูลิน แม้ใช้เพียงระยะสั้น'], ['Any one is enough: symptoms of high glucose, A1C > 10%, or glucose ≥ 300 mg/dL. Stronger reason if weight loss, ketosis or high triglycerides.', 'ข้อใดข้อหนึ่งก็พอ: มีอาการจากน้ำตาลสูง, A1C > 10% หรือน้ำตาล ≥ 300 มก./ดล. ยิ่งควรให้หากน้ำหนักลด มีคีโตน หรือไตรกลีเซอไรด์สูง']);
+      add(['How to give the insulin (9.22, 9.23)', 'วิธีให้อินซูลิน (9.22, 9.23)'], ['Basal insulin 0.1-0.2 units/kg/day, with GLP-1-based therapy', 'Basal insulin 0.1-0.2 ยูนิต/กก./วัน ร่วมกับยากลุ่ม GLP-1'], ['Adjust to the glucose goal. Continue the other glucose-lowering drugs unless contraindicated. Once glucose is controlled, move to GLP-1-based therapy or an SGLT2 inhibitor if suitable.', 'ปรับขนาดตามเป้าหมายน้ำตาล ให้ยาลดน้ำตาลอื่นต่อหากไม่มีข้อห้าม เมื่อคุมน้ำตาลได้แล้ว เปลี่ยนเป็นยากลุ่ม GLP-1 หรือ SGLT2 inhibitor หากเหมาะสม']);
+    }
+    if (hf) add(['Heart failure (9.8)', 'หัวใจล้มเหลว (9.8)'], ['SGLT2 inhibitor', 'SGLT2 inhibitor'], ['For HFrEF and HFpEF, whatever the A1C.', 'ทั้ง HFrEF และ HFpEF ไม่ขึ้นกับค่า A1C']);
+    if (hf && obesity) add(['If HFpEF with symptoms and obesity (9.9)', 'หากเป็น HFpEF ที่มีอาการร่วมกับโรคอ้วน (9.9)'], ['Add GLP-1-based therapy with proven heart failure benefit', 'เพิ่มยากลุ่ม GLP-1 ที่มีหลักฐานว่าได้ประโยชน์ในหัวใจล้มเหลว'], ['A GLP-1 RA or a dual GIP/GLP-1 RA.', 'GLP-1 RA หรือ dual GIP/GLP-1 RA']);
+    if (ckd) add(['Chronic kidney disease (9.10, 9.11)', 'โรคไตเรื้อรัง (9.10, 9.11)'], ['SGLT2 inhibitor or GLP-1 RA with proven benefit', 'SGLT2 inhibitor หรือ GLP-1 RA ที่มีหลักฐานว่าได้ประโยชน์'], ['For eGFR 20-60 and/or albuminuria. If eGFR < 30, a GLP-1 RA is preferred for glucose control.', 'สำหรับ eGFR 20-60 และ/หรือมี albuminuria หาก eGFR < 30 เลือก GLP-1 RA เพื่อคุมน้ำตาล']);
+    if (ascvd) add(['Heart or vessel disease (9.7)', 'โรคหัวใจและหลอดเลือด (9.7)'], ['GLP-1-based therapy or SGLT2 inhibitor with proven benefit', 'ยากลุ่ม GLP-1 หรือ SGLT2 inhibitor ที่มีหลักฐานว่าได้ประโยชน์'], ['Whatever the A1C.', 'ไม่ขึ้นกับค่า A1C']);
+    if (!hf && !ckd && !ascvd) add(['No heart or kidney disease (9.6)', 'ไม่มีโรคหัวใจหรือโรคไต (9.6)'], ['SGLT2 inhibitor or GLP-1-based therapy, early', 'SGLT2 inhibitor หรือยากลุ่ม GLP-1 ตั้งแต่ระยะแรก'], ['Metformin is generally third-line; earlier if those two do not suit the patient.', 'Metformin โดยทั่วไปเป็นลำดับที่สาม; ใช้ก่อนได้หากยาสองกลุ่มนี้ไม่เหมาะกับผู้ป่วย']);
+    if (obesity) add(['Obesity', 'โรคอ้วน'], ['Tirzepatide or semaglutide SC lower weight and glucose most', 'Tirzepatide หรือ semaglutide SC ลดน้ำหนักและน้ำตาลได้มากที่สุด'], ['Use insulin, sulfonylureas, glinides and thiazolidinediones with care: they can raise weight.', 'ใช้อินซูลิน sulfonylurea, glinide และ thiazolidinedione อย่างระมัดระวัง เพราะอาจทำให้น้ำหนักเพิ่ม']);
+    if (a1c >= 8.5 || ascvd) add(['Start with two drugs?', 'เริ่มยา 2 ชนิดพร้อมกันหรือไม่'], ['Consider a combination from the start', 'พิจารณาให้ยาร่วมกันตั้งแต่แรก'], ['If A1C is 1.5-2.0% above the goal (8.5-9.0% for a goal of 7%), or in CVD or high CV risk whatever the A1C.', 'หาก A1C สูงกว่าเป้าหมาย 1.5-2.0% (คือ 8.5-9.0% เมื่อเป้าหมาย 7%) หรือมี CVD หรือเสี่ยง CVD สูง ไม่ขึ้นกับค่า A1C']);
+    if (!symptoms && a1c <= 10 && fpg < 300) add(['Insulin (9.21)', 'อินซูลิน (9.21)'], ['Not first: GLP-1-based therapy is preferred to insulin', 'ยังไม่ใช่ตัวแรก: เลือกยากลุ่ม GLP-1 ก่อนอินซูลิน'], ['When there are no symptoms, A1C is 10% or less and glucose is below 300 mg/dL.', 'เมื่อไม่มีอาการ A1C ไม่เกิน 10% และน้ำตาลต่ำกว่า 300 มก./ดล.']);
+    if (cost) add(['Cost limits (Table 9.2)', 'ข้อจำกัดด้านค่าใช้จ่าย (ตาราง 9.2)'], ['Low-cost: metformin, sulfonylureas, thiazolidinediones, human insulin', 'ราคาต่ำ: metformin, sulfonylurea, thiazolidinedione, human insulin'], ['US prices. Sulfonylureas and insulin can cause hypoglycaemia; thiazolidinediones raise the risk of heart failure.', 'ราคาในสหรัฐฯ sulfonylurea และอินซูลินทำให้น้ำตาลต่ำได้; thiazolidinedione เพิ่มความเสี่ยงหัวใจล้มเหลว']);
+    return { recs, intro: ['ADA chooses the first drug by heart, kidney and weight problems, not by A1C steps.', 'ADA เลือกยาตัวแรกตามโรคหัวใจ โรคไต และน้ำหนักตัว ไม่ได้แบ่งขั้นตาม A1C'], follow: ['Check A1C at least 2 times a year; more often (such as every 3 months) if not at goal or treatment changed.', 'ตรวจ A1C อย่างน้อยปีละ 2 ครั้ง; ถี่ขึ้น (เช่น ทุก 3 เดือน) หากยังไม่ถึงเป้าหมายหรือปรับยา'] };
+  }
+  if (symptoms || a1c >= 10 || fpg >= 300) add(['Very high glucose or symptoms', 'น้ำตาลสูงมากหรือมีอาการ'], ['N/A: no cut-off for starting insulin found in this report', 'N/A: ไม่พบเกณฑ์เริ่มอินซูลินในรายงานนี้'], ['It says only to begin with basal insulin when insulin is needed. See the Thai and ADA 2027 advice.', 'ระบุเพียงให้เริ่มด้วย basal insulin เมื่อจำเป็นต้องใช้อินซูลิน ดูคำแนะนำของไทยและ ADA 2027']);
+  if (hf) add(['Heart failure', 'หัวใจล้มเหลว'], ['SGLT2 inhibitor', 'SGLT2 inhibitor'], obesity ? ['If HFpEF with obesity: add semaglutide or tirzepatide for symptoms.', 'หากเป็น HFpEF ร่วมกับโรคอ้วน: เพิ่ม semaglutide หรือ tirzepatide เพื่อลดอาการ'] : ['To lower heart failure events.', 'เพื่อลดเหตุการณ์จากหัวใจล้มเหลว']);
+  if (ckd) add(['Chronic kidney disease', 'โรคไตเรื้อรัง'], ['SGLT2 inhibitor with proven benefit; also GLP-1-based therapy', 'SGLT2 inhibitor ที่มีหลักฐานว่าได้ประโยชน์; ใช้ยากลุ่ม GLP-1 ด้วย'], ['SGLT2 inhibitor whatever the UACR, continued until kidney replacement therapy.', 'ให้ SGLT2 inhibitor ไม่ขึ้นกับค่า UACR ใช้ต่อจนถึงการบำบัดทดแทนไต']);
+  if (ascvd) add(['Heart or vessel disease', 'โรคหัวใจและหลอดเลือด'], ['GLP-1-based therapy or SGLT2 inhibitor with proven benefit', 'ยากลุ่ม GLP-1 หรือ SGLT2 inhibitor ที่มีหลักฐานว่าได้ประโยชน์'], ['The benefit does not depend on metformin.', 'ประโยชน์ไม่ขึ้นกับการใช้ metformin']);
+  if (!hf && !ckd && !ascvd) add(['No heart or kidney disease', 'ไม่มีโรคหัวใจหรือโรคไต'], ['Consider SGLT2 inhibitor or GLP-1-based therapy first', 'พิจารณา SGLT2 inhibitor หรือยากลุ่ม GLP-1 ก่อน'], ['Chosen by heart and kidney risk. Metformin may be used with them, but not if eGFR < 30.', 'เลือกตามความเสี่ยงหัวใจและไต ใช้ร่วมกับ metformin ได้ แต่ห้ามใช้ metformin หาก eGFR < 30']);
+  if (obesity) add(['Obesity', 'โรคอ้วน'], ['Semaglutide or tirzepatide are the most effective for weight', 'Semaglutide หรือ tirzepatide ลดน้ำหนักได้มากที่สุด'], ['Tirzepatide lowers weight more than semaglutide.', 'Tirzepatide ลดน้ำหนักได้มากกว่า semaglutide']);
+  if (ascvd || ckd || hf) add(['Start with two drugs?', 'เริ่มยา 2 ชนิดพร้อมกันหรือไม่'], ['Consider SGLT2 inhibitor plus GLP-1-based therapy early', 'พิจารณา SGLT2 inhibitor ร่วมกับยากลุ่ม GLP-1 ตั้งแต่ระยะแรก'], ['For CVD, CKD or heart failure, whatever the A1C.', 'สำหรับ CVD, CKD หรือหัวใจล้มเหลว ไม่ขึ้นกับค่า A1C']);
+  if (cost) add(['Cost limits', 'ข้อจำกัดด้านค่าใช้จ่าย'], ['Low-cost: metformin, sulfonylureas, human insulin', 'ราคาต่ำ: metformin, sulfonylurea, human insulin'], ['The report lists these as low-cost but names no step for patients with cost limits.', 'รายงานจัดยาเหล่านี้เป็นยาราคาต่ำ แต่ไม่ได้ระบุขั้นตอนสำหรับผู้ป่วยที่มีข้อจำกัดด้านค่าใช้จ่าย']);
+  return { recs, intro: ['ADA/EASD chooses the first drug by heart and kidney risk, not by A1C steps.', 'ADA/EASD เลือกยาตัวแรกตามความเสี่ยงหัวใจและไต ไม่ได้แบ่งขั้นตาม A1C'], follow: ['N/A: no figure for how often to check A1C found in this report.', 'N/A: ไม่พบตัวเลขความถี่ในการตรวจ A1C ในรายงานนี้'] };
+};
+
 // --- Modal 1: T2D Starting Drugs Wizard (CPG 2566 แผนภูมิที่ 1 และ 2) ---
 const StartingWizardModal = ({ isOpen, onClose, lang }) => {
   const [a1cInput, setA1cInput] = useState('8.5');
@@ -10,6 +46,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
   const [hasObesity, setHasObesity] = useState(false);
   const [hasCostLimit, setHasCostLimit] = useState(false);
   const [showGuidelines, setShowGuidelines] = useState(false);
+  const [guide, setGuide] = useState('thai');
 
   if (!isOpen) return null;
 
@@ -75,10 +112,10 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
   } else {
     // Diagram 1
     pathwayType = 'diagram1';
-    if (a1c >= 10.0 || fpg >= 300 || (hasSymptoms && (a1c >= 9.0 || fpg >= 200))) {
+    if (tierIdx === 3) {
       rationale = lang === 'th'
-        ? 'ระดับน้ำตาลในเลือดสูงมาก (A1C ≥ 10.0% หรือ FPG ≥ 300 มก./ดล.) หรือมีอาการแสดงรุนแรงชัดเจน: มีภาวะขาดอินซูลินสัมพัทธ์สูง เสี่ยงต่อการเกิดภาวะฉุกเฉินน้ำตาลสูง'
-        : 'Severe hyperglycemia (A1C ≥ 10% or FPG ≥ 300 mg/dL) or symptomatic: marked insulin deficiency requiring immediate insulin initiation.';
+        ? 'ระดับน้ำตาลในเลือดสูงมาก (A1C ≥ 10.0% หรือ FPG ≥ 300 มก./ดล.) ร่วมกับมีอาการจากน้ำตาลสูงชัดเจน: มีภาวะขาดอินซูลินสัมพัทธ์สูง เสี่ยงต่อการเกิดภาวะฉุกเฉินน้ำตาลสูง'
+        : 'Severe hyperglycemia (A1C ≥ 10% or FPG ≥ 300 mg/dL) with symptoms: marked insulin deficiency requiring immediate insulin initiation.';
       recommendations.push({
         priority: tx("การรักษาเริ่มต้น (Immediate Initiation)"),
         drugGroup: tx("ยาเม็ดลดน้ำตาล (± GLP-1 analog) ร่วมกับฉีดอินซูลิน NPH ก่อนนอน (21.00-23.00 น.) หรือ LAA หรือ ULAA หรือ Premixed insulin วันละ 1-2 ครั้ง ก่อนอาหารเช้าและ/หรือเย็น"),
@@ -88,7 +125,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
       escalation = lang === 'th'
         ? 'เมื่อระดับน้ำตาลลดลงและอาการดีขึ้น อาจพิจารณาลดหรือปรับเปลี่ยนเป็นยาเม็ดลดน้ำตาลในภายหลัง'
         : 'Once glucotoxicity resolves and BG normalizes, may taper insulin or transition to oral agents.';
-    } else if (a1c >= 9.0 || fpg >= 200) {
+    } else if (tierIdx === 2) {
       rationale = lang === 'th'
         ? 'ระดับน้ำตาลเริ่มต้นสูงปานกลางถึงมาก (A1C ≥ 9.0% หรือ FPG ≥ 200 มก./ดล.): การใช้ยาชนิดเดียวมีโอกาสไม่บรรลุเป้าหมายสูง CPG 2566 แนะนำเริ่มยาเม็ด 2 ชนิดพร้อมกันตั้งแต่แรก'
         : 'Moderate-high baseline hyperglycemia (A1C ≥ 9% or FPG ≥ 200 mg/dL): Monotherapy unlikely to achieve goal. Start dual combination immediately.';
@@ -130,6 +167,15 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
     }
   }
 
+  // Another guideline picked: same patient, that guideline's advice
+  if (guide !== 'thai') {
+    const pick = (pair) => pair[lang === 'th' ? 1 : 0];
+    const adv = intlAdvice(guide, { a1c, fpg, symptoms: hasSymptoms, ascvd: hasAscvd, hf: hasHf, ckd: hasCkd, obesity: hasObesity, cost: hasCostLimit });
+    rationale = pick(adv.intro);
+    escalation = pick(adv.follow);
+    recommendations = adv.recs.map((x) => ({ priority: pick(x.title), drugGroup: pick(x.drug), reasonTh: x.why[1], reasonEn: x.why[0] }));
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in">
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden">
@@ -144,7 +190,9 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
                 {lang === 'th' ? 'แนวทางเลือกยาเริ่มต้นในเบาหวานชนิดที่ 2' : 'T2D Starting Drug Selection Wizard'}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'th' ? 'อิงตามแผนภูมิที่ 1 และ 2 แนวทางเวชปฏิบัติโรคเบาหวาน 2566' : 'Based on Thai CPG 2023 Algorithms 1 & 2'}
+                {guide !== 'thai'
+                  ? (lang === 'th' ? 'กำลังแสดงแนวทาง ' : 'Showing ') + WIZARD_GUIDES.find((g) => g.key === guide).en
+                  : lang === 'th' ? 'อิงตามแผนภูมิที่ 1 และ 2 แนวทางเวชปฏิบัติโรคเบาหวาน 2566' : 'Based on Thai CPG 2023 Algorithms 1 & 2'}
               </p>
             </div>
           </div>
@@ -280,6 +328,16 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
 
           {/* Results Output Box */}
           <div className="bg-gradient-to-br from-teal-500/10 to-emerald-500/10 dark:from-teal-950/30 dark:to-emerald-950/30 p-5 rounded-2xl border border-teal-200 dark:border-teal-800">
+            <div className="mb-4 grid grid-cols-[3fr_3fr_4fr] gap-1 p-1 rounded-xl bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800" role="group" aria-label={lang === 'th' ? 'เลือกแนวทาง' : 'Choose guideline'} data-guide-toggle>
+              {WIZARD_GUIDES.map((g) => (
+                <button key={g.key} type="button" onClick={() => setGuide(g.key)} aria-pressed={guide === g.key} data-guideline={g.key}
+                  className={`min-h-[44px] px-1 rounded-lg text-xs font-bold transition-colors ${guide === g.key ? 'bg-teal-700 text-white' : 'text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-slate-800'}`}>
+                  {lang === 'th' ? g.th : g.en}
+                </button>
+              ))}
+            </div>
+
+            {guide === 'thai' && (
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold px-3 py-1 bg-teal-600 text-white rounded-full">
                 {pathwayType === 'diagram2' 
@@ -290,6 +348,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
                 {lang === 'th' ? 'ระดับคำแนะนำ: สูงมาก (++ / ระดับ 1)' : 'Recommendation: Strong (++ / Level 1)'}
               </span>
             </div>
+            )}
 
             <p className="text-xs text-slate-700 dark:text-slate-300 font-medium mb-4 leading-relaxed bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-teal-100 dark:border-teal-900/50">
               {rationale}
@@ -319,10 +378,19 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
               <span className="font-bold block mb-0.5">{lang === 'th' ? 'ขั้นตอนการติดตามและปรับยาต่อเนิ่อง:' : 'Escalation & Follow-up:'}</span>
               {escalation}
             </div>
+            {guide !== 'thai' && (
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-300" data-guide-source>
+                {lang === 'th' ? 'ที่มา: ' : 'Source: '}
+                {(guide === 'ada' ? [SRC.ada2027Goals, SRC.ada2027Drugs] : [SRC.easd2026]).map((x, i) => (
+                  <React.Fragment key={x.url}>{i > 0 && '; '}<a href={x.url} target="_blank" rel="noopener noreferrer" className="underline text-indigo-700 dark:text-indigo-300">{lang === 'th' ? x.th : x.en}</a></React.Fragment>
+                ))}
+                {lang === 'th' ? ' ค่าเริ่มต้นของแอปนี้คือ CPG 2566 ของไทย ตรวจสอบทะเบียนยาและสิทธิการรักษาในไทยก่อนใช้' : '. The Thai CPG stays this app\'s default. Check Thai registration and coverage before use.'}
+              </p>
+            )}
           </div>
 
           {/* Chart 1 tiers (CPG 2566 p. 84) */}
-          <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60" data-wizard-tiers>
+          {guide === 'thai' && <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60" data-wizard-tiers>
             <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">{lang === 'th' ? 'แผนภูมิที่ 1: ระดับน้ำตาลเมื่อวินิจฉัยและการเริ่มยา' : 'Chart 1: glucose at diagnosis and first treatment'}</h4>
             <div className="space-y-2">
               {guidelinesData.startingAlgorithm.glycemicTiers.map((t, i) => (
@@ -334,18 +402,18 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
               ))}
             </div>
             <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 แผนภูมิที่ 1 หน้า 84 (กรอบที่เน้น = ตามค่าที่กรอก)' : 'Source: CPG 2566 chart 1, p. 84 (highlighted = from the values entered)'}</p>
-          </div>
+          </div>}
 
           {/* Thai CPG beside ADA/EASD 2026 and ADA 2027 */}
           <FoldSection id="start-compare" tone="indigo" icon={CompareIcon} open={showGuidelines} onToggle={() => setShowGuidelines((v) => !v)}
             title={lang === 'th' ? 'เทียบแนวทางไทยกับต่างประเทศ' : 'Thai guideline compared with ADA and EASD'}>
-            <p className="mb-3 text-slate-600 dark:text-slate-300">{lang === 'th' ? 'แอปนี้ใช้ CPG 2566 ส่วนอีกสองแนวทางแสดงไว้เพื่อเปรียบเทียบ (เบาหวานชนิดที่ 2 ผู้ใหญ่ที่ไม่ตั้งครรภ์)' : 'This app follows the Thai CPG 2566 (2023). The other two are shown for comparison (type 2 diabetes, non-pregnant adults).'}</p>
+            <p className="mb-3 text-slate-600 dark:text-slate-300">{lang === 'th' ? 'แอปนี้ใช้ CPG 2566 เป็นหลัก ส่วนอีกสองแนวทางแสดงไว้เพื่อเปรียบเทียบ (เบาหวานชนิดที่ 2 ผู้ใหญ่ที่ไม่ตั้งครรภ์)' : 'This app starts from the Thai CPG 2566 (2023). The other two are shown for comparison (type 2 diabetes, non-pregnant adults).'}</p>
             <div className="space-y-3" data-guideline-compare>
               {guidelinesData.compare.map((row, i) => (
                 <div key={i} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
                   <h4 className="px-3 py-2 text-sm font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800">{lang === 'th' ? row.topicTh : row.topicEn}</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-700">
-                    {[['thai', lang === 'th' ? 'ไทย 2566 (แอปนี้)' : 'Thai 2023 (this app)'], ['easd', 'ADA/EASD 2026'], ['ada', 'ADA 2027']].map(([k, name]) => (
+                    {[['thai', lang === 'th' ? 'ไทย 2566 (ค่าเริ่มต้น)' : 'Thai 2023 (default)'], ['easd', 'ADA/EASD 2026'], ['ada', 'ADA 2027']].map(([k, name]) => (
                       <div key={k} className={`p-3 ${k === 'thai' ? 'bg-teal-50 dark:bg-teal-950/40' : ''}`}>
                         <span className={`block text-xs font-bold ${k === 'thai' ? 'text-teal-800 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'}`}>{name}</span>
                         <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">{lang === 'th' ? row[k][1] : row[k][0]}</p>
