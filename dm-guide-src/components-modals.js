@@ -75,10 +75,10 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
   } else {
     // Diagram 1
     pathwayType = 'diagram1';
-    if (a1c >= 10.0 || fpg >= 300 || (hasSymptoms && (a1c >= 9.0 || fpg >= 200))) {
+    if (tierIdx === 3) {
       rationale = lang === 'th'
-        ? 'ระดับน้ำตาลในเลือดสูงมาก (A1C ≥ 10.0% หรือ FPG ≥ 300 มก./ดล.) หรือมีอาการแสดงรุนแรงชัดเจน: มีภาวะขาดอินซูลินสัมพัทธ์สูง เสี่ยงต่อการเกิดภาวะฉุกเฉินน้ำตาลสูง'
-        : 'Severe hyperglycemia (A1C ≥ 10% or FPG ≥ 300 mg/dL) or symptomatic: marked insulin deficiency requiring immediate insulin initiation.';
+        ? 'ระดับน้ำตาลในเลือดสูงมาก (A1C ≥ 10.0% หรือ FPG ≥ 300 มก./ดล.) ร่วมกับมีอาการจากน้ำตาลสูงชัดเจน: มีภาวะขาดอินซูลินสัมพัทธ์สูง เสี่ยงต่อการเกิดภาวะฉุกเฉินน้ำตาลสูง'
+        : 'Severe hyperglycemia (A1C ≥ 10% or FPG ≥ 300 mg/dL) with symptoms: marked insulin deficiency requiring immediate insulin initiation.';
       recommendations.push({
         priority: tx("การรักษาเริ่มต้น (Immediate Initiation)"),
         drugGroup: tx("ยาเม็ดลดน้ำตาล (± GLP-1 analog) ร่วมกับฉีดอินซูลิน NPH ก่อนนอน (21.00-23.00 น.) หรือ LAA หรือ ULAA หรือ Premixed insulin วันละ 1-2 ครั้ง ก่อนอาหารเช้าและ/หรือเย็น"),
@@ -88,7 +88,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
       escalation = lang === 'th'
         ? 'เมื่อระดับน้ำตาลลดลงและอาการดีขึ้น อาจพิจารณาลดหรือปรับเปลี่ยนเป็นยาเม็ดลดน้ำตาลในภายหลัง'
         : 'Once glucotoxicity resolves and BG normalizes, may taper insulin or transition to oral agents.';
-    } else if (a1c >= 9.0 || fpg >= 200) {
+    } else if (tierIdx === 2) {
       rationale = lang === 'th'
         ? 'ระดับน้ำตาลเริ่มต้นสูงปานกลางถึงมาก (A1C ≥ 9.0% หรือ FPG ≥ 200 มก./ดล.): การใช้ยาชนิดเดียวมีโอกาสไม่บรรลุเป้าหมายสูง CPG 2566 แนะนำเริ่มยาเม็ด 2 ชนิดพร้อมกันตั้งแต่แรก'
         : 'Moderate-high baseline hyperglycemia (A1C ≥ 9% or FPG ≥ 200 mg/dL): Monotherapy unlikely to achieve goal. Start dual combination immediately.';

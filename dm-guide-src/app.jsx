@@ -9,11 +9,13 @@ const changelogData = [
     dateTh: "24 ธันวาคม 2569",
     features: [
       "The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.",
-      "Start wizard: new block that sets the Thai CPG 2566 beside the ADA/EASD consensus 2026 and the ADA Standards 2027 (goals, first drug, heart and kidney disease, insulin)."
+      "Start wizard: new block that sets the Thai CPG 2566 beside the ADA/EASD consensus 2026 and the ADA Standards 2027 (goals, first drug, heart and kidney disease, insulin).",
+      "Start wizard: insulin is now advised only when A1C ≥ 10% or FPG ≥ 300 comes with symptoms of high glucose, as in CPG chart 1 (p. 84). Without symptoms the wizard shows the two-drug step."
     ],
     featuresTh: [
       "เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้",
-      "หน้าต่างเริ่มยา: เพิ่มส่วนเทียบ CPG 2566 กับ ADA/EASD consensus 2026 และ ADA Standards 2027 (เป้าหมาย ยาตัวแรก โรคหัวใจและไต อินซูลิน)"
+      "หน้าต่างเริ่มยา: เพิ่มส่วนเทียบ CPG 2566 กับ ADA/EASD consensus 2026 และ ADA Standards 2027 (เป้าหมาย ยาตัวแรก โรคหัวใจและไต อินซูลิน)",
+      "หน้าต่างเริ่มยา: แนะนำอินซูลินเฉพาะเมื่อ A1C ≥ 10% หรือ FPG ≥ 300 ร่วมกับมีอาการจากน้ำตาลสูง ตาม CPG แผนภูมิที่ 1 (หน้า 84) หากไม่มีอาการจะแสดงขั้นยา 2 ชนิด"
     ]
   },
   {
