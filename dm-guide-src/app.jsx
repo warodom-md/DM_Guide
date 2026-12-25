@@ -1,8 +1,21 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.8.7";
+const APP_VERSION = "v1.8.8";
 
 const changelogData = [
+  {
+    version: "v1.8.8",
+    date: "December 25, 2026",
+    dateTh: "25 ธันวาคม 2569",
+    features: [
+      "Search for a drug on the MED Library home page and tap this app: it opens at that drug.",
+      "Search: drugs with the word in their name now come before drugs that only mention it."
+    ],
+    featuresTh: [
+      "ค้นหาชื่อยาที่หน้าแรกของ MED Library แล้วแตะแอปนี้ แอปจะเปิดที่ยานั้นทันที",
+      "การค้นหา: ยาที่มีคำค้นอยู่ในชื่อแสดงก่อนยาที่เพียงกล่าวถึงคำนั้น"
+    ]
+  },
   {
     version: "v1.8.7",
     date: "December 24, 2026",
@@ -690,8 +703,26 @@ function App() {
     setSortOrder('nameAsc');
   };
 
+  // The library opens the app at a drug with #find=<name>: search for it, and open its details when it is the only match or the exact name
+  useEffect(() => {
+    const find = () => {
+      const q = (new URLSearchParams(window.location.hash.slice(1)).get('find') || '').trim().toLowerCase();
+      const hits = q ? antiDmDrugs.filter((d) => [d.genericName, d.genericNameTh, ...d.brandNames].join(' ').toLowerCase().includes(q)) : [];
+      if (!hits.length) return;
+      resetFilters();
+      if (!hits.some((d) => regOf(d, 'th').s === 'current')) setRegStatus([...REG_STATUSES]);
+      setSearchTerm(q);
+      setSelectedDrugDetail(hits.length === 1 ? hits[0] : hits.find((d) => d.genericName.toLowerCase() === q) || null);
+    };
+    find();
+    window.addEventListener('hashchange', find);
+    return () => window.removeEventListener('hashchange', find);
+  }, []);
+
   // Filter & Search Logic
   const filteredDrugs = useMemo(() => {
+    // Drugs with the searched word in their name come before those that only mention it
+    const named = (d) => [d.genericName, d.genericNameTh, ...d.brandNames].join(' ').toLowerCase().includes(searchTerm.trim().toLowerCase());
     return antiDmDrugs.filter(d => {
       // 1. Search term
       if (searchTerm.trim()) {
@@ -732,7 +763,7 @@ function App() {
 
       return true;
     }).sort((a, b) => {
-      if (sortOrder === 'nameAsc') return a.genericName.localeCompare(b.genericName);
+      if (sortOrder === 'nameAsc') return named(b) - named(a) || a.genericName.localeCompare(b.genericName);
       if (sortOrder === 'priceAsc') return (a.priceLevel == null ? 99 : a.priceLevel) - (b.priceLevel == null ? 99 : b.priceLevel) || a.genericName.localeCompare(b.genericName);
       if (sortOrder === 'class') return a.classNameEn.localeCompare(b.classNameEn);
       if (sortOrder === 'a1cDesc') {
