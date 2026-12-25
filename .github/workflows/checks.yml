@@ -8,7 +8,6 @@ permissions:
   contents: read
 jobs:
   check:
-    uses: warodom-md/warodom-md.github.io/.github/workflows/app-checks.yml@claude/project-thread-t43opn
+    uses: warodom-md/warodom-md.github.io/.github/workflows/app-checks.yml@main
     with:
-      library: claude/project-thread-t43opn
       tests: node dm-guide-src/test-dm-guide.js
