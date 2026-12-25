@@ -8,6 +8,7 @@ const { pathToFileURL } = require('url');
 const ROOT = path.resolve(__dirname, '..');
 const PAGE = path.join(ROOT, 'dm-guide.html');
 const BROWSERS = [
+  process.env.CHROME || '', // set on GitHub (.github/workflows/checks.yml)
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
@@ -21,7 +22,7 @@ async function main() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'dmg-test-'));
   
   const browser = spawn(exe, [
-    '--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0',
+    '--headless=new', '--disable-gpu', ...(process.env.CHROME ? ['--no-sandbox'] : []), '--no-first-run', '--remote-debugging-port=0',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
     `--user-data-dir=${profile}`, '--window-size=1280,1000',
     pathToFileURL(PAGE).href,
