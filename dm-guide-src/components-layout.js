@@ -503,7 +503,7 @@ const DrugDetailModal = ({ drug, isOpen, onClose, lang, onToggleCompare, isCompa
                 ? <>{pic.brand}: {lang === 'th' ? pic.th : pic.en}</>
                 : L('N/A: ไม่พบคำบรรยายลักษณะยาหรือภาพอ้างอิงที่ตรวจสอบได้', 'N/A: no checked description or reference picture') + (drug.deviceType === 'pill' ? '' : L(' (ฉลากยาที่ตรวจสอบไม่ระบุสีของปากกาหรือขวดยา)', ' (the product labels checked do not give pen or vial colours)'))}
             </DetailRow>
-            {src([label, isGlp1 && SRC.cpgGlp1Table, isInsulin && SRC.cpgInsulinTable, pic && pic.src])}
+            {src([label, drug.id === 'soliqua' && ['EU product information: Suliqua (section 4.2)', emaPi('suliqua')], isGlp1 && SRC.cpgGlp1Table, isInsulin && SRC.cpgInsulinTable, pic && pic.src])}
           </FoldSection>
 
           <FoldSection {...fold('kidney')} title={t.secKidney} icon={KidneyIcon} tone="emerald">
