@@ -62,6 +62,13 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
   let escalation = '';
   let rationale = '';
 
+  const insulinStart = {
+    priority: tx("การรักษาเริ่มต้น (Immediate Initiation)"),
+    drugGroup: tx("ยาเม็ดลดน้ำตาล (± GLP-1 analog) ร่วมกับฉีดอินซูลิน NPH ก่อนนอน (21.00-23.00 น.) หรือ LAA หรือ ULAA หรือ Premixed insulin วันละ 1-2 ครั้ง ก่อนอาหารเช้าและ/หรือเย็น"),
+    reasonTh: 'ขนาดอินซูลินเริ่มต้น 0.1 - 0.2 ยูนิต/กก. หรือ 10 ยูนิตก่อนนอน ตรวจน้ำตาลตอนเช้าเพื่อปรับยาทุก 3-7 วันจนได้ FPG 80-130 มก./ดล.',
+    reasonEn: 'Start Basal insulin 0.1-0.2 U/kg or 10 units at bedtime. Titrate by 2-4 units every 3-7 days until FPG 80-130 mg/dL.'
+  };
+
   if (hasHighRiskComorbidity && !hasCostLimit) {
     pathwayType = 'diagram2';
     rationale = lang === 'th' 
@@ -109,6 +116,13 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
     escalation = lang === 'th' 
       ? 'อาจพิจารณาให้ร่วมกับยา Metformin หากไม่มีข้อห้ามใช้ (eGFR ≥ 30) และสามารถปรับเพิ่มยาขนานอื่นหาก A1C ยังไม่บรรลุเป้าหมายใน 3 เดือน' 
       : 'May be combined with Metformin if eGFR ≥ 30 mL/min. Escalate to combination therapy if A1C target not met in 3 months.';
+    // Chart 1 top tier (very high glucose with symptoms) also applies with a comorbidity: insulin comes first
+    if (tierIdx === 3) {
+      recommendations.unshift(insulinStart);
+      rationale += lang === 'th'
+        ? ' ระดับน้ำตาลสูงมากร่วมกับมีอาการ: เริ่มอินซูลินด้วย (แผนภูมิที่ 1)'
+        : ' Very high glucose with symptoms: start insulin as well (chart 1).';
+    }
   } else {
     // Diagram 1
     pathwayType = 'diagram1';
@@ -116,12 +130,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
       rationale = lang === 'th'
         ? 'ระดับน้ำตาลในเลือดสูงมาก (A1C ≥ 10.0% หรือ FPG ≥ 300 มก./ดล.) ร่วมกับมีอาการจากน้ำตาลสูงชัดเจน: มีภาวะขาดอินซูลินสัมพัทธ์สูง เสี่ยงต่อการเกิดภาวะฉุกเฉินน้ำตาลสูง'
         : 'Severe hyperglycemia (A1C ≥ 10% or FPG ≥ 300 mg/dL) with symptoms: marked insulin deficiency requiring immediate insulin initiation.';
-      recommendations.push({
-        priority: tx("การรักษาเริ่มต้น (Immediate Initiation)"),
-        drugGroup: tx("ยาเม็ดลดน้ำตาล (± GLP-1 analog) ร่วมกับฉีดอินซูลิน NPH ก่อนนอน (21.00-23.00 น.) หรือ LAA หรือ ULAA หรือ Premixed insulin วันละ 1-2 ครั้ง ก่อนอาหารเช้าและ/หรือเย็น"),
-        reasonTh: 'ขนาดอินซูลินเริ่มต้น 0.1 - 0.2 ยูนิต/กก. หรือ 10 ยูนิตก่อนนอน ตรวจน้ำตาลตอนเช้าเพื่อปรับยาทุก 3-7 วันจนได้ FPG 80-130 มก./ดล.',
-        reasonEn: 'Start Basal insulin 0.1-0.2 U/kg or 10 units at bedtime. Titrate by 2-4 units every 3-7 days until FPG 80-130 mg/dL.'
-      });
+      recommendations.push(insulinStart);
       escalation = lang === 'th'
         ? 'เมื่อระดับน้ำตาลลดลงและอาการดีขึ้น อาจพิจารณาลดหรือปรับเปลี่ยนเป็นยาเม็ดลดน้ำตาลในภายหลัง'
         : 'Once glucotoxicity resolves and BG normalizes, may taper insulin or transition to oral agents.';
@@ -442,7 +451,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
 const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
   const [weightInput, setWeightInput] = useState('60');
   const [calcMode, setCalcMode] = useState('basal'); // 'basal', 'basal_bolus', 'correction', 'ckd'
-  const [tddInput, setTddInput] = useState('30');
+  const [tddInput, setTddInput] = useState(''); // empty = 0.5 U/kg estimate, shown beside the box
   const [currentBg, setCurrentBg] = useState('220');
   const [targetBg, setTargetBg] = useState('110');
   const [carbGrams, setCarbGrams] = useState('45');
@@ -450,39 +459,48 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
 
   if (!isOpen) return null;
 
-  const weight = parseFloat(weightInput) || 60;
-  const tdd = parseFloat(tddInput) || (weight * 0.5);
-  const bg = parseFloat(currentBg) || 200;
-  const target = parseFloat(targetBg) || 110;
-  const carbs = parseFloat(carbGrams) || 45;
-  const egfr = parseFloat(egfrInput) || 60;
+  // An empty box or a negative number is "unknown" (N/A), never a stand-in value; 0 g carbohydrate and eGFR 0 are real values
+  const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) && n >= 0 ? n : null; };
+  const NA = 'N/A';
+  const weight = num(weightInput) || null;
+  const tddTyped = num(tddInput) || null;
+  const tddEst = weight ? Math.round(weight * 0.5) : null;
+  const tdd = tddInput.trim() ? tddTyped : tddEst;
+  const bg = num(currentBg) || null;
+  const target = num(targetBg) || null;
+  const carbs = num(carbGrams);
+  const egfr = num(egfrInput);
 
   // Calculations
-  const basalLow = (weight * 0.1).toFixed(1);
-  const basalHigh = (weight * 0.2).toFixed(1);
+  const basalLow = weight ? (weight * 0.1).toFixed(1) : NA;
+  const basalHigh = weight ? (weight * 0.2).toFixed(1) : NA;
 
   // Basal-Bolus
-  const tddEstLow = (weight * 0.4).toFixed(0);
-  const tddEstHigh = (weight * 0.6).toFixed(0);
+  const tddEstLow = weight ? (weight * 0.4).toFixed(0) : NA;
+  const tddEstHigh = weight ? (weight * 0.6).toFixed(0) : NA;
   // CPG 2566 p. 85: about 30-40% of the total daily dose as basal (midpoint used)
-  const basalPart = (tdd * 0.35).toFixed(0);
-  const prandialTotal = (tdd * 0.65).toFixed(0);
-  const prandialPerMeal = (prandialTotal / 3).toFixed(0);
+  const basalPart = tdd ? (tdd * 0.35).toFixed(0) : NA;
+  const prandialPerMeal = tdd ? (Math.round(tdd * 0.65) / 3).toFixed(0) : NA;
 
   // ICR & ISF
-  const icr = Math.round(500 / tdd); // Rule of 500: 1 U covers X grams
-  const isfAnalog = Math.round(1800 / tdd); // Rule of 1800 for analogs
-  const isfRegular = Math.round(1500 / tdd); // Rule of 1500 for regular insulin
+  const icr = tdd ? Math.round(500 / tdd) : NA; // Rule of 500: 1 U covers X grams
+  const isfAnalog = tdd ? Math.round(1800 / tdd) : NA; // Rule of 1800 for analogs
+  const isfRegular = tdd ? Math.round(1500 / tdd) : NA; // Rule of 1500 for regular insulin
 
-  // Doses for meal + correction
-  const carbBolus = (carbs / icr).toFixed(1);
-  const correctionBolus = bg > target ? ((bg - target) / isfAnalog).toFixed(1) : 0;
-  const totalMealDose = (parseFloat(carbBolus) + parseFloat(correctionBolus)).toFixed(1);
+  // Doses for meal + correction: none while glucose is low (<= 70, as in the hypoglycaemia tool) or a value is missing
+  const lowBg = bg !== null && bg <= 70;
+  const canDose = !lowBg && tdd !== null && bg !== null && target !== null && carbs !== null;
+  const carbBolus = canDose ? (carbs / icr).toFixed(1) : null;
+  const correctionBolus = canDose ? (bg > target ? ((bg - target) / isfAnalog).toFixed(1) : 0) : null;
+  const totalMealDose = canDose ? Math.round((parseFloat(carbBolus) + parseFloat(correctionBolus)).toFixed(1)) : null;
 
   // CKD Dose Adjustment
   let ckdDoseFactor = 1.0;
   let ckdExplanation = '';
-  if (egfr < 10) {
+  if (egfr === null) {
+    ckdDoseFactor = null;
+    ckdExplanation = lang === 'th' ? 'ใส่ค่า eGFR เพื่อดูผล' : 'Enter an eGFR to see the result.';
+  } else if (egfr < 10) {
     ckdDoseFactor = 0.5;
     ckdExplanation = lang === 'th' 
       ? 'eGFR < 10 มล./นาที หรือผู้ป่วยฟอกไต: แนะนำลดขนาดยาอินซูลินลงร้อยละ 50 ของขนาดปกติ เนื่องจากไตแทบไม่สามารถทำลายอินซูลินได้' 
@@ -561,7 +579,22 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                   className="w-32 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-base font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500"
                 />
                 <span className="text-xs text-slate-500">
-                  {lang === 'th' ? `ประมาณขนาด TDD เริ่มต้น (0.5 U/kg): ${(weight * 0.5).toFixed(0)} ยูนิต/วัน` : `Est. initial TDD (0.5 U/kg): ${(weight * 0.5).toFixed(0)} U/day`}
+                  {weight
+                    ? (lang === 'th' ? `ประมาณขนาด TDD เริ่มต้น (0.5 U/kg): ${tddEst} ยูนิต/วัน` : `Est. initial TDD (0.5 U/kg): ${tddEst} U/day`)
+                    : (lang === 'th' ? 'ใส่น้ำหนักตัว' : 'Enter the body weight')}
+                </span>
+              </div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mt-2 mb-1" htmlFor="ins-tdd">
+                {lang === 'th' ? 'อินซูลินรวมต่อวัน TDD (ยูนิต) สำหรับแท็บ 2 และ 3:' : 'Total daily dose, TDD (U), for tabs 2 and 3:'}
+              </label>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <input id="ins-tdd" data-ins-tdd type="number" value={tddInput} placeholder={tddEst ? String(tddEst) : ''}
+                  onChange={(e) => setTddInput(e.target.value)}
+                  className="w-32 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-base font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500" />
+                <span className="text-xs text-slate-500">
+                  {tddInput.trim()
+                    ? (lang === 'th' ? 'ใช้ค่าที่กรอก' : 'Using the value typed')
+                    : (lang === 'th' ? 'เว้นว่าง = ใช้ค่าประมาณ 0.5 U/kg' : 'Empty = the 0.5 U/kg estimate')}
                 </span>
               </div>
             </div>
@@ -678,7 +711,7 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                   <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                     <span className="text-[11px] text-slate-500 block font-semibold">{tx("กฎ 500 (Insulin-to-Carb Ratio: ICR)")}</span>
                     <span className="text-lg font-bold text-teal-600 dark:text-teal-400">1 U : {icr}{tx(" กรัมคาร์โบไฮเดรต")}</span>
-                    <p className="text-[10px] text-slate-400 mt-0.5">{tx("สูตร: 500 ÷ TDD (")}{tdd} U)</p>
+                    <p className="text-[10px] text-slate-400 mt-0.5">{tx("สูตร: 500 ÷ TDD (")}{tdd ?? 'N/A'} U)</p>
                   </div>
                   <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                     <span className="text-[11px] text-slate-500 block font-semibold">{tx("กฎ 1800 (Insulin Sensitivity Factor: ISF)")}</span>
@@ -710,13 +743,21 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                     </div>
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-teal-200 dark:border-teal-800 text-xs flex items-center justify-between">
-                    <div>
-                      <span className="text-slate-500 block">{tx("ยาตามมื้ออาหาร: ")}{carbBolus}{tx(" U + ยาปรับแก้: ")}{correctionBolus} U</span>
-                      <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{tx("ขนาดยาฉีดที่แนะนำมื้อนี้:")}</span>
+                  {canDose ? (
+                    <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-teal-200 dark:border-teal-800 text-xs flex items-center justify-between" data-meal-dose>
+                      <div>
+                        <span className="text-slate-500 block">{tx("ยาตามมื้ออาหาร: ")}{carbBolus}{tx(" U + ยาปรับแก้: ")}{correctionBolus} U</span>
+                        <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{tx("ขนาดยาฉีดที่แนะนำมื้อนี้:")}</span>
+                      </div>
+                      <span className="text-2xl font-extrabold text-teal-600 dark:text-teal-400">{totalMealDose}{tx(" ยูนิต")}</span>
                     </div>
-                    <span className="text-2xl font-extrabold text-teal-600 dark:text-teal-400">{Math.round(totalMealDose)}{tx(" ยูนิต")}</span>
-                  </div>
+                  ) : (
+                    <p className={`p-3 rounded-xl border text-sm font-bold ${lowBg ? 'bg-rose-50 border-rose-300 text-rose-800 dark:bg-rose-950 dark:border-rose-800 dark:text-rose-200' : 'bg-white border-slate-200 text-slate-700 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200'}`} data-meal-dose role="alert">
+                      {lowBg
+                        ? (lang === 'th' ? 'น้ำตาล ≤ 70 มก./ดล.: ไม่คำนวณขนาดยา ให้แก้ภาวะน้ำตาลต่ำก่อน (กฎ 15)' : 'Glucose ≤ 70 mg/dL: no dose is calculated. Treat the low glucose first (Rule of 15).')
+                        : (lang === 'th' ? 'N/A: ใส่ค่าน้ำตาลขณะนี้ ค่าเป้าหมาย คาร์บ (ใส่ 0 ได้) และ TDD หรือน้ำหนัก' : 'N/A: enter current glucose, target, carbohydrate (0 is allowed) and TDD or weight.')}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -743,7 +784,9 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                 </div>
 
                 <div className={`p-4 rounded-2xl border mb-3 ${
-                  egfr < 10 
+                  egfr === null
+                    ? 'bg-slate-50 border-slate-300 dark:bg-slate-800/60 dark:border-slate-700'
+                    : egfr < 10 
                     ? 'bg-rose-50 border-rose-300 dark:bg-rose-950/40 dark:border-rose-900' 
                     : egfr <= 50 
                       ? 'bg-amber-50 border-amber-300 dark:bg-amber-950/40 dark:border-amber-900' 
@@ -754,7 +797,7 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                       {lang === 'th' ? 'ผลการคำนวณสัดส่วนขนาดยา:' : 'Dose Modification Factor:'}
                     </span>
                     <span className="text-base font-extrabold text-slate-900 dark:text-white">
-                      {ckdDoseFactor === 1.0 ? tx("100% (ขนาดยาปกติ)") : txf("ลดลงเหลือ {}% ของขนาดเดิม", [ckdDoseFactor * 100])}
+                      {ckdDoseFactor === null ? 'N/A' : ckdDoseFactor === 1.0 ? tx("100% (ขนาดยาปกติ)") : txf("ลดลงเหลือ {}% ของขนาดเดิม", [ckdDoseFactor * 100])}
                     </span>
                   </div>
                   <p className="text-xs text-slate-700 dark:text-slate-300 font-medium leading-relaxed">

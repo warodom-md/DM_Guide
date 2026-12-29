@@ -1,8 +1,27 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.8.8";
+const APP_VERSION = "v1.8.9";
 
 const changelogData = [
+  {
+    version: "v1.8.9",
+    date: "December 29, 2026",
+    dateTh: "29 ธันวาคม 2569",
+    features: [
+      "Insulin calculator: an empty box now shows N/A instead of a stand-in value, 0 g carbohydrate counts as 0, and no meal dose is calculated at glucose ≤ 70 mg/dL.",
+      "Insulin calculator: new total daily dose box. Before, the Basal-Bolus and ICR/ISF tabs always used 30 units; left empty it now uses 0.5 U/kg.",
+      "Start wizard: very high glucose with symptoms now advises insulin also when heart, kidney or weight problems are ticked.",
+      "DKA / HHS: no insulin rate while K is empty or below 3.3, with a warning; empty boxes show N/A.",
+      "Soliqua: starting and maximum doses by pen (100/50 up to 40 dose steps, 100/33 up to 60), from the EU product information."
+    ],
+    featuresTh: [
+      "เครื่องคำนวณอินซูลิน: ช่องที่เว้นว่างแสดง N/A แทนการใช้ค่าสมมติ คาร์บ 0 กรัมนับเป็น 0 และไม่คำนวณขนาดยามื้ออาหารเมื่อน้ำตาล ≤ 70 มก./ดล.",
+      "เครื่องคำนวณอินซูลิน: เพิ่มช่อง TDD เดิมแท็บ Basal-Bolus และ ICR/ISF ใช้ 30 ยูนิตเสมอ หากเว้นว่างจะใช้ 0.5 U/kg",
+      "หน้าต่างเริ่มยา: น้ำตาลสูงมากร่วมกับมีอาการ จะแนะนำอินซูลินแม้เลือกโรคหัวใจ โรคไต หรือโรคอ้วน",
+      "DKA / HHS: ไม่แสดงอัตราอินซูลินเมื่อยังไม่ใส่ค่า K หรือ K < 3.3 พร้อมคำเตือน ช่องที่เว้นว่างแสดง N/A",
+      "Soliqua: ขนาดเริ่มต้นและขนาดสูงสุดแยกตามปากกา (100/50 ไม่เกิน 40 dose steps, 100/33 ไม่เกิน 60) ตามเอกสารกำกับยาสหภาพยุโรป"
+    ]
+  },
   {
     version: "v1.8.8",
     date: "December 25, 2026",

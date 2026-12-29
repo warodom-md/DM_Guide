@@ -214,24 +214,33 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
 
   if (!isOpen) return null;
 
-  const wt = parseFloat(patientWeight) || 60;
-  const na = parseFloat(measuredNa) || 135;
-  const glu = parseFloat(measuredGlucose) || 300;
-  const k = parseFloat(measuredK) || 4.0;
-  const cl = parseFloat(measuredCl) || 100;
-  const hco3 = parseFloat(measuredHco3) || 15;
+  // An empty box is "unknown" (N/A), never a stand-in value
+  const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) && n > 0 ? n : null; };
+  const wt = num(patientWeight);
+  const na = num(measuredNa);
+  const glu = num(measuredGlucose);
+  const k = num(measuredK);
+  const cl = num(measuredCl);
+  const hco3 = num(measuredHco3);
+  const show = (ok, f) => (ok ? f().toFixed(1) : 'N/A');
 
   // Calculators
-  const correctedNa = (na + 1.6 * ((glu - 100) / 100)).toFixed(1);
-  const effectiveOsm = (2 * na + (glu / 18)).toFixed(1);
-  const anionGap = (na - (cl + hco3)).toFixed(1);
+  const correctedNa = show(na && glu, () => na + 1.6 * ((glu - 100) / 100));
+  const effectiveOsm = show(na && glu, () => 2 * na + (glu / 18));
+  const anionGap = show(na && cl && hco3, () => na - (cl + hco3));
 
   // Initial fluid rate (Hour 1: 15-20 mL/kg)
-  const fluidHour1Low = (wt * 15).toFixed(0);
-  const fluidHour1High = (wt * 20).toFixed(0);
+  const fluidHour1Low = wt ? (wt * 15).toFixed(0) : 'N/A';
+  const fluidHour1High = wt ? (wt * 20).toFixed(0) : 'N/A';
 
-  // Insulin IV Rate: 0.1 U/kg/hr
-  const insulinIvRate = (wt * 0.1).toFixed(1);
+  // Insulin IV Rate: 0.1 U/kg/hr, only once K is known and at least 3.3 (CPG 2566, potassium step below)
+  const lowK = k !== null && k < 3.3;
+  const insulinIvRate = wt && k !== null && !lowK ? (wt * 0.1).toFixed(1) : null;
+  const holdText = lowK
+    ? (lang === 'th' ? 'ยังไม่ให้อินซูลิน: K < 3.3 ให้แก้โพแทสเซียมก่อน' : 'Hold insulin: K < 3.3. Replace potassium first.')
+    : k === null
+      ? (lang === 'th' ? 'ตรวจ K และใส่ค่าก่อนเริ่มอินซูลิน' : 'Check K and enter it before starting insulin.')
+      : (lang === 'th' ? 'ใส่น้ำหนักตัวเพื่อคำนวณอัตราอินซูลิน' : 'Enter the weight to get the insulin rate.');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in">
@@ -290,6 +299,10 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
                 <input type="number" value={measuredHco3} onChange={e => setMeasuredHco3(e.target.value)} className="w-full px-2 py-1.5 rounded-lg border dark:bg-slate-900 font-bold" />
               </div>
             </div>
+
+            {lowK && (
+              <p className="mb-2.5 p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 dark:bg-rose-950 dark:border-rose-800 dark:text-rose-200 text-sm font-bold" data-dka-k-warning role="alert">{holdText}</p>
+            )}
 
             {/* Calculated Values */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
@@ -387,12 +400,12 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
 
             {/* Pillar 3: Regular Insulin IV */}
             <div className="p-4 bg-teal-50/60 dark:bg-teal-950/40 rounded-2xl border border-teal-200 dark:border-teal-900 space-y-2 text-xs">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <span className="font-bold text-teal-900 dark:text-teal-300 text-sm">
                   {tx("3. การให้อินซูลินทางหลอดเลือดดำ (Regular Insulin IV Infusion)")}
                 </span>
-                <span className="font-bold text-teal-700 dark:text-teal-400">
-                  {tx("อัตราเริ่มต้น: ~")}{insulinIvRate}{tx(" ยูนิต/ชม.")}
+                <span className={`font-bold ${insulinIvRate ? 'text-teal-700 dark:text-teal-400' : 'text-rose-700 dark:text-rose-300'}`} data-dka-rate role="status">
+                  {insulinIvRate ? <>{tx("อัตราเริ่มต้น: ~")}{insulinIvRate}{tx(" ยูนิต/ชม.")}</> : holdText}
                 </span>
               </div>
               <ul className="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-300 leading-relaxed">
