@@ -577,7 +577,9 @@ const InpatientInsulinModal = ({ isOpen, onClose, lang }) => {
   // Starting dose (RABBIT 2): 0.4 U/kg if BG 140-200, 0.5 if 201-400; 0.3 if age >= 70 or creatinine >= 2.0
   const w = ipNum(weight), g0 = ipNum(bg0);
   const perKg = lowDose ? 0.3 : g0 != null && g0 > 200 ? 0.5 : 0.4;
-  const tdd0 = w ? Math.round(w * perKg) : null;
+  // RABBIT 2 gives a starting dose for glucose 140-400 only; outside that, or with no value, show N/A
+  const inRange = g0 != null && g0 >= 140 && g0 <= 400;
+  const tdd0 = w > 0 && inRange ? Math.round(w * perKg) : null;
   const basal0 = tdd0 != null ? Math.round(tdd0 / 2) : null;
   const meal0 = tdd0 != null ? Math.round(tdd0 / 2 / 3) : null;
 
@@ -587,7 +589,7 @@ const InpatientInsulinModal = ({ isOpen, onClose, lang }) => {
 
   // Per day: TDD = all units given; glucose summary and what the readings call for
   const summary = (d) => {
-    const units = IP_SLOTS.map((s) => ipNum(d.u[s])).filter((x) => x != null);
+    const units = IP_SLOTS.map((s) => ipNum(d.u[s])).filter((x) => x != null && x >= 0);
     const gl = IP_SLOTS.map((s) => ipNum(d.g[s])).filter((x) => x != null);
     const tdd = units.length ? units.reduce((a, b) => a + b, 0) : null;
     const min = gl.length ? Math.min(...gl) : null, max = gl.length ? Math.max(...gl) : null;
@@ -638,6 +640,7 @@ const InpatientInsulinModal = ({ isOpen, onClose, lang }) => {
               <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span className="block text-slate-500 dark:text-slate-400">{th ? 'Basal วันละครั้ง (50%)' : 'Basal once daily (50%)'}</span><b className="text-base text-sky-700 dark:text-sky-300">{basal0 != null ? basal0 + ' U' : 'N/A'}</b></div>
               <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"><span className="block text-slate-500 dark:text-slate-400">{th ? 'ก่อนอาหารต่อมื้อ' : 'Before each meal'}</span><b className="text-base text-sky-700 dark:text-sky-300">{meal0 != null ? meal0 + ' U' : 'N/A'}</b></div>
             </div>
+            {!inRange && <p className="mt-1.5 font-bold text-amber-800 dark:text-amber-300" data-ip-start-na>{th ? 'N/A: ขนาดเริ่มต้นนี้ใช้กับน้ำตาลแรกรับ 140-400 มก./ดล.' : 'N/A: this starting dose applies to an admission glucose of 140-400 mg/dL.'}</p>}
             <p className="mt-1.5 text-slate-500 dark:text-slate-400">{th ? 'งดอาหาร: ให้ basal ต่อ งดยาก่อนอาหารจนกว่าจะกลับมากินได้' : 'Not eating: give the basal dose and hold the meal doses until eating resumes.'}</p>
           </div>
 

@@ -1,8 +1,23 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.8.9";
+const APP_VERSION = "v1.9.0";
 
 const changelogData = [
+  {
+    version: "v1.9.0",
+    date: "December 30, 2026",
+    dateTh: "30 ธันวาคม 2569",
+    features: [
+      "Insulin calculator: a total daily dose too large to work out a ratio, or a weight under 1 kg, shows N/A instead of an impossible dose.",
+      "Inpatient insulin: the starting dose shows only for an admission glucose of 140-400 mg/dL and a weight above 0; negative units are ignored.",
+      "Start wizard: with HbA1c and FPG both empty, no glucose-based drug advice is given."
+    ],
+    featuresTh: [
+      "เครื่องคำนวณอินซูลิน: TDD สูงเกินกว่าจะคำนวณอัตราส่วน หรือน้ำหนักต่ำกว่า 1 กก. จะแสดง N/A แทนขนาดยาที่เป็นไปไม่ได้",
+      "อินซูลินผู้ป่วยใน: แสดงขนาดเริ่มต้นเฉพาะน้ำตาลแรกรับ 140-400 มก./ดล. และน้ำหนักมากกว่า 0; ไม่นับยูนิตติดลบ",
+      "หน้าต่างเริ่มยา: ถ้าไม่ได้กรอกทั้ง HbA1c และ FPG จะไม่แนะนำยาตามระดับน้ำตาล"
+    ]
+  },
   {
     version: "v1.8.9",
     date: "December 29, 2026",

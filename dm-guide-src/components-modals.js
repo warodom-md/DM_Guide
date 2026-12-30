@@ -185,6 +185,15 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
     recommendations = adv.recs.map((x) => ({ priority: pick(x.title), drugGroup: pick(x.drug), reasonTh: x.why[1], reasonEn: x.why[0] }));
   }
 
+  // No glucose value at all: no advice from glucose (a comorbidity choice does not depend on it)
+  const noGlucose = !(a1c > 0) && !(fpg > 0);
+  const noAdvice = noGlucose && !(hasHighRiskComorbidity && !hasCostLimit);
+  if (noAdvice) {
+    rationale = lang === 'th' ? 'N/A: ใส่ค่า HbA1c หรือ FPG' : 'N/A: enter HbA1c or FPG.';
+    escalation = 'N/A';
+    recommendations = [];
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in">
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden">
@@ -346,7 +355,7 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
               ))}
             </div>
 
-            {guide === 'thai' && (
+            {guide === 'thai' && !noAdvice && (
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-bold px-3 py-1 bg-teal-600 text-white rounded-full">
                 {pathwayType === 'diagram2' 
@@ -403,8 +412,8 @@ const StartingWizardModal = ({ isOpen, onClose, lang }) => {
             <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">{lang === 'th' ? 'แผนภูมิที่ 1: ระดับน้ำตาลเมื่อวินิจฉัยและการเริ่มยา' : 'Chart 1: glucose at diagnosis and first treatment'}</h4>
             <div className="space-y-2">
               {guidelinesData.startingAlgorithm.glycemicTiers.map((t, i) => (
-                <div key={t.tier} data-tier={t.tier} data-current={i === tierIdx ? '1' : '0'}
-                  className={`p-2.5 rounded-xl border text-xs ${i === tierIdx ? 'border-teal-500 ring-1 ring-teal-500 bg-teal-50 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'}`}>
+                <div key={t.tier} data-tier={t.tier} data-current={!noGlucose && i === tierIdx ? '1' : '0'}
+                  className={`p-2.5 rounded-xl border text-xs ${!noGlucose && i === tierIdx ? 'border-teal-500 ring-1 ring-teal-500 bg-teal-50 dark:bg-teal-950/40' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'}`}>
                   <span className="block font-bold text-slate-800 dark:text-slate-100">{lang === 'th' ? t.conditionTh : t.conditionEn}</span>
                   <span className="block mt-0.5 leading-snug text-slate-600 dark:text-slate-300">{lang === 'th' ? t.actionTh : t.actionEn}</span>
                 </div>
@@ -464,7 +473,7 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
   const NA = 'N/A';
   const weight = num(weightInput) || null;
   const tddTyped = num(tddInput) || null;
-  const tddEst = weight ? Math.round(weight * 0.5) : null;
+  const tddEst = weight ? Math.round(weight * 0.5) || null : null;
   const tdd = tddInput.trim() ? tddTyped : tddEst;
   const bg = num(currentBg) || null;
   const target = num(targetBg) || null;
@@ -483,13 +492,14 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
   const prandialPerMeal = tdd ? (Math.round(tdd * 0.65) / 3).toFixed(0) : NA;
 
   // ICR & ISF
-  const icr = tdd ? Math.round(500 / tdd) : NA; // Rule of 500: 1 U covers X grams
-  const isfAnalog = tdd ? Math.round(1800 / tdd) : NA; // Rule of 1800 for analogs
-  const isfRegular = tdd ? Math.round(1500 / tdd) : NA; // Rule of 1500 for regular insulin
+  // A TDD so large that the ratio rounds to 0 is a typing slip: N/A, not a division by 0
+  const icr = (tdd && Math.round(500 / tdd)) || NA; // Rule of 500: 1 U covers X grams
+  const isfAnalog = (tdd && Math.round(1800 / tdd)) || NA; // Rule of 1800 for analogs
+  const isfRegular = (tdd && Math.round(1500 / tdd)) || NA; // Rule of 1500 for regular insulin
 
   // Doses for meal + correction: none while glucose is low (<= 70, as in the hypoglycaemia tool) or a value is missing
   const lowBg = bg !== null && bg <= 70;
-  const canDose = !lowBg && tdd !== null && bg !== null && target !== null && carbs !== null;
+  const canDose = !lowBg && icr !== NA && isfAnalog !== NA && bg !== null && target !== null && carbs !== null;
   const carbBolus = canDose ? (carbs / icr).toFixed(1) : null;
   const correctionBolus = canDose ? (bg > target ? ((bg - target) / isfAnalog).toFixed(1) : 0) : null;
   const totalMealDose = canDose ? Math.round((parseFloat(carbBolus) + parseFloat(correctionBolus)).toFixed(1)) : null;
@@ -579,7 +589,7 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                   className="w-32 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-base font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500"
                 />
                 <span className="text-xs text-slate-500">
-                  {weight
+                  {tddEst
                     ? (lang === 'th' ? `ประมาณขนาด TDD เริ่มต้น (0.5 U/kg): ${tddEst} ยูนิต/วัน` : `Est. initial TDD (0.5 U/kg): ${tddEst} U/day`)
                     : (lang === 'th' ? 'ใส่น้ำหนักตัว' : 'Enter the body weight')}
                 </span>
