@@ -10,4 +10,4 @@ jobs:
   check:
     uses: warodom-md/warodom-md.github.io/.github/workflows/app-checks.yml@main
     with:
-      tests: node dm-guide-src/test-dm-guide.js
+      tests: node dm-guide-src/test-dm-guide.js && node dm-guide-src/test-doses.js
