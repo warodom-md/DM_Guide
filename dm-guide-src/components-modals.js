@@ -513,17 +513,17 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
   } else if (egfr < 10) {
     ckdDoseFactor = 0.5;
     ckdExplanation = lang === 'th' 
-      ? 'eGFR < 10 มล./นาที หรือผู้ป่วยฟอกไต: แนะนำลดขนาดยาอินซูลินลงร้อยละ 50 ของขนาดปกติ เนื่องจากไตแทบไม่สามารถทำลายอินซูลินได้' 
-      : 'eGFR < 10 mL/min or Dialysis: Reduce insulin dose by 50% due to severely decreased clearance.';
+      ? 'eGFR < 10 มล./นาที หรือผู้ป่วยฟอกไต: ลดขนาดอินซูลินเริ่มต้นลงร้อยละ 50 เนื่องจากไตแทบไม่สามารถทำลายอินซูลินได้ จากนั้นปรับตามระดับน้ำตาล (CPG 2566 หน้า 100)' 
+      : 'eGFR < 10 mL/min or Dialysis: Reduce the starting insulin dose by 50% (very low clearance), then adjust to glucose readings (CPG 2566, p. 100).';
   } else if (egfr <= 50) {
     ckdDoseFactor = 0.75;
     ckdExplanation = lang === 'th' 
-      ? 'eGFR 10-50 มล./นาที: แนะนำลดขนาดยาอินซูลินลงร้อยละ 25 ของขนาดปกติเพื่อป้องกันภาวะน้ำตาลต่ำรุนแรง' 
-      : 'eGFR 10-50 mL/min: Reduce insulin dose by 25% to prevent severe hypoglycemia.';
+      ? 'eGFR 10-50 มล./นาที: ลดขนาดอินซูลินเริ่มต้นลงร้อยละ 25 เพื่อป้องกันน้ำตาลต่ำรุนแรง จากนั้นปรับตามระดับน้ำตาล (CPG 2566 หน้า 100)' 
+      : 'eGFR 10-50 mL/min: Reduce the starting insulin dose by 25% to prevent severe hypoglycemia, then adjust to glucose readings (CPG 2566, p. 100).';
   } else {
     ckdExplanation = lang === 'th' 
-      ? 'eGFR > 50 มล./นาที: ขนาดยาอินซูลินปกติ ไม่ต้องปรับลดตามค่าไต' 
-      : 'eGFR > 50 mL/min: Normal insulin dosing, no renal reduction required.';
+      ? 'eGFR > 50 มล./นาที: ไม่ต้องลดขนาดอินซูลินเริ่มต้นตามค่าไต' 
+      : 'eGFR > 50 mL/min: No renal reduction of the starting insulin dose.';
   }
 
   return (
@@ -778,7 +778,7 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
             <div className="space-y-4">
               <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
                 <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 mb-2">
-                  {lang === 'th' ? 'การปรับลดขนาดอินซูลินในผู้ป่วยโรคไตเรื้อรัง (CKD Insulin Reduction Protocol)' : 'CKD Insulin Reduction Protocol'}
+                  {lang === 'th' ? 'การลดขนาดอินซูลินเริ่มต้นในผู้ป่วยโรคไตเรื้อรัง' : 'Starting Insulin Dose in CKD'}
                 </h4>
 
                 <div className="mb-4">
@@ -807,7 +807,7 @@ const InsulinCalculatorModal = ({ isOpen, onClose, lang }) => {
                       {lang === 'th' ? 'ผลการคำนวณสัดส่วนขนาดยา:' : 'Dose Modification Factor:'}
                     </span>
                     <span className="text-base font-extrabold text-slate-900 dark:text-white">
-                      {ckdDoseFactor === null ? 'N/A' : ckdDoseFactor === 1.0 ? tx("100% (ขนาดยาปกติ)") : txf("ลดลงเหลือ {}% ของขนาดเดิม", [ckdDoseFactor * 100])}
+                      {ckdDoseFactor === null ? 'N/A' : ckdDoseFactor === 1.0 ? tx("100% (ขนาดยาปกติ)") : txf("ลดลงเหลือ {}% ของขนาดเริ่มต้นปกติ", [ckdDoseFactor * 100])}
                     </span>
                   </div>
                   <p className="text-xs text-slate-700 dark:text-slate-300 font-medium leading-relaxed">

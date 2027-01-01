@@ -70,7 +70,7 @@ const TX_EN = {
  "ยูนิต": "units",
  "ค่า eGFR ของผู้ป่วย (มล./นาที/1.73 ตร.ม.):": "Patient's eGFR (mL/min/1.73 m²):",
  "100% (ขนาดยาปกติ)": "100% (usual dose)",
- "ลดลงเหลือ {}% ของขนาดเดิม": "Reduce to {}% of the previous dose",
+ "ลดลงเหลือ {}% ของขนาดเริ่มต้นปกติ": "{}% of the usual starting dose",
  "ข้อควรระวังในผู้ป่วยฟอกเลือด (Hemodialysis):": "Caution in haemodialysis patients:",
  "• ตรวจระดับน้ำตาลก่อนและหลังฟอกเลือดทุกครั้ง เพื่อป้องกันและแก้ไขภาวะน้ำตาลต่ำ": "• Check glucose before and after each dialysis session to prevent and treat hypoglycaemia",
  "• หลีกเลี่ยง glipizide และ gliclazide เพราะน้ำตาลผันแปรระหว่างฟอกเลือด ใช้ glinide หรือ DPP-4 inhibitor ร่วมกับอินซูลินได้": "• Avoid glipizide and gliclazide (glucose swings during dialysis); glinides or DPP-4 inhibitors can be used with insulin",

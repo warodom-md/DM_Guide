@@ -744,12 +744,12 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: "eGFR 30-50: 50 mg OD; eGFR < 30 or HD/PD: 25 mg OD.",
-      summaryTh: "eGFR 30-50: ลดเหลือ 50 มก. วันละครั้ง; eGFR < 30 หรือฟอกไต HD/PD: ลดเหลือ 25 มก. วันละครั้ง (ตาม CPG 2566 ตารางที่ 2)",
+      summaryEn: "CPG 2566: 50 mg OD if eGFR 30-50; 25 mg OD if < 30 or on HD/PD. US label differs: 100 mg down to eGFR 45; 50 mg at 30 to < 45.",
+      summaryTh: "eGFR 30-50: ลดเหลือ 50 มก. วันละครั้ง; eGFR < 30 หรือฟอกไต HD/PD: ลดเหลือ 25 มก. วันละครั้ง (ตาม CPG 2566 ตารางที่ 2) ฉลากสหรัฐฯ ต่างออกไป: 100 มก. ได้ถึง eGFR 45 และ 50 มก. ที่ 30 ถึง < 45",
       stagesEn: {
         g1: "100 mg once daily",
         g2: "100 mg once daily",
-        g3a: "100 mg once daily; reduce to 50 mg once eGFR < 50",
+        g3a: "100 mg once daily; 50 mg once eGFR < 50 (CPG 2566; US label: < 45)",
         g3b: "50 mg once daily",
         g4: "25 mg once daily (eGFR < 30)",
         g5_hd: "25 mg once daily (can be used in both HD and PD)"
@@ -757,7 +757,7 @@ const antiDmDrugs = [
       stages: {
         g1: '100 มก. วันละ 1 ครั้ง',
         g2: '100 มก. วันละ 1 ครั้ง',
-        g3a: '100 มก. วันละ 1 ครั้ง; ลดเหลือ 50 มก. เมื่อ eGFR < 50',
+        g3a: '100 มก. วันละ 1 ครั้ง; ลดเหลือ 50 มก. เมื่อ eGFR < 50 (CPG 2566; ฉลากสหรัฐฯ: < 45)',
         g3b: '50 มก. วันละ 1 ครั้ง',
         g4: '25 มก. วันละ 1 ครั้ง (eGFR < 30)',
         g5_hd: '25 มก. วันละ 1 ครั้ง (ให้ได้ทั้ง HD และ PD)'
@@ -894,10 +894,10 @@ const antiDmDrugs = [
     maxDoseTh: "10 มก. วันละ 1 ครั้ง (ไม่ใช้ถ้า eGFR < 25 ตาม CPG 2566)",
     renalAdjustment: {
       minEgfrGlycemic: 30,
-      minEgfrOrgan: 20,
+      minEgfrOrgan: 25,
       dialysisSafe: false,
-      summaryEn: "Not used if eGFR < 25 mL/min (CPG 2566). Glucose-lowering effect falls as eGFR declines.",
-      summaryTh: "ไม่ใช้ถ้า eGFR < 25 มล./นาที (CPG 2566 ตารางที่ 2 และหน้า 100) ผลลดน้ำตาลลดลงเมื่อ eGFR ต่ำลง",
+      summaryEn: "Not used if eGFR < 25 mL/min (CPG 2566). US label: do not start below 25, but may continue if already taking it. Glucose-lowering effect falls as eGFR declines.",
+      summaryTh: "ไม่ใช้ถ้า eGFR < 25 มล./นาที (CPG 2566 ตารางที่ 2 และหน้า 100) ฉลากสหรัฐฯ: ไม่เริ่มยาถ้าต่ำกว่า 25 แต่ใช้ต่อได้หากใช้อยู่แล้ว; ผลลดน้ำตาลลดลงเมื่อ eGFR ต่ำลง",
       stagesEn: {
         g1: "10 mg once daily (kidney protection and glucose control)",
         g2: "10 mg once daily (kidney protection and glucose control)",
@@ -921,8 +921,8 @@ const antiDmDrugs = [
     adverseEffectsTh: ['การติดเชื้อราที่อวัยวะสืบพันธุ์และทางเดินปัสสาวะ (พบบ่อย ต้องรักษาความสะอาด)', 'ปัสสาวะบ่อย กระหายน้ำ', 'ความดันต่ำ วิงเวียนจากภาวะขาดน้ำ'],
     warningsEn: ['Euglycemic DKA (euDKA): Hold 3-4 days prior to major surgery, severe acute illness, fasting, low-carb diet, or alcohol binge; Fournier gangrene (rare); hold if severe volume depletion.'],
     warningsTh: ['ระวังภาวะ Euglycemic DKA (เลือดเป็นกรดแม้ระดับน้ำตาลไม่สูงมาก): ต้องหยุดยาก่อนผ่าตัดใหญ่ 3-4 วัน, ช่วงเจ็บป่วยเฉียบพลัน, อดอาหารรุนแรง หรือดื่มสุราจัด; ภาวะเนื้อเน่าตายบริเวณฝีเย็บ (Fournier gangrene) พบน้อยมาก'],
-    contraindicationsEn: ['Dialysis / ESRD (eGFR < 20 for initiation)', 'Type 1 Diabetes (euDKA risk)', 'History of serious hypersensitivity or DKA on SGLT2i'],
-    contraindicationsTh: ['ผู้ป่วยฟอกไต', 'เบาหวานชนิดที่ 1 (เสี่ยง euDKA สูงมาก)', 'ประวัติแพ้ยาหรือเคยเกิด DKA จาก SGLT2i'],
+    contraindicationsEn: ['Dialysis / CKD stage 5 (CPG 2566)', 'Starting when eGFR < 25', 'Type 1 Diabetes (euDKA risk)', 'History of serious hypersensitivity or DKA on SGLT2i'],
+    contraindicationsTh: ['ผู้ป่วยฟอกไต / CKD ระยะ 5 (CPG 2566)', 'การเริ่มยาเมื่อ eGFR < 25', 'เบาหวานชนิดที่ 1 (เสี่ยง euDKA สูงมาก)', 'ประวัติแพ้ยาหรือเคยเกิด DKA จาก SGLT2i'],
     ramadanAdjustment: {
       riskLevel: 'Moderate',
       guidanceEn: 'Take at Iftar. MUST drink abundant fluids at night (≥ 2-2.5 L). Initiate ≥ 12 weeks before Ramadan. Monitor for dehydration & ketoacidosis.',
@@ -1435,23 +1435,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50% (renal insulin clearance decreases).',
-      summaryTh: 'eGFR 10-50: ลดขนาดยาลง 25%; eGFR < 10: ลดขนาดยาลง 50% (เนื่องจากการขับอินซูลินที่ไตลดลงอย่างมาก เสี่ยงน้ำตาลต่ำ)',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by about 25% once eGFR < 50",
-        g3b: "Reduce dose by about 25%",
-        g4: "Reduce dose by about 25-50%; monitor glucose closely",
-        g5_hd: "Reduce dose by 50%; watch for hypoglycaemia during dialysis"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower",
+        g4: "Starting dose: 25% lower; monitor glucose closely",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15); watch for hypoglycaemia during dialysis"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลงประมาณ 25% เมื่อ eGFR < 50',
-        g3b: 'ลดขนาดยาลงประมาณ 25%',
-        g4: 'ลดขนาดยาลงประมาณ 25-50% ตรวจน้ำตาลใกล้ชิด',
-        g5_hd: 'ลดขนาดยาลง 50% ระวังน้ำตาลต่ำช่วงฟอกเลือด'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25% ตรวจน้ำตาลใกล้ชิด',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15) ระวังน้ำตาลต่ำช่วงฟอกเลือด'
       }
     },
     hepaticAdjustmentEn: "Reduce dose in severe hepatic impairment (less insulin is cleared by the liver)",
@@ -1512,23 +1512,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50%.',
-      summaryTh: 'eGFR 10-50: ลดขนาดยาลง 25%; eGFR < 10: ลดขนาดยาลง 50% (ตาม CPG 2566 บทที่ 9)',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by 25%",
-        g3b: "Reduce dose by 25%",
-        g4: "Reduce dose by 25-50%",
-        g5_hd: "Reduce dose by 50%; monitor closely for hypoglycaemia"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower",
+        g4: "Starting dose: 25% lower",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15); monitor closely for hypoglycaemia"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลง 25%',
-        g3b: 'ลดขนาดยาลง 25%',
-        g4: 'ลดขนาดยาลง 25-50%',
-        g5_hd: 'ลดขนาดยาลง 50% เฝ้าระวังน้ำตาลต่ำใกล้ชิด'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15) เฝ้าระวังน้ำตาลต่ำใกล้ชิด'
       }
     },
     hepaticAdjustmentEn: "Reduce dose in severe hepatic failure",
@@ -1589,23 +1589,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50%. High nocturnal hypo risk in CKD.',
-      summaryTh: 'eGFR 10-50: ลดขนาดยาลง 25%; eGFR < 10: ลดขนาดยาลง 50%; หากเกิดน้ำตาลต่ำกลางดึกบ่อย พิจารณาเปลี่ยนเป็น LAA/ULAA (CPG 2566)',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings. High nocturnal hypo risk in CKD.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล หากน้ำตาลต่ำกลางดึกบ่อย พิจารณาเปลี่ยนเป็น LAA/ULAA',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by 25%",
-        g3b: "Reduce dose by 25%; watch for nocturnal hypoglycaemia",
-        g4: "Reduce dose by 25-50%; monitor closely",
-        g5_hd: "Reduce dose by 50%"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower; watch for nocturnal hypoglycaemia",
+        g4: "Starting dose: 25% lower; monitor closely",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15)"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลง 25%',
-        g3b: 'ลดขนาดยาลง 25% ระวังน้ำตาลต่ำกลางดึก',
-        g4: 'ลดขนาดยาลง 25-50% เฝ้าระวังอย่างใกล้ชิด',
-        g5_hd: 'ลดขนาดยาลง 50%'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25% ระวังน้ำตาลต่ำกลางดึก',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25% เฝ้าระวังอย่างใกล้ชิด',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15)'
       }
     },
     hepaticAdjustmentEn: "Reduce dose as needed",
@@ -1666,23 +1666,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50%. Preferred over NPH in CKD.',
-      summaryTh: 'eGFR 10-50: ลดขนาดยาลง 25%; eGFR < 10: ลดขนาดยาลง 50%; CPG 2566 แนะนำใช้แทน NPH ในผู้ป่วยที่มีปัญหาน้ำตาลต่ำบ่อย',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings. Preferred over NPH in CKD.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล แนะนำใช้แทน NPH ในผู้ที่น้ำตาลต่ำบ่อย',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by 25%",
-        g3b: "Reduce dose by 25%",
-        g4: "Reduce dose by 25-50%",
-        g5_hd: "Reduce dose by 50%; safer than NPH in dialysis patients"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower",
+        g4: "Starting dose: 25% lower",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15); safer than NPH in dialysis patients"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลง 25%',
-        g3b: 'ลดขนาดยาลง 25%',
-        g4: 'ลดขนาดยาลง 25-50%',
-        g5_hd: 'ลดขนาดยาลง 50% ปลอดภัยกว่า NPH ในผู้ป่วยฟอกไต'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15) ปลอดภัยกว่า NPH ในผู้ป่วยฟอกไต'
       }
     },
     hepaticAdjustmentEn: "Reduce dose as needed",
@@ -1741,23 +1741,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50%. Ultra-low hypoglycemia risk in CKD.',
-      summaryTh: 'eGFR 10-50: ลดขนาดลง 25%; eGFR < 10: ลดขนาดลง 50%; ปลอดภัยสูงมากในผู้ป่วยโรคไตที่เสี่ยงน้ำตาลต่ำ',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings. Ultra-low hypoglycemia risk in CKD.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล ปลอดภัยสูงมากในผู้ป่วยโรคไตที่เสี่ยงน้ำตาลต่ำ',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by 25%",
-        g3b: "Reduce dose by 25%",
-        g4: "Reduce dose by 25-50%",
-        g5_hd: "Reduce dose by 50%"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower",
+        g4: "Starting dose: 25% lower",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15)"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลง 25%',
-        g3b: 'ลดขนาดยาลง 25%',
-        g4: 'ลดขนาดยาลง 25-50%',
-        g5_hd: 'ลดขนาดยาลง 50%'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15)'
       }
     },
     hepaticAdjustmentEn: "Reduce dose as needed",
@@ -1816,23 +1816,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50%.',
-      summaryTh: 'ลดขนาดยาลง 25-50% ในผู้ป่วยไตบกพร่องตามระดับ eGFR',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by 25%",
-        g3b: "Reduce dose by 25%",
-        g4: "Reduce dose by 25-50%",
-        g5_hd: "Reduce dose by 50%"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower",
+        g4: "Starting dose: 25% lower",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15)"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลง 25%',
-        g3b: 'ลดขนาดยาลง 25%',
-        g4: 'ลดขนาดยาลง 25-50%',
-        g5_hd: 'ลดขนาดยาลง 50%'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15)'
       }
     },
     hepaticAdjustmentEn: "Reduce dose as needed",
@@ -1893,23 +1893,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50%.',
-      summaryTh: 'ลดขนาดยาลง 25-50% ตามค่าไต eGFR',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by 25%",
-        g3b: "Reduce dose by 25%",
-        g4: "Reduce dose by 25-50%",
-        g5_hd: "Reduce dose by 50% (on HD, basal-bolus is more flexible than premix)"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower",
+        g4: "Starting dose: 25% lower",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15) (on HD, basal-bolus is more flexible than premix)"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลง 25%',
-        g3b: 'ลดขนาดยาลง 25%',
-        g4: 'ลดขนาดยาลง 25-50%',
-        g5_hd: 'ลดขนาดยาลง 50% (ใน HD แนะนำ Basal-Bolus จะยืดหยุ่นกว่า premix)'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15) (ใน HD แนะนำ Basal-Bolus จะยืดหยุ่นกว่า premix)'
       }
     },
     hepaticAdjustmentEn: "Reduce dose as needed",
@@ -1970,23 +1970,23 @@ const antiDmDrugs = [
       minEgfrGlycemic: 0,
       minEgfrOrgan: 0,
       dialysisSafe: true,
-      summaryEn: 'eGFR 10-50: Reduce dose by 25%; eGFR < 10: Reduce dose by 50%.',
-      summaryTh: 'ลดขนาดยาลง 25-50% ตามระดับการทำงานของไต',
+      summaryEn: 'Starting dose: 25% lower if eGFR 10-50, 50% lower if < 10 (CPG 2566, p. 100). Then adjust to glucose readings.',
+      summaryTh: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR 10-50 และ 50% ถ้า < 10 (CPG 2566 หน้า 100) จากนั้นปรับตามระดับน้ำตาล',
       stagesEn: {
         g1: "Usual dose",
         g2: "Usual dose",
-        g3a: "Reduce dose by 25%",
-        g3b: "Reduce dose by 25%",
-        g4: "Reduce dose by 25-50%",
-        g5_hd: "Reduce dose by 50%"
+        g3a: "Starting dose: 25% lower if eGFR ≤ 50",
+        g3b: "Starting dose: 25% lower",
+        g4: "Starting dose: 25% lower",
+        g5_hd: "Starting dose: 50% lower if eGFR < 10 (25% if 10-15)"
       },
       stages: {
         g1: 'ขนาดยาปกติ',
         g2: 'ขนาดยาปกติ',
-        g3a: 'ลดขนาดยาลง 25%',
-        g3b: 'ลดขนาดยาลง 25%',
-        g4: 'ลดขนาดยาลง 25-50%',
-        g5_hd: 'ลดขนาดยาลง 50%'
+        g3a: 'ขนาดเริ่มต้น: ลดลง 25% ถ้า eGFR ≤ 50',
+        g3b: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g4: 'ขนาดเริ่มต้น: ลดลง 25%',
+        g5_hd: 'ขนาดเริ่มต้น: ลดลง 50% ถ้า eGFR < 10 (25% ถ้า 10-15)'
       }
     },
     hepaticAdjustmentEn: "Reduce dose as needed",

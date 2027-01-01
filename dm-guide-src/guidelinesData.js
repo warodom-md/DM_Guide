@@ -160,7 +160,7 @@ const guidelinesData = {
     { class: 'DPP-4i', drug: 'Gemigliptin', ckd3: 'ไม่ต้องปรับขนาดยา (50 มก. วันละครั้ง)', ckd4: 'ไม่ต้องปรับขนาดยา (50 มก. วันละครั้ง)', ckd5_hd: 'ไม่ต้องปรับขนาดยา', sideEffect: 'คัดจมูก' },
     { class: 'DPP-4i', drug: 'Vildagliptin', ckd3: '50 มก. วันละ 1 ครั้ง ถ้า eGFR < 50', ckd4: '50 มก. วันละ 1 ครั้ง', ckd5_hd: '50 มก. วันละ 1 ครั้ง (ปลอดภัยใน HD/PD)', sideEffect: 'เอนไซม์ตับขึ้น' },
     { class: 'DPP-4i', drug: 'Saxagliptin', ckd3: '2.5 มก. วันละ 1 ครั้ง ถ้า eGFR < 50', ckd4: '2.5 มก. วันละ 1 ครั้ง', ckd5_hd: '2.5 มก. วันละครั้ง ให้หลังทำ dialysis', sideEffect: 'หัวใจวาย (ระวังใน HF)' },
-    { class: 'DPP-4i', drug: 'Sitagliptin', ckd3: '50 มก. ต่อวัน ถ้า eGFR 30-50', ckd4: '25 มก. ต่อวัน ถ้า eGFR < 30', ckd5_hd: '25 มก. ต่อวัน (ปลอดภัยใน HD/PD)', sideEffect: 'คัดจมูก' },
+    { class: 'DPP-4i', drug: 'Sitagliptin', ckd3: '50 มก. ต่อวัน ถ้า eGFR 30-50 (ฉลากสหรัฐฯ: 30 ถึง < 45)', ckd4: '25 มก. ต่อวัน ถ้า eGFR < 30', ckd5_hd: '25 มก. ต่อวัน (ปลอดภัยใน HD/PD)', sideEffect: 'คัดจมูก' },
     { class: 'DPP-4i', drug: 'Alogliptin', ckd3: '12.5 มก. ต่อวัน ถ้า eGFR 30-50', ckd4: '6.25 มก. ต่อวัน ถ้า eGFR < 30', ckd5_hd: '6.25 มก. ต่อวัน', sideEffect: 'คัดจมูก' },
     { class: 'SGLT-2i', drug: 'Empagliflozin', ckd3: '10 มก. ต่อวัน (ชะลอไตเสื่อมและลดตาย CV)', ckd4: 'ไม่ใช้ถ้า eGFR < 20', ckd5_hd: 'ห้ามใช้ในผู้ป่วยฟอกไต', sideEffect: 'เชื้อราทางเดินปัสสาวะ, ขาดน้ำ' },
     { class: 'SGLT-2i', drug: 'Dapagliflozin', ckd3: '10 มก. ต่อวัน (ชะลอไตเสื่อมและลดตาย CV)', ckd4: 'ไม่ใช้ถ้า eGFR < 25', ckd5_hd: 'ห้ามใช้ในผู้ป่วยฟอกไต', sideEffect: 'เชื้อราทางเดินปัสสาวะ, ขาดน้ำ' },

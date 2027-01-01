@@ -1,8 +1,27 @@
 
 // Application Version and Changelog Data
-const APP_VERSION = "v1.9.0";
+const APP_VERSION = "v1.9.1";
 
 const changelogData = [
+  {
+    version: "v1.9.1",
+    date: "January 1, 2027",
+    dateTh: "1 มกราคม 2570",
+    features: [
+      "Hypoglycemia timer: it now beeps three times when the 15 minutes end (the old sound did not play).",
+      "Insulin in CKD: the 25% and 50% reductions now apply to the starting dose, as CPG 2566 p. 100 says, on insulin cards and in the calculator.",
+      "Dapagliflozin: one limit, eGFR < 25 (CPG 2566); the extra < 20 wording is removed.",
+      "Sitagliptin: the US label cutoff (50 mg below eGFR 45) is shown beside the CPG 2566 cutoff (50).",
+      "DKA/HHS table: notes that ADA 2009 calls the HHS anion gap variable, while CPG 2566 gives ≥ 12."
+    ],
+    featuresTh: [
+      "ตัวจับเวลาน้ำตาลต่ำ: มีเสียงเตือน 3 ครั้งเมื่อครบ 15 นาที (เสียงเดิมไม่ดัง)",
+      "อินซูลินในผู้ป่วย CKD: การลด 25% และ 50% ใช้กับขนาดเริ่มต้นตาม CPG 2566 หน้า 100 ทั้งในการ์ดอินซูลินและเครื่องคำนวณ",
+      "Dapagliflozin: ใช้เกณฑ์เดียวคือ eGFR < 25 (CPG 2566) และนำข้อความ < 20 ออก",
+      "Sitagliptin: แสดงเกณฑ์ของฉลากสหรัฐฯ (50 มก. เมื่อ eGFR < 45) คู่กับเกณฑ์ CPG 2566 (50)",
+      "ตาราง DKA/HHS: หมายเหตุว่า ADA 2009 ระบุ anion gap ใน HHS ว่าแปรผัน ส่วน CPG 2566 ระบุ ≥ 12"
+    ]
+  },
   {
     version: "v1.9.0",
     date: "December 30, 2026",
