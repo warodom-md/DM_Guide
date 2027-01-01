@@ -4,17 +4,40 @@ const HypoModal = ({ isOpen, onClose, lang }) => {
   const [timerSeconds, setTimerSeconds] = useState(15 * 60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [activeTab, setActiveTab] = useState('rule15'); // 'rule15', 'levels', 'severe'
+  const audioRef = React.useRef(null);
+
+  // Phones only allow sound after a tap, so the audio context is opened by the Start button
+  const openAudio = () => {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!audioRef.current && Ctx) audioRef.current = new Ctx();
+      if (audioRef.current) audioRef.current.resume();
+    } catch (e) {}
+  };
+
+  // Three short beeps when the 15 minutes are over
+  const beep = () => {
+    const ctx = audioRef.current;
+    if (!ctx) return;
+    ctx.resume();
+    [0, 0.45, 0.9].forEach((at) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime + at;
+      osc.frequency.value = 880;
+      gain.gain.value = 0.5;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.3);
+    });
+  };
 
   useEffect(() => {
     let interval = null;
     if (isTimerRunning && timerSeconds > 0) {
       interval = setInterval(() => setTimerSeconds(prev => prev - 1), 1000);
-    } else if (timerSeconds === 0) {
+    } else if (isTimerRunning && timerSeconds === 0) {
       setIsTimerRunning(false);
-      try {
-        const audio = new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU');
-        audio.play().catch(() => {});
-      } catch (e) {}
+      beep();
     }
     return () => clearInterval(interval);
   }, [isTimerRunning, timerSeconds]);
@@ -90,7 +113,7 @@ const HypoModal = ({ isOpen, onClose, lang }) => {
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => setIsTimerRunning(!isTimerRunning)}
+                    onClick={() => { openAudio(); setIsTimerRunning(!isTimerRunning); }}
                     className={`px-4 py-2 rounded-xl text-xs font-bold text-white transition-colors shadow-sm ${
                       isTimerRunning ? 'bg-amber-700 hover:bg-amber-800' : 'bg-amber-600 hover:bg-amber-500'
                     }`}
@@ -356,6 +379,7 @@ const DkaHhsModal = ({ isOpen, onClose, lang }) => {
               </table>
             </div>
             <p className="mt-1.5 text-[10px] text-slate-500 dark:text-slate-400" data-source>{lang === 'th' ? 'ที่มา: CPG 2566 บทที่ 12 ตารางที่ 1 หน้า 140' : 'Source: CPG 2566 chapter 12, Table 1, p. 140'}</p>
+            <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400" data-hhs-ag>{lang === 'th' ? 'Anion gap ใน HHS: CPG 2566 ระบุ ≥ 12 ส่วนตาราง ADA 2009 ระบุว่าแปรผัน ' : 'HHS anion gap: CPG 2566 gives ≥ 12; the ADA 2009 table says variable. '}<a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2699725/" target="_blank" rel="noopener noreferrer">ADA 2009</a></p>
           </div>
 
           {/* 4 Pillars of Resuscitation */}
